@@ -10,7 +10,8 @@ wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__))
 wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
 ?>
 <div class="wrap">
-    <?php iheu_promote_free();?>
+    <?php iheu_promote_free();
+    ?>
     <h1> Image Hover Effects <a href="<?php echo admin_url("admin.php?page=image-hover-ultimate-new"); ?>" class="btn btn-primary"> Add New</a> <a href="<?php echo admin_url("edit.php?post_type=iheb-oxi-hov"); ?>" class="btn btn-info"> Old Data</a></h1>
     <div class="iheu-admin-wrapper table-responsive" style="margin-top: 20px; margin-bottom: 20px;">
         <table class="table table-hover widefat " style="background-color: #fff; border: 1px solid #ccc">

@@ -54,7 +54,7 @@ function iheb_oxi_effects_shortcode($atts) {
         $i = 0;
         $output = '<div class="image-ultimate-container">   <div class="image-ultimate-row"> ';
 
-
+        wp_enqueue_style('iheu-style', plugins_url('style.css', __FILE__));
         if ($imageshadow == 'yes') {
             $image_shadow = '.image-ultimate-hover{
                                 -webkit-box-shadow: 1px 1px 2px rgba(0,0,0,0.2);
