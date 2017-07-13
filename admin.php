@@ -29,643 +29,13 @@ function iheu_vendor_js_css($data) {
         wp_enqueue_script('ctu-vendor-jss', plugins_url('css-js/vendor.js', __FILE__));
         wp_enqueue_script('ctu-vendor-font-select', plugins_url('css-js/font-select.js', __FILE__));
     }
+    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
 }
 
 function iheu_media_scripts() {
     wp_enqueue_media();
     wp_register_script('iheu_media_scripts', plugins_url('css-js/media-lib-uploader-js.js', __FILE__));
     wp_enqueue_script('iheu_media_scripts');
-}
-
-
-
-function iheu_admin_style_panel($styledata) {
-    ?>
-    <div class="iheu-style-setting-panel">
-        <form method="post">
-            <div class="ctu-ultimate-wrapper-3"> 
-                <ul class="ctu-ulimate-style-3">  
-                    <li ref="#ctu-ulitate-style-3-id-6" class="">
-                        General
-                    </li>  
-                    <li ref="#ctu-ulitate-style-3-id-5" class="">
-                        Heading
-                    </li>   
-                    <li ref="#ctu-ulitate-style-3-id-4" class="">
-                        Description
-                    </li>  
-                    <li ref="#ctu-ulitate-style-3-id-3" class="">
-                        Bottom text
-                    </li> 
-                    <li ref="#ctu-ulitate-style-3-id-2">
-                        Custom CSS
-                    </li>
-                     <li ref="#ctu-ulitate-style-3-id-1">
-                        Video Tutorial
-                    </li>
-                </ul>
-
-                <div class="ctu-ultimate-style-3-content">
-                    <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-6">
-                        <div class="iheu-admin-style-settings-div-left">
-                            <div class="form-group row form-group-sm">
-                                <label for="iheu-item" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize How mane Item You want to Show in a single Row ">Item Per Row </label>
-                                <div class="col-sm-6 nopadding">
-                                    <select class="form-control" id="iheu-item" name="iheu-item">
-                                        <option value="image-ultimate-responsive-1"     <?php
-                                        if ($styledata[1] == 'image-ultimate-responsive-1') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Single Item per Row</option>
-                                        <option value="image-ultimate-responsive-2"     <?php
-                                        if ($styledata[1] == 'image-ultimate-responsive-2') {
-                                            echo 'selected';
-                                        };
-                                        ?>>2 Items per Row</option>
-                                        <option value="image-ultimate-responsive-3"     <?php
-                                        if ($styledata[1] == 'image-ultimate-responsive-3') {
-                                            echo 'selected';
-                                        };
-                                        ?>>3 Items per Row</option>
-                                        <option value="image-ultimate-responsive-4"     <?php
-                                        if ($styledata[1] == 'image-ultimate-responsive-4') {
-                                            echo 'selected';
-                                        };
-                                        ?>>4 Items per Row</option>
-                                        <option value="image-ultimate-responsive-5"     <?php
-                                        if ($styledata[1] == 'image-ultimate-responsive-5') {
-                                            echo 'selected';
-                                        };
-                                        ?>>5 Items per Row</option>
-                                        <option value="image-ultimate-responsive-6"     <?php
-                                        if ($styledata[1] == 'image-ultimate-responsive-6') {
-                                            echo 'selected';
-                                        };
-                                        ?>>6 Items per Row</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <label class="col-sm-6 control-label"  data-toggle="tooltip" data-placement="top" title="Which Type Hover you Want? Circle or Square">Image Style</label>
-                                <div class="col-sm-6 nopadding">
-                                    <div class="btn-group" data-toggle="buttons">
-                                        <label class="btn btn-info <?php
-                                        if ($styledata[79] == 'image-ultimate-hover-circle') {
-                                            echo 'active';
-                                        }
-                                        ?>">
-                                            <input type="radio" name="iheu-image-style" id="iheu-image-style-circle" autocomplete="off"  value="image-ultimate-hover-circle" <?php
-                                            if ($styledata[79] == 'image-ultimate-hover-circle') {
-                                                echo 'checked';
-                                            }
-                                            ?>> Circle
-                                        </label>
-                                        <label class="btn btn-info <?php
-                                        if ($styledata[79] == '') {
-                                            echo 'active';
-                                        }
-                                        ?>">
-                                            <input type="radio" name="iheu-image-style" id="iheu-image-style-square" autocomplete="off" value="" <?php
-                                            if ($styledata[79] == '') {
-                                                echo 'checked';
-                                            }
-                                            ?>> Square
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="image-width" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Image Max width, It will work if max Width is available in div" >Image Width</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="image-width" name="image-width" value="<?php echo $styledata[3]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="image-height" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Height, Our Auto Set make it on percentize with width for responsive" >Image Height</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="image-height" name="image-height" value="<?php echo $styledata[5]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="image-padding-top-bottom" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Image Padding its work on Top and Bottom, Based on Div Percentage " >Image Padding Top Bottom</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="image-padding-top-bottom" name="image-padding-top-bottom" value="<?php echo $styledata[7]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="image-padding-left-right" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Image Padding  its work on Top and Bottom, Based on Div Percentage" >Image Padding Left Right</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="image-padding-left-right" name="image-padding-left-right" value="<?php echo $styledata[9]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="background-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your image hover background Color, Based on Color">Background <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true" id="background-color" name="background-color" value="<?php echo $styledata[13]; ?>">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="iheu-admin-style-settings-div-right">
-                            <div class="form-group row">
-                                <label class="col-sm-6 control-label"  data-toggle="tooltip" data-placement="top" title="Make sure that You want to Open your link in same Tab or new Tab">Open In New Tab? <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <div class="form-check">
-                                        <label class="form-check-label">
-                                            <input class="form-check-input" type="checkbox" name="open-in-new-tab" id="open-in-new-tab" value="_blank" <?php
-                                            if ($styledata[11] == '_blank') {
-                                                echo 'checked';
-                                            }
-                                            ?>>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="inner-shadow" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Inner Shadow is showing on Image inner, Doesn't want make it 0" >Inner Shadow <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="inner-shadow" name="inner-shadow" value="<?php echo $styledata[15]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="inner-shadow-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Customize Your Inner Shadow Color">Inner Shadow Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="inner-shadow-color" name="inner-shadow-color" value="<?php echo $styledata[17]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="box-shadow" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Add box Shadow on Your Image or Hover Items, No need means make 0" >Box Shadow <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="box-shadow" name="box-shadow" value="<?php echo $styledata[19]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="box-shadow-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Customize Your Box Shadow Color">Box Shadow Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="numer" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="box-shadow-color" name="box-shadow-color" value="<?php echo $styledata[21]; ?>">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-5">
-                        <div class="iheu-admin-style-settings-div-left">
-                            <div class="form-group row form-group-sm">
-                                <label for="heading-font-size" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Heanding or Title font size" >Heading font Size <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="heading-font-size" name="heading-font-size" value="<?php echo $styledata[23]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="heading-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Change The Title font Color">Font Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="text" class="form-control iheu-vendor-color" id="heading-font-color" name="heading-font-color" value="<?php echo $styledata[25]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="heading-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Title Preferred font, Based on Google Font"> Font Family <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input class="cau-admin-font" type="text" name="heading-font-familly" id="heading-font-familly" value="<?php echo $styledata[27]; ?>">
-                                </div>
-                            </div>
-
-                            <div class="form-group row form-group-sm">
-                                <label for="heading-font-weight" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize Title Font Style">Font Weight</label>
-                                <div class="col-sm-6 nopadding">
-                                    <select class="form-control" id="heading-font-weight" name="heading-font-weight">
-                                        <option value="100"     <?php
-                                        if ($styledata[29] == '100') {
-                                            echo 'selected';
-                                        };
-                                        ?>>100</option>
-                                        <option value="200"     <?php
-                                        if ($styledata[29] == '200') {
-                                            echo 'selected';
-                                        };
-                                        ?>>200</option>
-                                        <option value="300"     <?php
-                                        if ($styledata[29] == '300') {
-                                            echo 'selected';
-                                        };
-                                        ?>>300</option>
-                                        <option value="400"     <?php
-                                        if ($styledata[29] == '400') {
-                                            echo 'selected';
-                                        };
-                                        ?>>400</option>
-                                        <option value="500"     <?php
-                                        if ($styledata[29] == '500') {
-                                            echo 'selected';
-                                        };
-                                        ?>>500</option>
-                                        <option value="600"     <?php
-                                        if ($styledata[29] == '600') {
-                                            echo 'selected';
-                                        };
-                                        ?>>600</option>
-                                        <option value="700"     <?php
-                                        if ($styledata[29] == '700') {
-                                            echo 'selected';
-                                        };
-                                        ?>>700</option>
-                                        <option value="800"     <?php
-                                        if ($styledata[29] == '800') {
-                                            echo 'selected';
-                                        };
-                                        ?>>800</option>
-                                        <option value="900"     <?php
-                                        if ($styledata[29] == '900') {
-                                            echo 'selected';
-                                        };
-                                        ?>>900</option>
-                                        <option value="normal" <?php
-                                        if ($styledata[29] == 'normal') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Normal</option>
-                                        <option value="bold"    <?php
-                                        if ($styledata[29] == 'bold') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Bold</option>
-                                        <option value="lighter" <?php
-                                        if ($styledata[29] == 'lighter') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Lighter</option>
-                                        <option value="initial"   <?php
-                                        if ($styledata[29] == 'initial') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Initial</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="iheu-admin-style-settings-div-right">
-                            <div class="form-group row">
-                                <label class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Dow You Want Heading Underline?">Heading  Underline</label>
-                                <div class="col-sm-6 nopadding">
-                                    <div class="form-check">
-                                        <label class="form-check-label">
-                                            <input class="form-check-input" type="checkbox" name="heading-underline" id="heading-underline" value="yes" <?php
-                                            if ($styledata[31] == 'yes') {
-                                                echo checked;
-                                            }
-                                            ?>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="underline-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Customize Your Underline Color">Underline Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="numer" class="form-control iheu-vendor-color" id="underline-color" name="underline-color" value="<?php echo $styledata[33]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="heading-padding-top" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make Distance From top" >Padding Top</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="heading-padding-top" name="heading-padding-top" value="<?php echo$styledata[35]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="heading-padding-bottom" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make Distance From Underline" >Padding Bottom</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="heading-padding-bottom" name="heading-padding-bottom" value="<?php echo$styledata[37]; ?>">
-                                </div>
-                            </div>
-
-                            <div class="form-group row form-group-sm">
-                                <label for="text-shadow-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Title Text Box Shadow Color, Based on Color"> Text Box Shadow Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="numer" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="text-shadow-color" name="text-shadow-color" value="<?php echo $styledata[39]; ?>">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ctu-ulitate-style-3-tabs " id="ctu-ulitate-style-3-id-4">
-                        <div class="iheu-admin-style-settings-div-left">
-                            <div class="form-group row form-group-sm">
-                                <label for="desc-font-size" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Description Font Size" >font Size <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="desc-font-size" name="desc-font-size" value="<?php echo$styledata[41]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="desc-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Description Color, Based on Color">Font Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="text" class="form-control iheu-vendor-color" id="desc-font-color" name="desc-font-color" value="<?php echo $styledata[43]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="desc-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Description Preferred font, Based on Google Font"> Font Family <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input class="cau-admin-font" type="text" name="desc-font-familly" id="desc-font-familly" value="<?php echo $styledata[45]; ?>">
-                                </div>
-                            </div>
-
-                            <div class="form-group row form-group-sm">
-                                <label for="desc-font-weight" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize Description Font Style ">Font Weight </label>
-                                <div class="col-sm-6 nopadding">
-                                    <select class="form-control" id="desc-font-weight" name="desc-font-weight">
-                                        <option value="100"     <?php
-                                        if ($styledata[47] == '100') {
-                                            echo 'selected';
-                                        };
-                                        ?>>100</option>
-                                        <option value="200"     <?php
-                                        if ($styledata[47] == '200') {
-                                            echo 'selected';
-                                        };
-                                        ?>>200</option>
-                                        <option value="300"     <?php
-                                        if ($styledata[47] == '300') {
-                                            echo 'selected';
-                                        };
-                                        ?>>300</option>
-                                        <option value="400"     <?php
-                                        if ($styledata[47] == '400') {
-                                            echo 'selected';
-                                        };
-                                        ?>>400</option>
-                                        <option value="500"     <?php
-                                        if ($styledata[47] == '500') {
-                                            echo 'selected';
-                                        };
-                                        ?>>500</option>
-                                        <option value="600"     <?php
-                                        if ($styledata[47] == '600') {
-                                            echo 'selected';
-                                        };
-                                        ?>>600</option>
-                                        <option value="700"     <?php
-                                        if ($styledata[47] == '700') {
-                                            echo 'selected';
-                                        };
-                                        ?>>700</option>
-                                        <option value="800"     <?php
-                                        if ($styledata[47] == '800') {
-                                            echo 'selected';
-                                        };
-                                        ?>>800</option>
-                                        <option value="900"     <?php
-                                        if ($styledata[47] == '900') {
-                                            echo 'selected';
-                                        };
-                                        ?>>900</option>
-                                        <option value="normal" <?php
-                                        if ($styledata[47] == 'normal') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Normal</option>
-                                        <option value="bold"    <?php
-                                        if ($styledata[47] == 'bold') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Bold</option>
-                                        <option value="lighter" <?php
-                                        if ($styledata[47] == 'lighter') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Lighter</option>
-                                        <option value="initial"   <?php
-                                        if ($styledata[47] == 'initial') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Initial</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="iheu-admin-style-settings-div-right">
-                            <div class="form-group row form-group-sm">
-                                <label for="desc-padding-top" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make distance from Title, word as percentage of Div" >Padding Top</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="desc-padding-top" name="desc-padding-top" value="<?php echo$styledata[49]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="desc-padding-bottom" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make distance from Bottom text, word as percentage of Div" >Padding Bottom</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="desc-padding-bottom" name="desc-padding-bottom" value="<?php echo$styledata[51]; ?>">
-                                </div>
-                            </div>  
-                        </div>
-                    </div>
-                    <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-3">
-                        <div class="iheu-admin-style-settings-div-left">
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-font-size" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Buttom Font Size as you want" >Buttom font Size <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="bottom-font-size" name="bottom-font-size" value="<?php echo$styledata[53]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Buttom Color, Based on Color">Font Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="text" class="form-control iheu-vendor-color" id="bottom-font-color" name="bottom-font-color" value="<?php echo $styledata[55]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-font-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Buttom background Color, Based on Color">Background Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="bottom-font-background" name="bottom-font-background" value="<?php echo $styledata[57]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Buttom Preferred font, Based on Google Font"> Font Family <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input class="cau-admin-font" type="text" name="bottom-font-familly" id="bottom-font-familly" value="<?php echo $styledata[59]; ?>">
-                                </div>
-                            </div>
-
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-font-weight" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize Buttom Font Style ">Font Weight</label>
-                                <div class="col-sm-6 nopadding">
-                                    <select class="form-control" id="bottom-font-weight" name="bottom-font-weight">
-                                        <option value="100"     <?php
-                                        if ($styledata[61] == '100') {
-                                            echo 'selected';
-                                        };
-                                        ?>>100</option>
-                                        <option value="200"     <?php
-                                        if ($styledata[61] == '200') {
-                                            echo 'selected';
-                                        };
-                                        ?>>200</option>
-                                        <option value="300"     <?php
-                                        if ($styledata[61] == '300') {
-                                            echo 'selected';
-                                        };
-                                        ?>>300</option>
-                                        <option value="400"     <?php
-                                        if ($styledata[61] == '400') {
-                                            echo 'selected';
-                                        };
-                                        ?>>400</option>
-                                        <option value="500"     <?php
-                                        if ($styledata[61] == '500') {
-                                            echo 'selected';
-                                        };
-                                        ?>>500</option>
-                                        <option value="600"     <?php
-                                        if ($styledata[61] == '600') {
-                                            echo 'selected';
-                                        };
-                                        ?>>600</option>
-                                        <option value="700"     <?php
-                                        if ($styledata[61] == '700') {
-                                            echo 'selected';
-                                        };
-                                        ?>>700</option>
-                                        <option value="800"     <?php
-                                        if ($styledata[61] == '800') {
-                                            echo 'selected';
-                                        };
-                                        ?>>800</option>
-                                        <option value="900"     <?php
-                                        if ($styledata[61] == '900') {
-                                            echo 'selected';
-                                        };
-                                        ?>>900</option>
-                                        <option value="normal" <?php
-                                        if ($styledata[61] == 'normal') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Normal</option>
-                                        <option value="bold"    <?php
-                                        if ($styledata[61] == 'bold') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Bold</option>
-                                        <option value="lighter" <?php
-                                        if ($styledata[61] == 'lighter') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Lighter</option>
-                                        <option value="initial"   <?php
-                                        if ($styledata[61] == 'initial') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Initial</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-hover-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Buttom Hover Color, Based on Color">Hover Color <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="text" class="form-control iheu-vendor-color" id="bottom-hover-color" name="bottom-hover-color" value="<?php echo $styledata[63]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-hover-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Buttom Hover background Color, Based on Color">Hover Background <span>Pro Only</span></label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="bottom-hover-background" name="bottom-hover-background" value="<?php echo $styledata[65]; ?>">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="iheu-admin-style-settings-div-right">
-
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-padding-top-bottom" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Change Padding top Bottom to make bigger or smaller Button" >Padding Top Bottom</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="bottom-padding-top-bottom" name="bottom-padding-top-bottom" value="<?php echo$styledata[67]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-padding-left-right" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Change Padding left right to make bigger or smaller Button" >Padding Left Right</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="bottom-padding-left-right" name="bottom-padding-left-right" value="<?php echo$styledata[69]; ?>">
-                                </div>
-                            </div> 
-                            <div class="form-group row form-group-sm">
-                                <label for="bottom-align" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Change BUttom Align to make Accurate Position">Button Align</label>
-                                <div class="col-sm-6 nopadding">
-                                    <select class="form-control" id="bottom-align" name="bottom-align">
-                                        <option value="float: left ;"     <?php
-                                        if ($styledata[71] == 'float: left ;') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Left</option>
-                                        <option value="margin: 0 auto ;"     <?php
-                                        if ($styledata[71] == 'margin: 0 auto ;') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Center</option>
-                                        <option value="float: right;"     <?php
-                                        if ($styledata[71] == 'float: right;') {
-                                            echo 'selected';
-                                        };
-                                        ?>>Right</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm bottom-margin-left-js">
-                                <label for="bottom-margin-left" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make Distance from left" >Margin Left</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="bottom-margin-left" name="bottom-margin-left" value="<?php echo$styledata[73]; ?>">
-                                </div>
-                            </div>
-                            <div class="form-group row form-group-sm bottom-margin-right-js">
-                                <label for="bottom-margin-right" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make Distance from Right" >Margin Right</label>
-                                <div class="col-sm-6 nopadding">
-                                    <input type="number" class="form-control" id="bottom-margin-right" name="bottom-margin-right" value="<?php echo$styledata[75]; ?>">
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                    <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-2">
-                        <div class="iheu-admin-style-settings-div-css">
-                            <div class="form-group">
-                                <label for="iheu-css">Add Your Custom CSS Code Here <span>(Pro Only)</span></label>
-                                <textarea class="form-control" rows="4" id="iheu-css" name="iheu-css"><?php echo$styledata[77]; ?></textarea>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-1">
-                        <div class="iheu-admin-style-settings-div-css">
-                           <iframe width="100%" height="500" src="https://www.youtube.com/embed/DIJDRzjLU2A" frameborder="0" allowfullscreen></iframe>
-                        </div>
-                    </div>
-                </div> 
-
-            </div>    
-
-            <div class="iheu-style-setting-save">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-                <input type="submit" class="btn btn-primary" name="data-submit" value="Save">
-            </div>
-        </form>
-        <script type="text/javascript">
-            jQuery(document).ready(function () {
-                jQuery(".ctu-ulimate-style-3 li:first").addClass("active");
-                jQuery(".ctu-ulitate-style-3-tabs:first").addClass("active");
-                jQuery(".ctu-ulimate-style-3 li").click(function () {
-                    jQuery(".ctu-ulimate-style-3 li").removeClass("active");
-                    jQuery(this).toggleClass("active");
-                    jQuery(".ctu-ulitate-style-3-tabs").removeClass("active");
-                    var activeTab = jQuery(this).attr("ref");
-                    jQuery(activeTab).addClass("active");
-                });
-            });
-        </script>   
-    </div>
-    <?php
-}
-
-function iheu_admin_style_panel_tab1() {
-    ?>
-    <div class="iheb-style-settings-preview-heading">
-        <div class="iheb-style-settings-preview-heading-left">
-            Preview
-        </div>
-        <div class="iheb-style-settings-preview-heading-right">
-            <input type="text" class="form-control iheu-vendor-color"  data-format="rgb" data-opacity="true"  id="iheb-preview-data-background" name="iheb-preview-data-background" value="rgba(255, 255, 255, 1)">
-        </div>
-    </div>
-    <?php
 }
 
 function iheu_admin_style_panel_tab2($styleid) {
@@ -695,8 +65,8 @@ function iheu_admin_style_panel_tab2($styleid) {
                 <em>Shortcode for templates/themes</em>
                 <p>Copy & paste this code into a template file to include the slideshow within your theme.</p>
                 <input type="text" class="form-control" onclick="this.setSelectionRange(0, this.value.length)" value="&lt;?php echo do_shortcode(&#039;[iheu_ultimate_oxi  id=&quot;<?php echo $styleid; ?>&quot;]&#039;); ?&gt;">
-                 <span></span>
-                 <em>Apply on Visual Composer</em>
+                <span></span>
+                <em>Apply on Visual Composer</em>
                 <p>Go on Visual Composer and get Our element on Content bar as Image Hover Ultimate</p>
             </div>
         </div>
@@ -751,6 +121,7 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $ite
                     <div class="modal-footer">
                         <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">
                         <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                        <?php wp_nonce_field("iheuitemdata") ?>
                         <input type="submit" class="btn btn-primary" id="item-submit" name="submit" value="submit">
                     </div>
                 </div>
@@ -767,7 +138,7 @@ function iheu_jquery_file_pass($styleid) {
         jQuery(document).ready(function () {
             jQuery("#iheb-preview-data-background").on("change", function () {
                 var idvalue = jQuery('#iheb-preview-data-background').val();
-                jQuery("<style type='text/css'> #iheb-preview-data{background-color:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> #iheb-preview-data{background-color:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#iheu-item").on("change", function () {
                 var idvalue = jQuery('#iheu-item').val();
@@ -779,164 +150,196 @@ function iheu_jquery_file_pass($styleid) {
                 jQuery(".image-ultimate-hover-padding-<?php echo $styleid; ?>").removeClass("image-ultimate-responsive-6");
                 jQuery(".image-ultimate-hover-padding-<?php echo $styleid; ?>").addClass(idvalue);
             });
+            jQuery("#iheu-directions").on("change", function () {
+                var idvalue = jQuery('#iheu-directions').val();
+                jQuery(".image-ultimate-hover-<?php echo $styleid; ?>").removeClass("left_to_right");
+                jQuery(".image-ultimate-hover-<?php echo $styleid; ?>").removeClass("right_to_left");
+                jQuery(".image-ultimate-hover-<?php echo $styleid; ?>").removeClass("top_to_bottom");
+                jQuery(".image-ultimate-hover-<?php echo $styleid; ?>").removeClass("bottom_to_top");
+                jQuery(".image-ultimate-hover-<?php echo $styleid; ?>").addClass(idvalue);
+            });
+            jQuery("#image-radius").on("change", function () {
+                var idvalue = jQuery('#image-radius').val() + '%';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>,.image-ultimate-hover-<?php echo $styleid; ?> .iheu-img, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img, .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img:before, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img:before, .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img img, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img img, .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-info{ border-radius: " + idvalue + "; -moz-border-radius:  " + idvalue + "; -webkit-border-radius:  " + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+            });
             jQuery("#image-width").on("change", function () {
                 var idvalue = jQuery('#image-width').val() + 'px';
-                jQuery("<style type='text/css'> .image-ultimate-map-<?php echo $styleid; ?>{ max-width:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-map-<?php echo $styleid; ?>{ max-width:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#image-height").on("change", function () {
                 var idvalue = parseInt(jQuery('#image-height').val(), 10);
                 var idvalue2 = parseInt(jQuery('#image-width').val(), 10);
                 var datawidth = idvalue / idvalue2 * 100;
-                jQuery("<style type='text/css'> .image-ultimate-map-<?php echo $styleid; ?>:after{ padding-bottom:" + datawidth + "%;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-map-<?php echo $styleid; ?>:after{ padding-bottom:" + datawidth + "%;} </style>").appendTo(".iheb-preview-data");
             });
-            jQuery("#image-padding-top-bottom").on("change", function () {
-                var idvalue = jQuery('#image-padding-top-bottom').val() + 'px';
-                jQuery("<style type='text/css'> .image-ultimate-hover-padding-<?php echo $styleid; ?>{ padding-top:" + idvalue + ";} </style>").appendTo(".live-data-preview");
-                jQuery("<style type='text/css'> .image-ultimate-hover-padding-<?php echo $styleid; ?>{ padding-bottom:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+
+            jQuery("#image-margin").on("change", function () {
+                var idvalue = jQuery('#image-margin').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-padding-<?php echo $styleid; ?>{ padding:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
-            jQuery("#image-padding-left-right").on("change", function () {
-                var idvalue = jQuery('#image-padding-left-right').val() + 'px';
-                jQuery("<style type='text/css'> .image-ultimate-hover-padding-<?php echo $styleid; ?>{ padding-left:" + idvalue + ";} </style>").appendTo(".live-data-preview");
-                jQuery("<style type='text/css'> .image-ultimate-hover-padding-<?php echo $styleid; ?>{ padding-right:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+            jQuery("#image-padding").on("change", function () {
+                var idvalue = jQuery('#image-padding').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{ padding:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#image-square-padding").on("change", function () {
+                var idvalue = jQuery('#image-square-padding').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ padding-left:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ padding-right:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info p{ padding-left:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info p{ padding-right:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+
             });
             jQuery("#background-color").on("change", function () {
                 var idvalue = jQuery('#background-color').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info{ background-color:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?> .iheu-info{ background-color:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?> .iheu-info-2 .iheu-info{ background-color:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+
             });
+            jQuery("#content-alignment").on("change", function () {
+                var idvalue = jQuery('#content-alignment').val();
+                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info .iheu-data{" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+            });
+
             jQuery("#inner-shadow").on("change", function () {
                 var idvalue = 'inset 0 0 0 ' + jQuery('#inner-shadow').val() + 'px ' + jQuery('#inner-shadow-color').val() + ', 0 1px 2px rgba(0,0,0,0.3)';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .hover-img:before, .image-ultimate-hover-<?php echo $styleid; ?> a .hover-img:before{ box-shadow:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img:before, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img:before{ box-shadow:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#inner-shadow-color").on("change", function () {
                 var idvalue = 'inset 0 0 0 ' + jQuery('#inner-shadow').val() + 'px ' + jQuery('#inner-shadow-color').val() + ', 0 1px 2px rgba(0,0,0,0.3)';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .hover-img:before, .image-ultimate-hover-<?php echo $styleid; ?> a .hover-img:before{ box-shadow:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img:before, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img:before{ box-shadow:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#box-shadow").on("change", function () {
                 var idvalue = '0 0 ' + jQuery('#box-shadow').val() + 'px ' + jQuery('#box-shadow-color').val();
-                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?> .hover-img{ box-shadow:" + idvalue + ";} </style>").appendTo(".live-data-preview");
-                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info{ box-shadow:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?>{ box-shadow:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#box-shadow-color").on("change", function () {
                 var idvalue = '0 0 ' + jQuery('#box-shadow').val() + 'px ' + jQuery('#box-shadow-color').val();
-                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?>{ box-shadow:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'>.image-ultimate-hover-<?php echo $styleid; ?>{ box-shadow:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#heading-font-size").on("change", function () {
                 var idvalue = jQuery('#heading-font-size').val() + 'px';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{ font-size:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ font-size:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#heading-font-color").on("change", function () {
                 var idvalue = jQuery('#heading-font-color').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{ color:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ color:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#heading-background-color").on("change", function () {
+                var idvalue = jQuery('#heading-background-color').val();
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ background-color:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery('#heading-font-familly').fontselect().change(function () {
                 var font = jQuery(this).val().replace(/\+/g, ' ');
                 font = font.split(':');
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{ font-family:" + font[0] + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ font-family:" + font[0] + ";} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#heading-padding").on("change", function () {
+                var idvalue = jQuery('#heading-padding').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ padding-top:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ padding-bottom:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#heading-margin-top").on("change", function () {
+                var idvalue = jQuery('#heading-margin-top').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ margin-top:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#heading-font-weight").on("change", function () {
                 var idvalue = jQuery('#heading-font-weight').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{ font-weight:" + idvalue + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ font-weight:" + idvalue + ";} </style>").appendTo(".iheb-preview-data");
             });
-            jQuery("#heading-underline").on("change", function () {
-                if (jQuery('#heading-underline').attr('checked')) {
-                    var idvalue = jQuery('#underline-color').val();
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{  border-bottom: 1px solid " + idvalue + ";} </style>").appendTo(".live-data-preview");
-                } else {
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{ border-bottom: none;} </style>").appendTo(".live-data-preview");
+            jQuery('#heading-underline-yes').change(function () {
+                if (jQuery(this).prop('checked')) {
+                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{  border-bottom: 1px solid currentColor;} </style>").appendTo(".iheb-preview-data");
                 }
             });
-            jQuery("#underline-color").on("change", function () {
-                if (jQuery('#heading-underline').attr('checked')) {
-                    var idvalue = jQuery('#underline-color').val();
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{  border-bottom: 1px solid " + idvalue + ";} </style>").appendTo(".live-data-preview");
-                } else {
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{ border-bottom: none;} </style>").appendTo(".live-data-preview");
+            jQuery('#heading-underline-no').change(function () {
+                if (jQuery(this).prop('checked')) {
+                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{  border-bottom: none;} </style>").appendTo(".iheb-preview-data");
                 }
-            });
-            jQuery("#heading-padding-top").on("change", function () {
-                var idvalue = jQuery('#heading-padding-top').val() + '%';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{ padding-top: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
             });
             jQuery("#heading-padding-bottom").on("change", function () {
-                var idvalue = jQuery('#heading-padding-bottom').val() + '%';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{ padding-bottom: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                var idvalue = jQuery('#heading-padding-bottom').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ padding-bottom: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
-            jQuery("#text-shadow-color").on("change", function () {
-                var idvalue = jQuery('#heading-padding-bottom').val() + '%';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{     text-shadow: 0 0 1px " + idvalue + ", 0 1px 2px rgba(0, 0, 0, 0.3); ;} </style>").appendTo(".live-data-preview");
+            jQuery("#heading-margin-bottom").on("change", function () {
+                var idvalue = jQuery('#heading-margin-bottom').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3{ margin-bottom: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#heading-padding-bottom").on("change", function () {
+                var idvalue = jQuery('#heading-padding-bottom').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .image-ultimate-info h3{     text-shadow: 0 0 1px " + idvalue + ", 0 1px 2px rgba(0, 0, 0, 0.3); ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#desc-font-size").on("change", function () {
                 var idvalue = jQuery('#desc-font-size').val() + 'px';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .image-ultimate-info p{ font-size: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .iheu-info p{ font-size: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#desc-font-color").on("change", function () {
                 var idvalue = jQuery('#desc-font-color').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .image-ultimate-info p{ color: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .iheu-info p{ color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery('#desc-font-familly').fontselect().change(function () {
                 var font = jQuery(this).val().replace(/\+/g, ' ');
                 font = font.split(':');
-                jQuery("<style type='text/css'>  .image-ultimate-hover-<?php echo $styleid; ?>  .image-ultimate-info p{ font-family:" + font[0] + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'>  .image-ultimate-hover-<?php echo $styleid; ?>  .iheu-info p{ font-family:" + font[0] + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#desc-font-weight").on("change", function () {
                 var idvalue = jQuery('#desc-font-weight').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .image-ultimate-info p{ font-weight: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
-            });
-            jQuery("#desc-padding-top").on("change", function () {
-                var idvalue = jQuery('#desc-padding-top').val() + '%';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .image-ultimate-info p{ padding-top: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .iheu-info p{ font-weight: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#desc-padding-bottom").on("change", function () {
-                var idvalue = jQuery('#desc-padding-bottom').val() + '%';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .image-ultimate-info p{ padding-bottom: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                var idvalue = jQuery('#desc-padding-bottom').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?>  .iheu-info p{ padding-bottom: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-font-size").on("change", function () {
                 var idvalue = jQuery('#bottom-font-size').val() + 'px';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ font-size: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ font-size: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-font-color").on("change", function () {
                 var idvalue = jQuery('#bottom-font-color').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ color: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ border-color: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ border-color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-font-background").on("change", function () {
                 var idvalue = jQuery('#bottom-font-background').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ background-color: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ background-color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery('#bottom-font-familly').fontselect().change(function () {
                 var font = jQuery(this).val().replace(/\+/g, ' ');
                 font = font.split(':');
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ font-family:" + font[0] + ";} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ font-family:" + font[0] + ";} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-font-weight").on("change", function () {
                 var idvalue = jQuery('#bottom-font-weight').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ font-weight: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ font-weight: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-hover-color").on("change", function () {
                 var idvalue = jQuery('#bottom-hover-color').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button:hover{ color: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button:hover{ color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-hover-background").on("change", function () {
                 var idvalue = jQuery('#bottom-hover-background').val();
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button:hover{ background-color: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button:hover{ background-color: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button:hover{ background-color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#bottom-border-radius").on("change", function () {
+                var idvalue = jQuery('#bottom-border-radius').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ border-radius: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-padding-top-bottom").on("change", function () {
                 var idvalue = jQuery('#bottom-padding-top-bottom').val() + 'px';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ padding-top: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ padding-bottom: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ padding-top: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ padding-bottom: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-padding-left-right").on("change", function () {
                 var idvalue = jQuery('#bottom-padding-left-right').val() + 'px';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ padding-left: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ padding-right: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ padding-left: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ padding-right: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             var idvalues = jQuery('#bottom-align').val();
-            if (idvalues === "float: left ;") {
+            if (idvalues === "float: left;") {
                 jQuery(".bottom-margin-right-js").slideUp();
                 jQuery(".bottom-margin-left-js").slideDown();
             }
-            if (idvalues === 'margin: 0 auto ;') {
+            if (idvalues === 'margin: 0 auto;') {
                 jQuery(".bottom-margin-right-js").slideUp();
                 jQuery(".bottom-margin-left-js").slideUp();
             }
@@ -946,43 +349,594 @@ function iheu_jquery_file_pass($styleid) {
             }
             jQuery("#bottom-margin-left").on("change", function () {
                 var idvalue = jQuery('#bottom-margin-left').val() + '%';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ margin-left: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ margin-left: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-margin-right").on("change", function () {
                 var idvalue = jQuery('#bottom-margin-right').val() + '%';
-                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ margin-right: " + idvalue + " ;} </style>").appendTo(".live-data-preview");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ margin-right: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
             jQuery("#bottom-align").on("change", function () {
                 var idvalue = jQuery('#bottom-align').val();
-                if (idvalue === "float: left ;") {
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ float: left ;} </style>").appendTo(".live-data-preview");
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ margin-left:" + jQuery('#bottom-margin-left').val() + "% ;} </style>").appendTo(".live-data-preview");
+                if (idvalue === "float: left;") {
+                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ float: left;} </style>").appendTo(".iheb-preview-data");
+                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ margin-left:" + jQuery('#bottom-margin-left').val() + "% ;} </style>").appendTo(".iheb-preview-data");
                     jQuery(".bottom-margin-right-js").slideUp();
                     jQuery(".bottom-margin-left-js").slideDown();
                 }
-                if (idvalue === 'margin: 0 auto ;') {
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ margin: 0 auto ;} </style>").appendTo(".live-data-preview");
+                if (idvalue === 'margin: 0 auto;') {
+                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ margin: 0 auto ; float: none;} </style>").appendTo(".iheb-preview-data");
                     jQuery(".bottom-margin-right-js").slideUp();
                     jQuery(".bottom-margin-left-js").slideUp();
                 }
                 if (idvalue === 'float: right;') {
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ float: right;} </style>").appendTo(".live-data-preview");
-                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.image-ultimate-button{ margin-right:" + jQuery('#bottom-margin-right').val() + "% ;} </style>").appendTo(".live-data-preview");
+                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ float: right;} </style>").appendTo(".iheb-preview-data");
+                    jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{ margin-right:" + jQuery('#bottom-margin-right').val() + "% ;} </style>").appendTo(".iheb-preview-data");
                     jQuery(".bottom-margin-right-js").slideDown();
                     jQuery(".bottom-margin-left-js").slideUp();
                 }
             });
-            jQuery("#iheu-image-style-square").on("change", function () {
-                if (jQuery('#iheu-image-style-square').attr('checked')) {
-                    jQuery(".image-ultimate-hover-<?php echo $styleid; ?>").removeClass("image-ultimate-hover-circle");
-                }
+            jQuery("#button-font-size").on("change", function () {
+                var idvalue = jQuery('#button-font-size').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa{ font-size: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
-            jQuery("#iheu-image-style-circle").on("change", function () {
-                if (jQuery('#iheu-image-style-circle').attr('checked')) {
-                    jQuery(".image-ultimate-hover-<?php echo $styleid; ?>").addClass("image-ultimate-hover-circle");
-                }
+            jQuery("#button-font-color").on("change", function () {
+                var idvalue = jQuery('#button-font-color').val();
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa{ color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
             });
+            jQuery("#button-font-background").on("change", function () {
+                var idvalue = jQuery('#button-font-background').val();
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa{ background-color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#button-hover-color").on("change", function () {
+                var idvalue = jQuery('#button-hover-color').val();
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa:hover{ color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#button-hover-background").on("change", function () {
+                var idvalue = jQuery('#button-hover-background').val();
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa:hover{ background-color: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#button-border-radius").on("change", function () {
+                var idvalue = jQuery('#button-border-radius').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa{ border-radius: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#button-height-width").on("change", function () {
+                var idvalue = jQuery('#button-height-width').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa{ width: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa{ height: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data .fa{ line-height: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+            });
+            jQuery("#button-margin-right").on("change", function () {
+                var idvalue = jQuery('#button-margin-right').val() + 'px';
+                jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data a:first-child{ margin-right: " + idvalue + " ;} </style>").appendTo(".iheb-preview-data");
+            });
+
+
+
         });
     </script>
+    <?php
+}
+
+function iheu_button_left_admin_panel($styledata) {
+    ?>
+    <div class="col-sm-6 nopadding">
+        <select class="form-control" id="bottom-align" name="bottom-align">
+            <option value="float: left;"     <?php
+            $bottomalign = $styledata[77];
+            if ($bottomalign == 'float: left;') {
+                echo 'selected';
+            };
+            ?>>Left</option>
+            <option value="margin: 0 auto;"     <?php
+            if ($bottomalign == 'margin: 0 auto;') {
+                echo 'selected';
+            };
+            ?>>Center</option>
+            <option value="float: right;"     <?php
+            if ($bottomalign == 'float: right;') {
+                echo 'selected';
+            };
+            ?>>Right</option>
+        </select>
+    </div>
+    <?php
+}
+
+function iheu_headign_underline_admin_panel($data) {
+    ?>
+
+    <label class="btn btn-info <?php
+    if ($data == 'yes') {
+        echo 'active';
+    }
+    ?>">
+        <input type="radio" name="heading-underline" id="heading-underline-yes" autocomplete="off"  value="yes" <?php
+        if ($data == 'yes') {
+            echo 'checked';
+        }
+        ?>> Yes
+    </label>
+    <label class="btn btn-info <?php
+    if ($data == 'no') {
+        echo 'active';
+    }
+    ?>">
+        <input type="radio" name="heading-underline" id="heading-underline-no" autocomplete="off" value="no" <?php
+        if ($data == 'no') {
+            echo 'checked';
+        }
+        ?>> No
+    </label>
+
+    <?php
+}
+
+function iheu_content_alignment_admin_data($data) {
+    ?>
+
+    <div class="col-sm-6 nopadding">
+        <select class="form-control" id="content-alignment" name="content-alignment">
+            <option <?php
+            if ($data == 'vertical-align: top;text-align: left;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: top;text-align: left;">Top Left</option>
+            <option <?php
+            if ($data == 'vertical-align: top;text-align: center;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: top;text-align: center;">Top Center</option>
+            <option <?php
+            if ($data == 'vertical-align: top;text-align: right;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: top;text-align: right;">Top Right</option>
+            <option <?php
+            if ($data == 'vertical-align: middle;text-align: left;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: middle;text-align: left;">Middle Left</option>
+            <option <?php
+            if ($data == 'vertical-align: middle;text-align: center;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: middle;text-align: center;">Middle Center</option>
+            <option <?php
+            if ($data == 'vertical-align: middle;text-align: right;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: middle;text-align: right;">Middle Right</option>
+            <option <?php
+            if ($data == 'vertical-align: bottom;text-align: left;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: bottom;text-align: left;">Bottom Left</option>
+            <option <?php
+            if ($data == 'vertical-align: bottom;text-align: center;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: bottom;text-align: center;">Bottom Center</option>
+            <option <?php
+            if ($data == 'vertical-align: bottom;text-align: right;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: bottom;text-align: right;">Bottom Right</option>
+        </select>
+    </div>
+    <?php
+}
+
+function iheu_item_admin_data($data) {
+    ?>
+    <option value="image-ultimate-responsive-1"     <?php
+    if ($data == 'image-ultimate-responsive-1') {
+        echo 'selected';
+    };
+    ?>>Single Item per Row</option>
+    <option value="image-ultimate-responsive-2"     <?php
+    if ($data == 'image-ultimate-responsive-2') {
+        echo 'selected';
+    };
+    ?>>2 Items per Row</option>
+    <option value="image-ultimate-responsive-3"     <?php
+    if ($data == 'image-ultimate-responsive-3') {
+        echo 'selected';
+    };
+    ?>>3 Items per Row</option>
+    <option value="image-ultimate-responsive-4"     <?php
+    if ($data == 'image-ultimate-responsive-4') {
+        echo 'selected';
+    };
+    ?>>4 Items per Row</option>
+    <option value="image-ultimate-responsive-5"     <?php
+    if ($data == 'image-ultimate-responsive-5') {
+        echo 'selected';
+    };
+    ?>>5 Items per Row</option>
+    <option value="image-ultimate-responsive-6"     <?php
+    if ($data == 'image-ultimate-responsive-6') {
+        echo 'selected';
+    };
+    ?>>6 Items per Row</option>
+
+    <?php
+}
+
+function iheu_image_animation_admin_data($data) {
+    ?>
+
+    <optgroup label="Attention Seekers">
+        <option <?php
+        if ($data == 'bounce') {
+            echo 'selected';
+        }
+        ?> value="bounce">bounce</option>
+        <option <?php
+        if ($data == 'flash') {
+            echo 'selected';
+        }
+        ?> value="flash">flash</option>
+        <option <?php
+        if ($data == 'pulse') {
+            echo 'selected';
+        }
+        ?> value="pulse">pulse</option>
+        <option <?php
+        if ($data == 'rubberBand') {
+            echo 'selected';
+        }
+        ?> value="rubberBand">rubberBand</option>
+        <option <?php
+        if ($data == 'shake') {
+            echo 'selected';
+        }
+        ?> value="shake">shake</option>
+        <option <?php
+        if ($data == 'swing') {
+            echo 'selected';
+        }
+        ?> value="swing">swing</option>
+        <option <?php
+        if ($data == 'tada') {
+            echo 'selected';
+        }
+        ?> value="tada">tada</option>
+        <option <?php
+        if ($data == 'wobble') {
+            echo 'selected';
+        }
+        ?> value="wobble">wobble</option>
+        <option <?php
+        if ($data == 'jello') {
+            echo 'selected';
+        }
+        ?> value="jello">jello</option>
+    </optgroup>
+    <optgroup label="Bouncing Entrances">
+        <option <?php
+        if ($data == 'bounceIn') {
+            echo 'selected';
+        }
+        ?> value="bounceIn">bounceIn</option>
+        <option <?php
+        if ($data == 'bounceInDown') {
+            echo 'selected';
+        }
+        ?> value="bounceInDown">bounceInDown</option>
+        <option <?php
+        if ($data == 'bounceInLeft') {
+            echo 'selected';
+        }
+        ?> value="bounceInLeft">bounceInLeft</option>
+        <option <?php
+        if ($data == 'bounceInRight') {
+            echo 'selected';
+        }
+        ?> value="bounceInRight">bounceInRight</option>
+        <option <?php
+        if ($data == 'bounceInUp') {
+            echo 'selected';
+        }
+        ?> value="bounceInUp">bounceInUp</option>
+    </optgroup>
+    <optgroup label="Fading Entrances">
+        <option <?php
+        if ($data == 'fadeIn') {
+            echo 'selected';
+        }
+        ?> value="fadeIn">fadeIn</option>
+        <option <?php
+        if ($data == 'fadeInDown') {
+            echo 'selected';
+        }
+        ?> value="fadeInDown">fadeInDown</option>
+        <option <?php
+        if ($data == 'fadeInDownBig') {
+            echo 'selected';
+        }
+        ?> value="fadeInDownBig">fadeInDownBig</option>
+        <option <?php
+        if ($data == 'fadeInLeft') {
+            echo 'selected';
+        }
+        ?> value="fadeInLeft">fadeInLeft</option>
+        <option <?php
+        if ($data == 'fadeInLeftBig') {
+            echo 'selected';
+        }
+        ?> value="fadeInLeftBig">fadeInLeftBig</option>
+        <option <?php
+        if ($data == 'fadeInRight') {
+            echo 'selected';
+        }
+        ?> value="fadeInRight">fadeInRight</option>
+        <option <?php
+        if ($data == 'fadeInRightBig') {
+            echo 'selected';
+        }
+        ?> value="fadeInRightBig">fadeInRightBig</option>
+        <option <?php
+        if ($data == 'fadeInUp') {
+            echo 'selected';
+        }
+        ?> value="fadeInUp">fadeInUp</option>
+        <option <?php
+        if ($data == 'fadeInUpBig') {
+            echo 'selected';
+        }
+        ?> value="fadeInUpBig">fadeInUpBig</option>
+    </optgroup>
+    <optgroup label="Flippers">
+        <option <?php
+        if ($data == 'flip') {
+            echo 'selected';
+        }
+        ?> value="flip">flip</option>
+        <option <?php
+        if ($data == 'flipInX') {
+            echo 'selected';
+        }
+        ?> value="flipInX">flipInX</option>
+        <option <?php
+        if ($data == 'flipInY') {
+            echo 'selected';
+        }
+        ?> value="flipInY">flipInY</option>
+    </optgroup>
+
+    <optgroup label="Lightspeed">
+        <option <?php
+        if ($data == 'lightSpeedIn') {
+            echo 'selected';
+        }
+        ?> value="lightSpeedIn">lightSpeedIn</option>
+    </optgroup>
+
+    <optgroup label="Rotating Entrances">
+        <option <?php
+        if ($data == 'rotateIn') {
+            echo 'selected';
+        }
+        ?> value="rotateIn">rotateIn</option>
+        <option <?php
+        if ($data == 'rotateInDownLeft') {
+            echo 'selected';
+        }
+        ?> value="rotateInDownLeft">rotateInDownLeft</option>
+        <option <?php
+        if ($data == 'rotateInDownRight') {
+            echo 'selected';
+        }
+        ?> value="rotateInDownRight">rotateInDownRight</option>
+        <option <?php
+        if ($data == 'rotateInUpLeft') {
+            echo 'selected';
+        }
+        ?> value="rotateInUpLeft">rotateInUpLeft</option>
+        <option <?php
+        if ($data == 'rotateInUpRight') {
+            echo 'selected';
+        }
+        ?> value="rotateInUpRight">rotateInUpRight</option>
+    </optgroup>
+    <optgroup label="Sliding Entrances">
+        <option <?php
+        if ($data == 'slideInUp') {
+            echo 'selected';
+        }
+        ?> value="slideInUp">slideInUp</option>
+        <option <?php
+        if ($data == 'slideInDown') {
+            echo 'selected';
+        }
+        ?> value="slideInDown">slideInDown</option>
+        <option <?php
+        if ($data == 'slideInLeft') {
+            echo 'selected';
+        }
+        ?> value="slideInLeft">slideInLeft</option>
+        <option <?php
+        if ($data == 'slideInRight') {
+            echo 'selected';
+        }
+        ?> value="slideInRight">slideInRight</option>
+    </optgroup>
+    <optgroup label="Zoom Entrances">
+        <option <?php
+        if ($data == 'zoomIn') {
+            echo 'selected';
+        }
+        ?> value="zoomIn">zoomIn</option>
+        <option <?php
+        if ($data == 'zoomInDown') {
+            echo 'selected';
+        }
+        ?> value="zoomInDown">zoomInDown</option>
+        <option <?php
+        if ($data == 'zoomInLeft') {
+            echo 'selected';
+        }
+        ?> value="zoomInLeft">zoomInLeft</option>
+        <option <?php
+        if ($data == 'zoomInRight') {
+            echo 'selected';
+        }
+        ?> value="zoomInRight">zoomInRight</option>
+        <option <?php
+        if ($data == 'zoomInRight') {
+            echo 'selected';
+        }
+        ?> value="zoomInRight">zoomInUp</option>
+    </optgroup>
+
+    <optgroup label="Specials">
+        <option <?php
+        if ($data == 'hinge') {
+            echo 'selected';
+        }
+        ?> value="hinge">hinge</option>
+        <option <?php
+        if ($data == 'rollIn') {
+            echo 'selected';
+        }
+        ?> value="rollIn">rollIn</option>
+    </optgroup>
+
+    <?php
+}
+
+function iheu_content_animation_admin_panel($contentanimation) {
+    ?>
+
+    <option value="iheu-fade-up" <?php
+    if ($contentanimation == 'iheu-fade-up') {
+        echo 'selected';
+    }
+    ?>>Fade Up</option>
+    <option value="iheu-fade-down" <?php
+    if ($contentanimation == 'iheu-fade-down') {
+        echo 'selected';
+    }
+    ?>>Fade Down</option>
+    <option value="iheu-fade-left" <?php
+    if ($contentanimation == 'iheu-fade-left') {
+        echo 'selected';
+    }
+    ?>>Fade Left</option>
+    <option value="iheu-fade-right" <?php
+    if ($contentanimation == 'iheu-fade-right') {
+        echo 'selected';
+    }
+    ?>>Fade Right</option>
+    <option value="iheu-fade-up-big" <?php
+    if ($contentanimation == 'iheu-fade-up-big') {
+        echo 'selected';
+    }
+    ?>>Fade Up Big</option>
+    <option value="iheu-fade-down-big" <?php
+    if ($contentanimation == 'iheu-fade-down-big') {
+        echo 'selected';
+    }
+    ?>>Fade Down Big</option>
+    <option value="iheu-fade-left-big" <?php
+    if ($contentanimation == 'iheu-fade-left-big') {
+        echo 'selected';
+    }
+    ?>>Fade Left Big</option>
+    <option value="iheu-fade-right-big" <?php
+    if ($contentanimation == 'iheu-fade-right-big') {
+        echo 'selected';
+    }
+    ?>>Fade Right Big</option>
+    <option value="iheu-zoom-in" <?php
+    if ($contentanimation == 'iheu-zoom-in') {
+        echo 'selected';
+    }
+    ?>>Zoom In</option>
+    <option value="iheu-zoom-out" <?php
+    if ($contentanimation == 'iheu-zoom-out') {
+        echo 'selected';
+    }
+    ?>>Zoom Out</option>
+    <option value="iheu-flip-x" <?php
+    if ($contentanimation == 'iheu-flip-x') {
+        echo 'selected';
+    }
+    ?>>Flip X</option>
+    <option value="iheu-flip-y" <?php
+    if ($contentanimation == 'iheu-flip-y') {
+        echo 'selected';
+    }
+    ?>>Flip Y</option>
+            <?php
+        }
+
+        function iheu_font_weight_admin_panel($fontweight) {
+            ?>
+    <option value="100"     <?php
+    if ($fontweight == '100') {
+        echo 'selected';
+    };
+    ?>>100</option>
+    <option value="200"     <?php
+    if ($fontweight == '200') {
+        echo 'selected';
+    };
+    ?>>200</option>
+    <option value="300"     <?php
+    if ($fontweight == '300') {
+        echo 'selected';
+    };
+    ?>>300</option>
+    <option value="400"     <?php
+    if ($fontweight == '400') {
+        echo 'selected';
+    };
+    ?>>400</option>
+    <option value="500"     <?php
+    if ($fontweight == '500') {
+        echo 'selected';
+    };
+    ?>>500</option>
+    <option value="600"     <?php
+    if ($fontweight == '600') {
+        echo 'selected';
+    };
+    ?>>600</option>
+    <option value="700"     <?php
+    if ($fontweight == '700') {
+        echo 'selected';
+    };
+    ?>>700</option>
+    <option value="800"     <?php
+    if ($fontweight == '800') {
+        echo 'selected';
+    };
+    ?>>800</option>
+    <option value="900"     <?php
+    if ($fontweight == '900') {
+        echo 'selected';
+    };
+    ?>>900</option>
+    <option value="normal" <?php
+    if ($fontweight == 'normal') {
+        echo 'selected';
+    };
+    ?>>Normal</option>
+    <option value="bold"    <?php
+    if ($fontweight == 'bold') {
+        echo 'selected';
+    };
+    ?>>Bold</option>
+    <option value="lighter" <?php
+    if ($fontweight == 'lighter') {
+        echo 'selected';
+    };
+    ?>>Lighter</option>
+    <option value="initial"   <?php
+    if ($fontweight == 'initial') {
+        echo 'selected';
+    };
+    ?>>Initial</option>
     <?php
 }

@@ -1,17 +1,16 @@
 <?php
 /*
-  Plugin Name: Image Hover Effects Ultimate with Visual Composer Extension
+  Plugin Name: Image Hover Effects Ultimate
   Plugin URI: https://www.oxilab.org/downloads/image-hover-ultimate-pro/
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 6.8.2
-  License: GPLv2 or later
+  Version: 6.9.1
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '6.8.1';
+$image_hover_ultimate_version = '6.9.1';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 
 add_shortcode('iheu_ultimate_oxi', 'iheu_ultimate_oxi_shortcode');
@@ -27,27 +26,43 @@ add_action('admin_menu', 'image_hover_ultimate_menu');
 
 function image_hover_ultimate_menu() {
     add_menu_page('Image Hover', 'Image Hover', 'manage_options', 'image-hover-ultimate', 'image_hover_ultimate_home');
-    add_submenu_page('image-hover-ultimate', 'List All ', 'List All', 'manage_options', 'image-hover-ultimate', 'image_hover_ultimate_home');
-    add_submenu_page('image-hover-ultimate', 'New Items', 'New Items', 'manage_options', 'image-hover-ultimate-new', 'image_hover_ultimate_new');
+    add_submenu_page('image-hover-ultimate', 'Image Hover Ultimate', 'Image Hover', 'manage_options', 'image-hover-ultimate', 'image_hover_ultimate_home');
+    add_submenu_page('image-hover-ultimate', 'General Effects', 'General Effects', 'manage_options', 'image-hover-ultimate-new', 'image_hover_ultimate_new');
+    add_submenu_page('image-hover-ultimate', 'Square Effects', 'Square Effects', 'manage_options', 'image-hover-ultimate-square', 'image_hover_ultimate_square');
+    add_submenu_page('image-hover-ultimate', 'Button Effects', 'Button Effects', 'manage_options', 'image-hover-ultimate-button', 'image_hover_ultimate_button');
     add_submenu_page('image-hover-ultimate', 'Other Plugins', 'Other Plugins', 'manage_options', 'image-hover-ultimate-other-plugins', 'image_hover_ultimate_other_plugins');
 }
 
 function image_hover_ultimate_home() {
-    if (!current_user_can('manage_options')) {
+    if (!current_user_can('edit_others_pages')) {
         wp_die(__('You do not have sufficient permissions to access this page.'));
     }
     include image_hover_ultimate_plugin_url . 'home.php';
 }
 
 function image_hover_ultimate_new() {
-    if (!current_user_can('manage_options')) {
+    if (!current_user_can('edit_others_pages')) {
         wp_die(__('You do not have sufficient permissions to access this page.'));
     }
     include image_hover_ultimate_plugin_url . 'admin.php';
 }
 
+function image_hover_ultimate_square() {
+    if (!current_user_can('edit_others_pages')) {
+        wp_die(__('You do not have sufficient permissions to access this page.'));
+    }
+    include image_hover_ultimate_plugin_url . 'square.php';
+}
+
+function image_hover_ultimate_button() {
+    if (!current_user_can('edit_others_pages')) {
+        wp_die(__('You do not have sufficient permissions to access this page.'));
+    }
+    include image_hover_ultimate_plugin_url . 'button.php';
+}
+
 function image_hover_ultimate_other_plugins() {
-    if (!current_user_can('manage_options')) {
+    if (!current_user_can('edit_others_pages')) {
         wp_die(__('You do not have sufficient permissions to access this page.'));
     }
     include image_hover_ultimate_plugin_url . 'other-plugins/other-plugins.php';
@@ -92,7 +107,11 @@ function image_hover_ultimate_install() {
                 files varchar(400),
                 buttom_text varchar(100),
                 link varchar(500),
-                image varchar(300),
+                image varchar(500),
+                data1 varchar(50),
+                data1link varchar(500),
+                data2 varchar(50),
+                data2link varchar(500),
 		PRIMARY KEY  (id)
 	) $charset_collate;";
 
@@ -119,12 +138,10 @@ function iheu_font_familly_special_charecter($data) {
     return $data;
 }
 
-//Visual Composer Data
+add_action('vc_before_init', 'iheu_oxi_VC_extension');
+add_shortcode('iheu_oxi_VC', 'iheu_oxi_VC_shortcode');
 
-add_action('vc_before_init', 'iheu_ultimate_VC_extension');
-add_shortcode('iheu_ultimate_oxi_VC', 'iheu_ultimate_oxi_VC_shortcode');
-
-function iheu_ultimate_oxi_VC_shortcode($atts) {
+function iheu_oxi_VC_shortcode($atts) {
     extract(shortcode_atts(array(
         'id' => ''
                     ), $atts));
@@ -133,7 +150,7 @@ function iheu_ultimate_oxi_VC_shortcode($atts) {
     return $data;
 }
 
-function iheu_ultimate_VC_extension() {
+function iheu_oxi_VC_extension() {
     global $wpdb;
     $data = $wpdb->get_results('SELECT * FROM ' . $wpdb->prefix . 'image_hover_ultimate_style ORDER BY id DESC', ARRAY_A);
     $vcdata = array();
@@ -142,7 +159,7 @@ function iheu_ultimate_VC_extension() {
     }
     vc_map(array(
         "name" => __("Image Hover Ultimate"),
-        "base" => "iheu_ultimate_oxi_VC",
+        "base" => "iheu_oxi_VC",
         "category" => __("Content"),
         "params" => array(
             array(
@@ -158,13 +175,22 @@ function iheu_ultimate_VC_extension() {
     ));
 }
 
+function iheu_video_toturial() {
+    ?>
+    <div class="iheu-admin-style-settings-div-css">
+        <iframe width="100%" height="500" src="https://www.youtube.com/embed/DIJDRzjLU2A" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <?php
+}
+
+
 function iheu_promote_free() {
     ?>
 
     <div class="iheu-admin-wrapper-promote">
         <div class="col-lg-5 col-md-5 hidden-sm hidden-xs">
-            <h1>Image Hover Effects  <span>Ultimate</span></h1>
-            <p>If you have any difficulties in using the options, please follow the link to <a href="http://www.oxilab.org/demo/image-hover-ultimate">Demo</a> </p>
+            <div class="iheu-h1">Image Hover Effects  <span>Ultimate</div>
+            <p>If you have any difficulties in using the options, please follow the link to <a href="http://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/">Documentation</a> </p>
         </div>
         <div class="col-lg-4 col-md-4 col-sm-12 col-xm-12">
             <p><a target="_blank" href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/" class="ctu-admin-wrapper-promote-botton"><i class="fa fa-cart-plus" aria-hidden="true"></i> Upgrade NOW </a> <br> Just click on "Upgrade NOW" to get Pro Version only $10.99.</p>
@@ -179,7 +205,6 @@ function iheu_promote_free() {
     <?php
 }
 
-// VAF Framework Loading
 if (!class_exists('VP_IHEB_OXI_AutoLoader')) {
     defined('VP_IHEB_OXI_VERSION') or define('VP_IHEB_OXI_VERSION', '2.0');
     defined('VP_IHEB_OXI_URL') or define('VP_IHEB_OXI_URL', plugin_dir_url(__FILE__));
@@ -209,15 +234,6 @@ function iheb_oxi_custom_post_calling() {
 
 add_action('init', 'iheb_oxi_custom_post_calling');
 
-function image_hover_ultimate_menus_other_plugins() {
-    if (!current_user_can('manage_options')) {
-        wp_die(__('You do not have sufficient permissions to access this page.'));
-    }
-    include_once( plugin_dir_path(__FILE__) . 'other-plugins/other-plugins.php' );
-}
-
-require (VP_IHEB_OXI_DIR . 'admin/icon.php');
-
 // Loading Option Framework Main Metaboxes 
 new VP_Metabox(array
     (
@@ -230,5 +246,4 @@ new VP_Metabox(array
 // calling shortcode
 require (VP_IHEB_OXI_DIR . 'admin/views.php');
 require (VP_IHEB_OXI_DIR . 'admin/shortcode.php');
-
 

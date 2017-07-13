@@ -16,25 +16,30 @@
     float: left;
 }
 .iheb-admin-style-select-panel{
-    width: 100%;
+    width:calc(50% - 8px);
     float: left;
-    margin-right: 15px;
-    background-color: #F1F1F1;
+    background-color: #f3f3f3;
     border-radius: 5px;
     border: 1px solid #898989;
     box-shadow: 0 0 3px #898989;
     margin-bottom: 20px;
 }
+.iheb-admin-style-select-panel.margin{
+    margin-right: 16px;
+}
+
 .iheb-admin-style-select-panel-upper{
     width: 100%;
     float: left;
-    padding: 30px 10px;
+    padding: 20px 10px;
+    background-color: #f3f3f3;
 }
 .iheb-admin-style-select-panel-bottom{
     width: 100%;
     float: left;
     background-color: #fff;
     padding: 15px;
+    border-top: 1px solid #ccc;
 }
 .iheb-admin-style-select-panel-bottom-left{
     width:calc(100% - 120px);
@@ -43,11 +48,22 @@
     text-align: center;
 
 }
+.iheb-admin-style-select-panel-bottom-left span{
+    color:   #30c2f3;
+    font-size: 16px;
+}
 .iheb-admin-style-select-panel-bottom-right{
     width: 120px;
     float: left;
     text-align: center;
 }
+.iheb-admin-style-select-panel-bottom-right em{
+    font-style: normal;
+    color: orangered;
+    line-height: 34px;
+    font-size: 24px;
+    }
+
 .iheu-style-panel-left{
     width: calc(100% - 300px);
     float: left;
@@ -550,6 +566,7 @@
     display: block;
 }
 
+
 .iheu-admin-wrapper-promote{
     width: 100%;
     float: left;
@@ -559,8 +576,8 @@
     color: #fff;
     margin-bottom: 20px;
 }
-.iheu-admin-wrapper-promote h1{
-    font-size: 35px;
+.iheu-admin-wrapper-promote .iheu-h1{
+    font-size: 40px;
     line-height: 1.1;
     margin-bottom: 20px;
     text-align: center;
@@ -574,14 +591,10 @@
     text-align: center;
 }
 .iheu-admin-wrapper-promote .iheu-admin-wrapper-promote-rate p{
-   
+
     text-align: left;
 }
-.iheb-admin-style-select-panel-bottom-right em{
-    font-size: 24px;
-    color:  tomato;
-    font-weight: 600;
-}
-.form-group .control-label span{
-    color:tomato;
+
+.form-group span{
+    color: orangered
 }
