@@ -25,13 +25,18 @@ jQuery(document).ready(function () {
     });
     jQuery('#iheb-add-new-item').on('click', function () {
         jQuery("#iheb-add-new-item-data").modal("show");
-         jQuery("#iheu-image-upload-url").val(null);
+        jQuery("#iheu-image-upload-url").val(null);
+        jQuery("#iheu-hover-image-upload-url").val(null);
         jQuery("#iheu-title").val(null);
+        jQuery("#iheu-icon-2-link").val(null);
+        jQuery("#iheu-icon-2").val(null);
+        jQuery("#iheu-icon-1-link").val(null);
+        jQuery("#iheu-icon-1").val(null);
         jQuery("#iheu-desc").val(null);
         jQuery("#iheu-bottom").val(null);
         jQuery("#iheu-link").val(null);
         jQuery("#item-id").val(null);
     });
     jQuery('[data-toggle="tooltip"]').tooltip();
-    
+
 });

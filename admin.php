@@ -117,6 +117,18 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $ite
                             </div>
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
+                        <div class="form-group">
+                            <label for="ctu-title">Hover Background Image <span>Pro Only</span></label>
+                            <div class="col-xs-12-div">
+                                <div class="col-xs-8-div">
+                                    <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
+                                </div>
+                                <div class="col-xs-4-div">
+                                    <button type="button" id="iheu-hover-image-upload-button" name="iheu-hover-image-upload-button" class="btn btn-default">Upload Image</button>
+                                </div>
+                            </div>
+                            <small class="form-text text-muted">This Image will shown as Background image on Hover Image.</small>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">

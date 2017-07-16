@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 6.9.1
+  Version: 7.2
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '6.9.1';
+$image_hover_ultimate_version = '7.2';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 
 add_shortcode('iheu_ultimate_oxi', 'iheu_ultimate_oxi_shortcode');
@@ -108,6 +108,7 @@ function image_hover_ultimate_install() {
                 buttom_text varchar(100),
                 link varchar(500),
                 image varchar(500),
+                hoverimage varchar(500),
                 data1 varchar(50),
                 data1link varchar(500),
                 data2 varchar(50),
@@ -178,7 +179,7 @@ function iheu_oxi_VC_extension() {
 function iheu_video_toturial() {
     ?>
     <div class="iheu-admin-style-settings-div-css">
-        <iframe width="100%" height="500" src="https://www.youtube.com/embed/DIJDRzjLU2A" frameborder="0" allowfullscreen></iframe>
+        <iframe width="100%" height="500" src="https://www.youtube.com/embed/fUZ1SC0UAtY" frameborder="0" allowfullscreen></iframe>
     </div>
     <?php
 }
@@ -199,7 +200,7 @@ function iheu_promote_free() {
             <p> <i class="fa fa-heart" aria-hidden="true"></i>  <a target="_blank" href="https://wordpress.org/support/plugin/image-hover-effects-ultimate/reviews/">Rate Us</a></p>
             <p> <i class="fa fa-life-ring" aria-hidden="true"></i>  <a target="_blank" href="https://wordpress.org/support/plugin/image-hover-effects-ultimate/">Support Ticket</a></p>
             <p> <i class="fa fa-envelope" aria-hidden="true"></i>  <a target="_blank" href="https://www.oxilab.org/contact-us/">Contact Oxilab</a></p>
-            <p> <i class="fa fa-youtube" aria-hidden="true"></i> <a target="_blank" href="https://youtu.be/DIJDRzjLU2A">Video Tutorials</a></p>
+            <p> <i class="fa fa-youtube" aria-hidden="true"></i> <a target="_blank" href="https://youtu.be/fUZ1SC0UAtY">Video Tutorials</a></p>
         </div>
     </div>
     <?php

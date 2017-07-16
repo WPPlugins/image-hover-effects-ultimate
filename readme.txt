@@ -2,7 +2,7 @@
 Contributors: Biplob Adhikari
 Tags: 3d, responsive, responsive image effects, awesome css3 effects, awesome image effects, image style, modern style, CSS Animation, css effects, css3, responsive plugin, css3 effects, effects, effects css3, responsive images, css3 powered effects, effects hover, hover, hover css effects, hover effects, mouse over top hover effects wordpress, animated image wp, 3d style effects, top image effects for wordpress, top image caption for wordpress, wordpress image hover plugin, image styles wordpress, best photo caption, best hover effects, best image caption wordpress, wordpress animation, css3 image caption, hover effect, css3 hover effects, css3 transition, animation, button, circle, css3, creative, css, effect, gallery, grid, hover, image, material, minimal, 3d, animated, animation, clean, css, css3, effects, hover, gallery, grid, hover, square, thumbnail, transition, caption, css3, hover, image, Caption Wordpress Plugin, latest css3 effects, Css Caption Plugin, pure css3 effects, awesome image effects, responsive hover effects, gallery, photogallery, photos, text effect, thumbnails, wordpress hover, ihover wordpress plugin, image hover, wp image caption, css3 transition, content hover, captions, image captions, pure css3 effects, css3 hover item, css3 effects for wordpress, 2016 top image caption. 
 Requires at least: 3.0.1
-Stable tag: 6.9.1
+Stable tag: 7.2
 Tested up to: 4.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +21,7 @@ Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hov
 
 Your suggestions will make this plugin even better, so <a href="https://www.oxilab.org/contact-us/">let us know</a> if you need any assistance or help.
 
->[Live Demo ](https://www.oxilab.org/image-hover-effects-ultimate-demo "Live Demo Of Hover Effects Effects Ultimate") | [Documentation](http://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/ "Documentation") | [Video tutorial](https://youtu.be/KUUgYzE3nqI "Watch video tutorial") | [Support forum](https://wordpress.org/support/plugin/image-hover-effects-ultimate/ "Free support")
+>[Live Demo ](https://www.oxilab.org/image-hover-effects-ultimate-demo "Live Demo Of Hover Effects Effects Ultimate") | [Documentation](http://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/ "Documentation") | [Video tutorial](https://youtu.be/fUZ1SC0UAtY "Watch video tutorial") | [Support forum](https://wordpress.org/support/plugin/image-hover-effects-ultimate/ "Free support")
 
 <strong>Builtin Visual Composer Extension</strong>
 
@@ -33,7 +33,7 @@ Oxilab Developer make more easier to Visual Composer Users by adding awesome pan
 	<li><a href="https://www.oxilab.org/image-hover-effects-ultimate-demo-general">Demo 1(General Hover Effects)</a></li>
 	<li><a href="https://www.oxilab.org/image-hover-effects-ultimate-demo-square">Demo 2 (Square Hover Effects)</a></li>
 	<li><a href="https://www.oxilab.org/image-hover-effects-ultimate-demo-button">Demo 3 (Button Effects)</a></li>
-	<li><a href="https://youtu.be/DIJDRzjLU2A">How to Use (Video)</a></li>
+	<li><a href="https://youtu.be/fUZ1SC0UAtY">How to Use (Video)</a></li>
 	<li><a href="http://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/">How to Use (Documentation)</a></li>
 	<li><a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate/">Help and Support</a></li>
 	<li><a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/">Upgrade to Pro</a></li>
@@ -116,6 +116,9 @@ That’s all about the installation process. For further query you’re welcome 
 
 
 == Changelog ==
+
+= 7.2 = 
+*Add hover Second Image
 
 = 6.9.1 = 
 *Solved image Problem
