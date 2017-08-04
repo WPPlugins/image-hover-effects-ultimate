@@ -6,7 +6,7 @@ wp_enqueue_script('jQuery');
 if (!current_user_can('edit_others_pages')) {
     wp_die(__('You do not have sufficient permissions to access this page.'));
 }
-if ($_POST['submit'] != '' && $_POST['submit'] == 'Save' && $_POST['style'] != '') {
+if (!empty($_POST['submit']) && $_POST['submit'] == 'Save' && $_POST['style'] != '') {
     if ($_POST['style'] == 'general-1') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
@@ -32,6 +32,57 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save' && $_POST['style'] != '
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |left_to_right|';
     }
+    
+    if ($_POST['style'] == 'general-6') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |scale_up|';
+    }
+    if ($_POST['style'] == 'general-7') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |left_to_right|';
+    }
+    if ($_POST['style'] == 'general-8') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |left_to_right|';
+    }
+    if ($_POST['style'] == 'general-9') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |left_to_right|';
+    }
+    if ($_POST['style'] == 'general-10') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |80|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |top_to_bottom|';
+    }
+    if ($_POST['style'] == 'general-11') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |left_to_right|';
+    }
+    if ($_POST['style'] == 'general-12') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |left_to_right|';
+    }
+    if ($_POST['style'] == 'general-13') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||';
+    }
+    if ($_POST['style'] == 'general-14') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||iheu-directions |left_to_right|';
+    }
+    if ($_POST['style'] == 'general-15') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |15|background-color |rgba(0, 146, 194, 1)|content-alignment |vertical-align: middle;text-align: center;|open-in-new-tab ||image-animation |zoomIn|animation-durations |1|content-animation |iheu-fade-up|inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size |20|heading-font-color |#ffffff|heading-font-familly |Open+Sans|heading-font-weight |600|heading-underline |no|heading-padding-bottom |0|heading-margin-bottom |10|desc-font-size |16|desc-font-color |#ffffff|desc-font-familly |Open+Sans|desc-font-weight |300|desc-padding-bottom |20|bottom-font-size |14|bottom-font-color |#ffffff|bottom-font-background |rgba(126, 0, 158, 1)|bottom-font-familly |Open+Sans|bottom-font-weight |300|bottom-hover-color |#7e009e|bottom-hover-background |rgba(255, 255, 255, 1)|bottom-border-radius |5|bottom-padding-top-bottom |10|bottom-padding-left-right |10|bottom-align |margin: 0 auto;|bottom-margin-left |10|bottom-margin-right |10|iheu-css ||';
+    }
     global $wpdb;
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
     $wpdb->query($wpdb->prepare("INSERT INTO {$table_name} (name, style_name, css) VALUES ( %s, %s, %s )", array($name, $style_name, $css)));
@@ -45,12 +96,12 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save' && $_POST['style'] != '
     echo '<script type="text/javascript"> document.location.href = "' . $url . '"; </script>';
     exit;
 }
-$iheuimage1 = 'https://www.oxilab.org/wp-content/uploads/2017/07/1.jpg';
-$iheuimage2 = 'https://www.oxilab.org/wp-content/uploads/2017/07/2.jpg';
-$iheuimage3 = 'https://www.oxilab.org/wp-content/uploads/2017/07/3.jpg';
-$iheuimage4 = 'https://www.oxilab.org/wp-content/uploads/2017/07/4.jpg';
-$iheuimage5 = 'https://www.oxilab.org/wp-content/uploads/2017/07/5.jpg';
-$iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
+$iheuimage1 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/1.jpg';
+$iheuimage2 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/2.jpg';
+$iheuimage3 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/3.jpg';
+$iheuimage4 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/4.jpg';
+$iheuimage5 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/5.jpg';
+$iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg';
 ?>
 
 
@@ -1958,8 +2009,33 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 6 <span>3 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                           <em>Pro only</em>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-6-data">Select</button>
                         </div>
+                    </div>
+                    <div class="modal fade" id="iheu-general-6-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-6">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
@@ -2244,10 +2320,34 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 7 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em> 
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-7-data">Select</button>
                         </div>
                     </div>
-             
+                    <div class="modal fade" id="iheu-general-7-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-7">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -2629,7 +2729,7 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 8 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                       <em>Pro only</em>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-8-data">Select</button>
                         </div>
                     </div>
                     <div class="modal fade" id="iheu-general-8-data" >
@@ -2939,8 +3039,33 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 9 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-9-data">Select</button>
                         </div>
+                    </div>
+                    <div class="modal fade" id="iheu-general-9-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-9">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
                 <div class="iheb-admin-style-select-panel">
@@ -3182,10 +3307,34 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 10 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-10-data">Select</button>
                         </div>
                     </div>
-               
+                    <div class="modal fade" id="iheu-general-10-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-10">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -3519,10 +3668,34 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 11 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em> 
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-11-data">Select</button>
                         </div>
                     </div>
-                
+                    <div class="modal fade" id="iheu-general-11-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-11">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -3872,8 +4045,33 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 12 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-12-data">Select</button>
                         </div>
+                    </div>
+                    <div class="modal fade" id="iheu-general-12-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-12">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
@@ -4079,8 +4277,33 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 13 <span>Single Effect</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                      <em>Pro only</em>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-13-data">Select</button>
                         </div>
+                    </div>
+                    <div class="modal fade" id="iheu-general-13-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-13">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </div>
                 <div class="iheb-admin-style-select-panel">
@@ -4444,10 +4667,34 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 14 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em> 
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-14-data">Select</button>
                         </div>
                     </div>
-             
+                    <div class="modal fade" id="iheu-general-14-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-14">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -4678,10 +4925,34 @@ $iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
                             Style 15 <span>Single Effect</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                       <em>Pro only</em>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-general-15-data">Select</button>
                         </div>
                     </div>
-          
+                    <div class="modal fade" id="iheu-general-15-data" >
+                        <form method="post">
+                            <div class="modal-dialog modal-sm">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                        <h4 class="modal-title">Style Settings</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="form-group row form-group-sm">
+                                            <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                            <div class="col-sm-6 nopadding">
+                                                <input class="form-control" type="text" value=""  name="style-name">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <input type="hidden" name="style" value="general-15">
+                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                        <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">

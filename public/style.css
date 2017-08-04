@@ -9,14 +9,13 @@
     width: 100%;
     float:left;
 }
-.image-ultimate-hover .iheu-img{
-    pointer-events: none;
-}
-.image-ultimate-hover a{
+.image-ultimate-hover a, .image-ultimate-hover a:hover,
+.image-ultimate-hover a:focus, .image-ultimate-hover a:active{
     cursor: pointer;
+    box-shadow: none !important;
 }
 .image-ultimate-hover .iheu-img:before{
-        z-index: +1;
+    z-index: +1;
 }
 .image-ultimate-hover .iheu-img img{
     width: 100%;
@@ -25,12 +24,18 @@
     left: 0;
     top: 0;
 }
+.image-ultimate-hover  img{
+    box-shadow: none !important;
+}
+.image-ultimate-hover:hover{
+    z-index: 5;
+}
 .image-ultimate-container * { -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
-    box-sizing: border-box;
-    -webkit-transition: all 0.35s ease-in-out;
-    -moz-transition: all 0.35s ease-in-out;
-    transition: all 0.35s ease-in-out;
+                              -moz-box-sizing: border-box;
+                              box-sizing: border-box;
+                              -webkit-transition: all 0.35s ease-in-out;
+                              -moz-transition: all 0.35s ease-in-out;
+                              transition: all 0.35s ease-in-out;
 }
 .image-ultimate-responsive-1{
     width: 100%;
@@ -61,6 +66,9 @@
     .image-ultimate-responsive-4, .image-ultimate-responsive-3{
         width: 50%;
     }
+    .image-ultimate-responsive-2{
+        width: 100%;
+    }
 }
 
 @media only screen and (max-width: 600px){
@@ -69,6 +77,9 @@
     }
 
     .image-ultimate-responsive-4, .image-ultimate-responsive-3{
+        width: 100%;
+    }
+    .image-ultimate-responsive-2{
         width: 100%;
     }
 }
@@ -1731,11 +1742,7 @@
 .image-ultimate-hover .iheu-zoom-out,
 .image-ultimate-hover .iheu-flip-x,
 .image-ultimate-hover .iheu-flip-y{
-    -webkit-transition: all .6s ease;
-    -o-transition: all .6s ease;
-    -moz-transition: all .6s ease;
-    transition: all .6s ease;
-     opacity: 0;
+    opacity: 0;
 }
 .image-ultimate-hover:hover .iheu-fade-up,
 .image-ultimate-hover:hover .iheu-fade-down,
@@ -1748,7 +1755,19 @@
 .image-ultimate-hover:hover .iheu-zoom-in,
 .image-ultimate-hover:hover .iheu-zoom-out,
 .image-ultimate-hover:hover .iheu-flip-x,
-.image-ultimate-hover:hover .iheu-flip-y{
+.image-ultimate-hover:hover .iheu-flip-y,
+.image-ultimate-hover .iheu-touch .iheu-fade-up,
+.image-ultimate-hover .iheu-touch .iheu-fade-down,
+.image-ultimate-hover .iheu-touch .iheu-fade-left,
+.image-ultimate-hover .iheu-touch .iheu-fade-right,
+.image-ultimate-hover .iheu-touch .iheu-fade-up-big,
+.image-ultimate-hover .iheu-touch .iheu-fade-down-big,
+.image-ultimate-hover .iheu-touch .iheu-fade-left-big,
+.image-ultimate-hover .iheu-touch .iheu-fade-right-big,
+.image-ultimate-hover .iheu-touch .iheu-zoom-in,
+.image-ultimate-hover .iheu-touch .iheu-zoom-out,
+.image-ultimate-hover .iheu-touch .iheu-flip-x,
+.image-ultimate-hover .iheu-touch .iheu-flip-y{
     -webkit-transform: translate(0, 0) scale(1) rotate(0);
     -moz-transform: translate(0, 0) scale(1) rotate(0);
     -ms-transform: translate(0, 0) scale(1) rotate(0);
@@ -1756,3 +1775,17 @@
     transform: translate(0, 0) scale(1) rotate(0);
     opacity: 1;
 }
+.image-ultimate-hover .iheu-data h3,
+.image-ultimate-hover .iheu-data p,
+.image-ultimate-hover .iheu-data .iheu-button{
+    -webkit-transition: all 0.25s ease 0.25s;
+    -o-transition: all 0.25s ease 0.25s;
+    -moz-transition: all 0.25s ease 0.25s;
+    transition: all 0.25s ease 0.25s;
+}
+ @media only screen and (max-width: 850px){
+                   .image-ultimate-container{
+                        overflow-x: hidden;
+                        overflow-y: hidden;
+                    }
+                }

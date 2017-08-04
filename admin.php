@@ -2,11 +2,11 @@
 if (!defined('ABSPATH'))
     exit;
 
-if ($_GET['styleid'] == '') {
+if (empty($_GET['styleid'])) {
     iheu_vendor_js_css('new');
     include image_hover_ultimate_plugin_url . 'public/style-new.php';
 }
-if ($_GET['styleid'] != '' && is_numeric($_GET['styleid'])) {
+if (!empty($_GET['styleid'])) {
     $id = $_GET['styleid'];
     global $wpdb;
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
@@ -74,7 +74,7 @@ function iheu_admin_style_panel_tab2($styleid) {
     <?php
 }
 
-function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $itemid) {
+function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hoverimage, $itemid) {
     ?>
     <div id="iheb-add-new-item-data" class="modal fade" role="dialog">
         <div class="modal-dialog">
@@ -117,8 +117,8 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $ite
                             </div>
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
-                        <div class="form-group">
-                            <label for="ctu-title">Hover Background Image <span>Pro Only</span></label>
+                         <div class="form-group">
+                             <label for="ctu-title">Hover Background Image <span>Pro Only</span></label>
                             <div class="col-xs-12-div">
                                 <div class="col-xs-8-div">
                                     <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">

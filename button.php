@@ -8,18 +8,18 @@ wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__))
 wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
 wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
 wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-$iheuimage1 = 'https://www.oxilab.org/wp-content/uploads/2017/07/1.jpg';
-$iheuimage2 = 'https://www.oxilab.org/wp-content/uploads/2017/07/2.jpg';
-$iheuimage3 = 'https://www.oxilab.org/wp-content/uploads/2017/07/3.jpg';
-$iheuimage4 = 'https://www.oxilab.org/wp-content/uploads/2017/07/4.jpg';
-$iheuimage5 = 'https://www.oxilab.org/wp-content/uploads/2017/07/5.jpg';
-$iheuimage6 = 'https://www.oxilab.org/wp-content/uploads/2017/07/6.jpg';
+$iheuimage1 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/1.jpg';
+$iheuimage2 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/2.jpg';
+$iheuimage3 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/3.jpg';
+$iheuimage4 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/4.jpg';
+$iheuimage5 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/5.jpg';
+$iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg';
 
 
 if (!current_user_can('edit_others_pages')) {
     wp_die(__('You do not have sufficient permissions to access this page.'));
 }
-if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
+if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
     if ($_POST['style'] == 'button-1') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
@@ -29,6 +29,22 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |40|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
+    }
+
+    if ($_POST['style'] == 'button-3') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
+    }
+    if ($_POST['style'] == 'button-4') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
+    }
+    if ($_POST['style'] == 'button-5') {
+        $name = sanitize_text_field($_POST['style-name']);
+        $style_name = sanitize_text_field($_POST['style']);
+        $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
     }
     global $wpdb;
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
@@ -59,7 +75,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
 </style>
 
 <div class="wrap">
-    <?php iheu_promote_free();?>
+    <?php iheu_promote_free(); ?>
     <div class="iheu-admin-wrapper">
         <h1>Select Style</h1>
         <p>Select Style from our Template list</p>
@@ -69,66 +85,196 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                     <div class="iheb-admin-style-select-panel-upper">
                         <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
-                                <div class="image-ultimate-row">
-                                    <style>.image-ultimate-map-absulate{position:absolute;width:100%;height:100%;top:0;}
-                                        .image-ultimate-map-absulate img{width:100%;height:100%;}
-                                        .image-ultimate-map-absulate a{text-decoration:none!important;}
-                                        .image-ultimate-hover-274{position:relative;width:100%;height:100%;-webkit-transition:all 0.35s ease-in-out;
-                                                                  -moz-transition:all 0.35s ease-in-out;transition:all 0.35s ease-in-out;overflow:hidden;}
-                                        .image-ultimate-hover-274 .iheu-img{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;}
-                                        .image-ultimate-hover-274 .iheu-info{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;
-                                                                             text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:table;}
-                                        .image-ultimate-hover-animation-274{animation-duration:1s;}
-                                        .image-ultimate-hover-274,.image-ultimate-hover-274 .iheu-img,.image-ultimate-hover-274 a .iheu-img,
-                                        .image-ultimate-hover-274 .iheu-img:before,.image-ultimate-hover-274 a .iheu-img:before,
-                                        .image-ultimate-hover-274 .iheu-img img,.image-ultimate-hover-274 a .iheu-img img,
-                                        .image-ultimate-hover-274 .iheu-info,.image-ultimate-hover-274 a .iheu-info{
-                                            border-radius:50%;
-                                            -moz-border-radius:50%;
-                                            -webkit-border-radius:50%;
-                                            transition:0.5s;}.image-ultimate-hover-padding-274{padding:20px;}.image-ultimate-map-274{max-width:250px;width:100%;margin:0 auto;position:relative;}.image-ultimate-map-274:after{padding-bottom:100%;content:"";display:block;}.image-ultimate-hover-274 .iheu-img:before{position:absolute;display:block;content:'';width:100%;height:100%;box-shadow:inset 0 0 0 15px rgba(0,146,194,0.3);}.image-ultimate-hover-274 .iheu-img{width:100%;float:left;}.image-ultimate-hover-274 .iheu-info{background:rgba(100,194,0,0.5);opacity:0;-webkit-transition:all 0.8s ease-in-out;-moz-transition:all 0.8s ease-in-out;transition:all 0.8s ease-in-out;}.image-ultimate-hover-274 .iheu-info .iheu-data{display:table-cell;vertical-align:middle;text-align:center;padding:30px;}.image-ultimate-hover-274 .iheu-info .iheu-data a{display:inline-block;}.image-ultimate-hover-274 .iheu-info .iheu-data a:first-child{margin-right:7px}.image-ultimate-hover-274 .iheu-info .iheu-data a:hover,.image-ultimate-hover-274 .iheu-info .iheu-data a:active,.image-ultimate-hover-274 .iheu-info .iheu-data a:focus{border:none;box-shadow:none;}.image-ultimate-hover-274 .iheu-info .iheu-data .fa{background:rgba(255,255,255,1);-webkit-box-shadow:0 0 1px rgba(0,0,0,0.3);-moz-box-shadow:0 0 1px rgba(0,0,0,0.3);box-shadow:0 0 1px rgba(0,0,0,0.3);-webkit-border-radius:50%;-moz-border-radius:50%;border-radius:50%;color:#7e009e;display:inline-block;line-height:40px;font-size:18px;text-align:center;text-decoration:none;width:40px;height:40px;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-274 .iheu-info .iheu-data .fa:hover{color:#ffffff;background-color:rgba(126,0,158,1);}.image-ultimate-hover-274:hover .iheu-info{opacity:1;}</style>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-274 iheu-hidden iheu-visible image-ultimate-hover-animation-274 pulse">
-                                        <div class="image-ultimate-map-274">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-274">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage1; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
+                                <style>
+                                    .image-ultimate-map-absulate{
+                                        position: absolute;
+                                        width: 100%;
+                                        height: 100%;
+                                        top: 0;
+                                    }
+                                    .image-ultimate-map-absulate img{
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-map-absulate a{
+                                        text-decoration: none !important;
+                                    }
+                                    .image-ultimate-hover-273{
+                                        position: relative;
+                                        width: 100%;
+                                        height: 100%;
+                                        -webkit-transition: all 0.35s ease-in-out;
+                                        -moz-transition: all 0.35s ease-in-out;
+                                        transition: all 0.35s ease-in-out;
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-273 .iheu-img {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+
+                                    .image-ultimate-hover-273 .iheu-info {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        text-align: center;
+                                        -webkit-backface-visibility: hidden;
+                                        backface-visibility: hidden;
+                                        display: table;
+                                    }
+
+                                    .image-ultimate-hover-animation-273 {
+                                        animation-duration: 1s;
+                                    }
+                                    .image-ultimate-hover-273, 
+                                    .image-ultimate-hover-273 .iheu-img, .image-ultimate-hover-273 a .iheu-img,
+                                    .image-ultimate-hover-273 .iheu-img:before, .image-ultimate-hover-273 a .iheu-img:before,
+                                    .image-ultimate-hover-273 .iheu-img img, .image-ultimate-hover-273 a .iheu-img img,
+                                    .image-ultimate-hover-273 .iheu-info, .image-ultimate-hover-273 a .iheu-info{
+                                        border-radius: 50%;
+                                        -moz-border-radius:  50%;
+                                        -webkit-border-radius:  50%;
+                                        transition: 0.5s;
+                                    }
+                                    .image-ultimate-hover-padding-273{
+                                        padding: 20px;
+                                    }
+                                    .image-ultimate-map-273 {
+                                        max-width: 250px;
+                                        width: 100%;
+                                        margin: 0 auto;
+                                        position: relative;
+                                    }
+                                    .image-ultimate-map-273:after {
+                                        padding-bottom: 100%;
+                                        content: "";
+                                        display: block;
+                                    }
+
+                                    .image-ultimate-hover-273 .iheu-img:before {
+                                        position: absolute;
+                                        display: block;
+                                        content: '';
+                                        width: 100%;
+                                        height: 100%;
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
+
+                                    }
+
+                                    .image-ultimate-hover-273 .iheu-img {
+                                        width: 100%;
+                                        float: left;
+                                    }
+                                    .image-ultimate-hover-273 .iheu-info {
+                                        background: rgba(0, 146, 194, 0.5);
+                                        opacity: 0;
+                                        -webkit-transition: all 0.8s ease-in-out;
+                                        -moz-transition: all 0.8s ease-in-out;
+                                        transition: all 0.8s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-273 .iheu-info .iheu-data{
+                                        display: table-cell;
+                                        vertical-align: middle;
+                                        text-align: center;
+                                        padding: 30px; 
+                                    }
+                                    .image-ultimate-hover-273 .iheu-info .iheu-data a{
+                                        display: inline-block;
+                                    }
+                                    .image-ultimate-hover-273 .iheu-info .iheu-data a:first-child{
+                                        margin-right: 7px
+                                    }
+                                    .image-ultimate-hover-273 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-273 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-273 .iheu-info .iheu-data a:focus{
+                                        border:none;
+                                        box-shadow: none;
+                                    }
+                                    .image-ultimate-hover-273 .iheu-info .iheu-data .fa{
+                                        background: rgba(255, 255, 255, 1);
+                                        -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -webkit-border-radius: 44px;
+                                        -moz-border-radius:44px;
+                                        border-radius: 44px;
+                                        color: #7e009e;
+                                        display: inline-block;
+                                        line-height: 40px;
+                                        font-size: 18px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        width: 40px;
+                                        height: 40px;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-273 .iheu-info .iheu-data .fa:hover{
+                                        color: #ffffff;
+                                        background-color: rgba(126, 0, 158, 1);
+                                    }
+
+
+                                    .image-ultimate-hover-273:hover .iheu-info {
+                                        opacity: 1;
+                                        z-index:1;
+                                    }
+                                </style>
+
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-273 image-ultimate-hover-animation-273 ">
+                                    <div class="image-ultimate-map-273">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-273">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage1; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-search-plus"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-274 iheu-hidden iheu-visible image-ultimate-hover-animation-274 pulse">
-                                        <div class="image-ultimate-map-274">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-274 squar">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage2; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
+                                </div> 
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-273 image-ultimate-hover-animation-273 ">
+                                    <div class="image-ultimate-map-273">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-273 squar">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage2; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-search-plus"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div><script type="text/javascript">
-                                        jQuery(document).ready(function () {
-                                            jQuery(".image-ultimate-hover-padding-274").addClass("iheu-hidden").viewportChecker({
-                                                classToAdd: "iheu-visible image-ultimate-hover-animation-274 pulse",
-                                                offset: 100
-                                            });
+                                    </div>
+                                </div> 
+                                <script type="text/javascript">
+                                    jQuery(document).ready(function () {
+                                        jQuery(".image-ultimate-hover-padding-273").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-273 pulse",
+                                            offset: 100
                                         });
-                                    </script> </div>
-                            </div>
+                                    });
+                                </script>        </div>
                         </div>
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
@@ -167,53 +313,229 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
+                      <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
-                                <div class="image-ultimate-row">
-                                    <style>.image-ultimate-map-absulate{position:absolute;width:100%;height:100%;top:0;}.image-ultimate-map-absulate img{width:100%;height:100%;}.image-ultimate-map-absulate a{text-decoration:none!important;}.image-ultimate-hover-281{position:relative;width:100%;height:100%;-webkit-transition:all 0.35s ease-in-out;-moz-transition:all 0.35s ease-in-out;transition:all 0.35s ease-in-out;overflow:hidden;}.image-ultimate-hover-281 .iheu-img{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;}.image-ultimate-hover-281 .iheu-info{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:table;}.image-ultimate-hover-animation-281{animation-duration:1s;}.image-ultimate-hover-281,.image-ultimate-hover-281 .iheu-img,.image-ultimate-hover-281 a .iheu-img,.image-ultimate-hover-281 .iheu-img:before,.image-ultimate-hover-281 a .iheu-img:before,.image-ultimate-hover-281 .iheu-img img,.image-ultimate-hover-281 a .iheu-img img,.image-ultimate-hover-281 .iheu-info,.image-ultimate-hover-281 a .iheu-info{border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;transition:0.5s;}.image-ultimate-hover-padding-281{padding:20px;}.image-ultimate-map-281{max-width:250px;width:100%;margin:0 auto;position:relative;}.image-ultimate-map-281:after{padding-bottom:100%;content:"";display:block;}.image-ultimate-hover-281{overflow:hidden;}.image-ultimate-hover-281 .iheu-img:before{position:absolute;display:block;content:'';width:100%;height:100%;box-shadow:inset 0 0 0 0px rgba(0,146,194,0.3);}.image-ultimate-hover-281 .iheu-img{width:100%;float:left;}.image-ultimate-hover-281 .iheu-info{background:rgba(87,0,194,0.5);-webkit-transition:all 0.8s ease-in-out;-moz-transition:all 0.8s ease-in-out;transition:all 0.8s ease-in-out;}.image-ultimate-hover-281 .iheu-info .iheu-data{display:table-cell;vertical-align:middle;text-align:center;padding:30px;}.image-ultimate-hover-281 .iheu-info .iheu-data a{display:inline-block;}.image-ultimate-hover-281 .iheu-info .iheu-data a:first-child{margin-right:7px}.image-ultimate-hover-281 .iheu-info .iheu-data a:hover,.image-ultimate-hover-281 .iheu-info .iheu-data a:active,.image-ultimate-hover-281 .iheu-info .iheu-data a:focus{border:none;box-shadow:none;}.image-ultimate-hover-281 .iheu-info .iheu-data .fa{background:rgba(255,255,255,1);-webkit-box-shadow:0 0 1px rgba(0,0,0,0.3);-moz-box-shadow:0 0 1px rgba(0,0,0,0.3);box-shadow:0 0 1px rgba(0,0,0,0.3);-webkit-border-radius:40px;-moz-border-radius:40px;border-radius:40px;color:#7e009e;display:inline-block;line-height:40px;font-size:18px;text-align:center;text-decoration:none;width:40px;height:40px;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-281 .iheu-info .iheu-data .fa:hover{color:#ffffff;background-color:rgba(126,0,158,1);}.image-ultimate-hover-281.left_to_right .iheu-info{left:-100%;top:0;height:100%;}.image-ultimate-hover-281.left_to_right:hover .iheu-info{left:0;top:0;height:100%;}.image-ultimate-hover-281.right_to_left .iheu-info{left:100%;top:0;height:100%;}.image-ultimate-hover-281.right_to_left:hover .iheu-info{left:0;top:0;height:100%;}.image-ultimate-hover-281.top_to_bottom .iheu-info{left:0;top:-100%;width:100%;}.image-ultimate-hover-281.top_to_bottom:hover .iheu-info{left:0;top:0%;width:100%;}.image-ultimate-hover-281.bottom_to_top .iheu-info{left:0;top:100%;width:100%;}.image-ultimate-hover-281.bottom_to_top:hover .iheu-info{left:0;top:0%;width:100%;}</style>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-281 iheu-hidden iheu-visible image-ultimate-hover-animation-281 pulse">
-                                        <div class="image-ultimate-map-281">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-281 right_to_left">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage3; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
+                                <style>
+                                    .image-ultimate-map-absulate{
+                                        position: absolute;
+                                        width: 100%;
+                                        height: 100%;
+                                        top: 0;
+                                    }
+                                    .image-ultimate-map-absulate img{
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-map-absulate a{
+                                        text-decoration: none !important;
+                                    }
+                                    .image-ultimate-hover-276{
+                                        position: relative;
+                                        width: 100%;
+                                        height: 100%;
+                                        -webkit-transition: all 0.35s ease-in-out;
+                                        -moz-transition: all 0.35s ease-in-out;
+                                        transition: all 0.35s ease-in-out;
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-276 .iheu-img {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-276 .iheu-info {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        text-align: center;
+                                        -webkit-backface-visibility: hidden;
+                                        backface-visibility: hidden;
+                                        display: table;
+                                        z-index:1;
+                                    }
+                                    .image-ultimate-hover-animation-276 {
+                                        animation-duration: 1s;
+                                    }
+                                    .image-ultimate-hover-276, 
+                                    .image-ultimate-hover-276 .iheu-img, .image-ultimate-hover-276 a .iheu-img,
+                                    .image-ultimate-hover-276 .iheu-img:before, .image-ultimate-hover-276 a .iheu-img:before,
+                                    .image-ultimate-hover-276 .iheu-img img, .image-ultimate-hover-276 a .iheu-img img,
+                                    .image-ultimate-hover-276 .iheu-info, .image-ultimate-hover-276 a .iheu-info{
+                                        border-radius: 50%;
+                                        -moz-border-radius:  50%;
+                                        -webkit-border-radius:  50%;
+                                        transition: 0.5s;
+                                    }
+                                    .image-ultimate-hover-padding-276{
+                                        padding: 20px;
+                                    }
+                                    .image-ultimate-map-276 {
+                                        max-width: 250px;
+                                        width: 100%;
+                                        margin: 0 auto;
+                                        position: relative;
+                                    }
+                                    .image-ultimate-map-276:after {
+                                        padding-bottom: 100%;
+                                        content: "";
+                                        display: block;
+                                    }
+                                    .image-ultimate-hover-276{
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-276 .iheu-img:before {
+                                        position: absolute;
+                                        display: block;
+                                        content: '';
+                                        width: 100%;
+                                        height: 100%;
+                                        box-shadow: inset 0 0 0 0px rgba(0, 146, 194, 0.3);
+                                    }
+                                    .image-ultimate-hover-276 .iheu-img {
+                                        width: 100%;
+                                        float: left;
+                                    }
+                                    .image-ultimate-hover-276 .iheu-info {
+                                        background: rgba(194, 103, 0, 0.5);
+                                        -webkit-transition: all 0.8s ease-in-out;
+                                        -moz-transition: all 0.8s ease-in-out;
+                                        transition: all 0.8s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-276 .iheu-info .iheu-data{
+                                        display: table-cell;
+                                        vertical-align: middle;
+                                        text-align: center;
+                                        padding: 30px; 
+                                    }
+                                    .image-ultimate-hover-276 .iheu-info .iheu-data a{
+                                        display: inline-block;
+                                    }
+                                    .image-ultimate-hover-276 .iheu-info .iheu-data a:first-child{
+                                        margin-right: 7px
+                                    }
+                                    .image-ultimate-hover-276 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-276 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-276 .iheu-info .iheu-data a:focus{
+                                        border:none;
+                                        box-shadow: none;
+                                    }
+                                    .image-ultimate-hover-276 .iheu-info .iheu-data .fa{
+                                        background: rgba(255, 255, 255, 1);
+                                        -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -webkit-border-radius: 40px;
+                                        -moz-border-radius:40px;
+                                        border-radius: 40px;
+                                        color: #7e009e;
+                                        display: inline-block;
+                                        line-height: 40px;
+                                        font-size: 18px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        width: 40px;
+                                        height: 40px;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-276 .iheu-info .iheu-data .fa:hover{
+                                        color: #ffffff;
+                                        background-color: rgba(126, 0, 158, 1);
+                                    }
+
+                                    .image-ultimate-hover-276.left_to_right .iheu-info {
+                                        left: -100%;
+                                        top: 0;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-276.left_to_right:hover .iheu-info {
+                                        left: 0;
+                                        top: 0;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-276.right_to_left .iheu-info {
+                                        left: 100%;
+                                        top: 0;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-276.right_to_left:hover .iheu-info {
+                                        left: 0;
+                                        top: 0;
+                                        height: 100%;
+                                    }
+
+                                    .image-ultimate-hover-276.top_to_bottom .iheu-info {
+                                        left: 0;
+                                        top: -100%;
+                                        width: 100%;
+                                    }
+                                    .image-ultimate-hover-276.top_to_bottom:hover .iheu-info {
+                                        left: 0;
+                                        top: 0%;
+                                        width: 100%;
+                                    }
+                                    .image-ultimate-hover-276.bottom_to_top .iheu-info {
+                                        left: 0;
+                                        top: 100%;
+                                        width: 100%;
+                                    }
+                                    .image-ultimate-hover-276.bottom_to_top:hover .iheu-info {
+                                        left: 0;
+                                        top: 0%;
+                                        width: 100%;
+                                    }
+                                </style>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-276 image-ultimate-hover-animation-276">
+                                    <div class="image-ultimate-map-276">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-276 left_to_right">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage3; ?>">
+                                                </div>
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-twitter"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-281 iheu-hidden iheu-visible image-ultimate-hover-animation-281 pulse">
-                                        <div class="image-ultimate-map-281">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-281 left_to_right squar">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage4; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
+                                </div> 
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-276 image-ultimate-hover-animation-276">
+                                    <div class="image-ultimate-map-276">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-276 right_to_left squar">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage4; ?>">
+                                                </div>
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-twitter"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <script type="text/javascript">
-                                        jQuery(document).ready(function () {
-                                            jQuery(".image-ultimate-hover-padding-281").addClass("iheu-hidden").viewportChecker({
-                                                classToAdd: "iheu-visible image-ultimate-hover-animation-281 pulse",
-                                                offset: 100
-                                            });
+                                </div> 
+                                <script type="text/javascript">
+                                    jQuery(document).ready(function () {
+                                        jQuery(".image-ultimate-hover-padding-276").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-276 pulse",
+                                            offset: 100
                                         });
-                                    </script> </div>
-                            </div>
+                                    });
+                                </script>        </div>
                         </div>
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
@@ -252,373 +574,8 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
-                            <div class="image-ultimate-row">
-                                <div class="image-ultimate-row">
-                                    <style>.image-ultimate-map-absulate{position:absolute;width:100%;height:100%;top:0;}.image-ultimate-map-absulate img{width:100%;height:100%;}.image-ultimate-map-absulate a{text-decoration:none!important;}.image-ultimate-hover-284{position:relative;width:100%;height:100%;-webkit-transition:all 0.35s ease-in-out;-moz-transition:all 0.35s ease-in-out;transition:all 0.35s ease-in-out;overflow:hidden;}.image-ultimate-hover-284 .iheu-img{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;}.image-ultimate-hover-284 .iheu-info{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:table;}.image-ultimate-hover-animation-284{animation-duration:1s;}.image-ultimate-hover-284,.image-ultimate-hover-284 .iheu-img,.image-ultimate-hover-284 a .iheu-img,.image-ultimate-hover-284 .iheu-img:before,.image-ultimate-hover-284 a .iheu-img:before,.image-ultimate-hover-284 .iheu-img img,.image-ultimate-hover-284 a .iheu-img img,.image-ultimate-hover-284 .iheu-info,.image-ultimate-hover-284 a .iheu-info{border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;transition:0.5s;}.image-ultimate-hover-padding-284{padding:20px;}.image-ultimate-map-284{max-width:250px;width:100%;margin:0 auto;position:relative;}.image-ultimate-map-284:after{padding-bottom:100%;content:"";display:block;}.image-ultimate-hover-284 .iheu-img:before{position:absolute;display:block;content:'';width:100%;height:100%;box-shadow:inset 0 0 0 0px rgba(0,146,194,0.3);}.image-ultimate-hover-284 .iheu-img{width:100%;float:left;}.image-ultimate-hover-284 .iheu-info{background:rgba(0,146,194,0.5);opacity:0;-webkit-transition:all 0.8s ease-in-out;-moz-transition:all 0.8s ease-in-out;transition:all 0.8s ease-in-out;}.image-ultimate-hover-284 .iheu-info .iheu-data{display:table-cell;vertical-align:middle;text-align:center;padding:30px;}.image-ultimate-hover-284 .iheu-info .iheu-data a{display:inline-block;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-284 .iheu-info .iheu-data a:first-child{margin-right:7px;}.image-ultimate-hover-284 .iheu-info .iheu-data a:hover,.image-ultimate-hover-284 .iheu-info .iheu-data a:active,.image-ultimate-hover-284 .iheu-info .iheu-data a:focus{border:none;box-shadow:none;}.image-ultimate-hover-284 .iheu-info .iheu-data .fa{background:rgba(255,255,255,1);-webkit-box-shadow:0 0 1px rgba(0,0,0,0.3);-moz-box-shadow:0 0 1px rgba(0,0,0,0.3);box-shadow:0 0 1px rgba(0,0,0,0.3);-webkit-border-radius:50%;-moz-border-radius:50%;border-radius:50%;color:#7e009e;display:inline-block;line-height:40px;font-size:18px;text-align:center;text-decoration:none;width:40px;height:40px;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-284 .iheu-info .iheu-data .fa:hover{color:#ffffff;background-color:rgba(126,0,158,1);}.image-ultimate-hover-284:hover .iheu-info{opacity:1;}.image-ultimate-hover-284.left_to_right .iheu-info .iheu-data a:first-child{transform:translateX(-100%);}.image-ultimate-hover-284.left_to_right .iheu-info .iheu-data:hover a:first-child{transform:translateX(0%);}.image-ultimate-hover-284.left_to_right .iheu-info .iheu-data a:last-child{transform:translateX(100%);}.image-ultimate-hover-284.left_to_right .iheu-info .iheu-data:hover a:last-child{transform:translateX(0%);}.image-ultimate-hover-284.right_to_left .iheu-info .iheu-data a:first-child{transform:translateX(100%);}.image-ultimate-hover-284.right_to_left .iheu-info .iheu-data:hover a:first-child{transform:translateX(0%);}.image-ultimate-hover-284.right_to_left .iheu-info .iheu-data a:last-child{transform:translateX(-100%);}.image-ultimate-hover-284.right_to_left .iheu-info .iheu-data:hover a:last-child{transform:translateX(0%);}</style>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-284 iheu-editing iheu-hidden iheu-visible image-ultimate-hover-animation-284 pulse">
-                                        <div class="image-ultimate-map-284">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-284 left_to_right">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage5; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div> 
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-284 iheu-editing iheu-hidden iheu-visible image-ultimate-hover-animation-284 pulse">
-                                        <div class="image-ultimate-map-284">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-284 right_to_left squar">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage6; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div><script type="text/javascript">
-                                        jQuery(document).ready(function () {
-                                            jQuery(".image-ultimate-hover-padding-284").addClass("iheu-hidden").viewportChecker({
-                                                classToAdd: "iheu-visible image-ultimate-hover-animation-284 pulse",
-                                                offset: 100
-                                            });
-                                        });
-                                    </script> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="iheb-admin-style-select-panel-bottom">
-                        <div class="iheb-admin-style-select-panel-bottom-left">
-                            Style 3 <span>2 Effects</span>
-                        </div>
-                        <div class="iheb-admin-style-select-panel-bottom-right">
-                          <em>Pro only</em>
-                        </div>
-                    </div>
-                </div>
-        
-                <div class="iheb-admin-style-select-panel">
-                    <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
-                            <div class="image-ultimate-row">
 
-                                <div class="image-ultimate-row">
-                                    <style>.image-ultimate-map-absulate{position:absolute;width:100%;height:100%;top:0;}.image-ultimate-map-absulate img{width:100%;height:100%;}.image-ultimate-map-absulate a{text-decoration:none!important;}.image-ultimate-hover-287{position:relative;width:100%;height:100%;-webkit-transition:all 0.35s ease-in-out;-moz-transition:all 0.35s ease-in-out;transition:all 0.35s ease-in-out;overflow:hidden;}.image-ultimate-hover-287 .iheu-img{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;}.image-ultimate-hover-287 .iheu-info{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:table;}.image-ultimate-hover-animation-287{animation-duration:1s;}.image-ultimate-hover-287,.image-ultimate-hover-287 .iheu-img,.image-ultimate-hover-287 a .iheu-img,.image-ultimate-hover-287 .iheu-img:before,.image-ultimate-hover-287 a .iheu-img:before,.image-ultimate-hover-287 .iheu-img img,.image-ultimate-hover-287 a .iheu-img img,.image-ultimate-hover-287 .iheu-info,.image-ultimate-hover-287 a .iheu-info{border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;transition:0.5s;}.image-ultimate-hover-padding-287{padding:20px;}.image-ultimate-map-287{max-width:250px;width:100%;margin:0 auto;position:relative;}.image-ultimate-map-287:after{padding-bottom:100%;content:"";display:block;}.image-ultimate-hover-287 .iheu-img:before{position:absolute;display:block;content:'';width:100%;height:100%;box-shadow:inset 0 0 0 0px rgba(0,146,194,0.3);}.image-ultimate-hover-287 .iheu-img{width:100%;float:left;}.image-ultimate-hover-287 .iheu-info{background:rgba(0,146,194,0.5);opacity:0;-webkit-transition:all 0.8s ease-in-out;-moz-transition:all 0.8s ease-in-out;transition:all 0.8s ease-in-out;}.image-ultimate-hover-287 .iheu-info .iheu-data{display:table-cell;vertical-align:middle;text-align:center;padding:30px;}.image-ultimate-hover-287 .iheu-info .iheu-data a{display:inline-block;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-287 .iheu-info .iheu-data a:first-child{margin-right:7px;}.image-ultimate-hover-287 .iheu-info .iheu-data a:hover,.image-ultimate-hover-287 .iheu-info .iheu-data a:active,.image-ultimate-hover-287 .iheu-info .iheu-data a:focus{border:none;box-shadow:none;}.image-ultimate-hover-287 .iheu-info .iheu-data .fa{background:rgba(255,255,255,1);-webkit-box-shadow:0 0 1px rgba(0,0,0,0.3);-moz-box-shadow:0 0 1px rgba(0,0,0,0.3);box-shadow:0 0 1px rgba(0,0,0,0.3);-webkit-border-radius:50%;-moz-border-radius:50%;border-radius:50%;color:#7e009e;display:inline-block;line-height:40px;font-size:18px;text-align:center;text-decoration:none;width:40px;height:40px;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-287 .iheu-info .iheu-data .fa:hover{color:#ffffff;background-color:rgba(126,0,158,1);}.image-ultimate-hover-287:hover .iheu-info{opacity:1;}.image-ultimate-hover-287.left_to_right .iheu-info .iheu-data a{-webkit-transform:scale(1.5);-moz-transform:scale(1.5);-ms-transform:scale(1.5);-o-transform:scale(1.5);transform:scale(1.5);opacity:0;}.image-ultimate-hover-287.left_to_right .iheu-info .iheu-data:hover a{-webkit-transform:scale(1);-moz-transform:scale(1);-ms-transform:scale(1);-o-transform:scale(1);transform:scale(1);opacity:1;}.image-ultimate-hover-287.right_to_left .iheu-info .iheu-data a{-webkit-transform:scale(0.5);-moz-transform:scale(0.5);-ms-transform:scale(0.5);-o-transform:scale(0.5);transform:scale(0.5);opacity:0;}.image-ultimate-hover-287.right_to_left .iheu-info .iheu-data:hover a{-webkit-transform:scale(1);-moz-transform:scale(1);-ms-transform:scale(1);-o-transform:scale(1);transform:scale(1);opacity:1;}</style>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-287 iheu-hidden iheu-visible image-ultimate-hover-animation-287 pulse">
-                                        <div class="image-ultimate-map-287">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-287 left_to_right">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage1; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-287 iheu-hidden iheu-visible image-ultimate-hover-animation-287 pulse">
-                                        <div class="image-ultimate-map-287">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-287 right_to_left squar">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage2; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div><script type="text/javascript">
-                                        jQuery(document).ready(function () {
-                                            jQuery(".image-ultimate-hover-padding-287").addClass("iheu-hidden").viewportChecker({
-                                                classToAdd: "iheu-visible image-ultimate-hover-animation-287 pulse",
-                                                offset: 100
-                                            });
-                                        });
-                                    </script> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="iheb-admin-style-select-panel-bottom">
-                        <div class="iheb-admin-style-select-panel-bottom-left">
-                            Style 4 <span>2 Effects</span>
-                        </div>
-                        <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
-                        </div>
-                    </div>
-                </div>
-           
-                <div class="iheb-admin-style-select-panel margin">
-                    <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
-                            <div class="image-ultimate-row">
-                                <div class="image-ultimate-row">
-                                    <style>.image-ultimate-map-absulate{position:absolute;width:100%;height:100%;top:0;}.image-ultimate-map-absulate img{width:100%;height:100%;}.image-ultimate-map-absulate a{text-decoration:none!important;}.image-ultimate-hover-290{position:relative;width:100%;height:100%;-webkit-transition:all 0.35s ease-in-out;-moz-transition:all 0.35s ease-in-out;transition:all 0.35s ease-in-out;overflow:hidden;}.image-ultimate-hover-290 .iheu-img{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;}.image-ultimate-hover-290 .iheu-info{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:table;}.image-ultimate-hover-animation-290{animation-duration:1s;}.image-ultimate-hover-290,.image-ultimate-hover-290 .iheu-img,.image-ultimate-hover-290 a .iheu-img,.image-ultimate-hover-290 .iheu-img:before,.image-ultimate-hover-290 a .iheu-img:before,.image-ultimate-hover-290 .iheu-img img,.image-ultimate-hover-290 a .iheu-img img,.image-ultimate-hover-290 .iheu-info,.image-ultimate-hover-290 a .iheu-info{border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;transition:0.5s;}.image-ultimate-hover-padding-290{padding:20px;}.image-ultimate-map-290{max-width:250px;width:100%;margin:0 auto;position:relative;}.image-ultimate-map-290:after{padding-bottom:100%;content:"";display:block;}.image-ultimate-hover-290 .iheu-img:before{position:absolute;display:block;content:'';width:100%;height:100%;box-shadow:inset 0 0 0 0px rgba(0,146,194,0.3);}.image-ultimate-hover-290 .iheu-img{width:100%;float:left;}.image-ultimate-hover-290 .iheu-info{background:rgba(0,146,194,0.5);opacity:0;-webkit-transition:all 0.8s ease-in-out;-moz-transition:all 0.8s ease-in-out;transition:all 0.8s ease-in-out;}.image-ultimate-hover-290 .iheu-info .iheu-data{display:table-cell;vertical-align:middle;text-align:center;padding:30px;}.image-ultimate-hover-290 .iheu-info .iheu-data a{display:inline-block;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-290 .iheu-info .iheu-data a:first-child{margin-right:7px;}.image-ultimate-hover-290 .iheu-info .iheu-data a:hover,.image-ultimate-hover-290 .iheu-info .iheu-data a:active,.image-ultimate-hover-290 .iheu-info .iheu-data a:focus{border:none;box-shadow:none;}.image-ultimate-hover-290 .iheu-info .iheu-data .fa{background:rgba(255,255,255,1);-webkit-box-shadow:0 0 1px rgba(0,0,0,0.3);-moz-box-shadow:0 0 1px rgba(0,0,0,0.3);box-shadow:0 0 1px rgba(0,0,0,0.3);-webkit-border-radius:50%;-moz-border-radius:50%;border-radius:50%;color:#7e009e;display:inline-block;line-height:40px;font-size:18px;text-align:center;text-decoration:none;width:40px;height:40px;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-290 .iheu-info .iheu-data .fa:hover{color:#ffffff;background-color:rgba(126,0,158,1);}.image-ultimate-hover-290:hover .iheu-info{opacity:1;}.image-ultimate-hover-290.left_to_right .iheu-info .iheu-data a:first-child{-webkit-transform-origin:165% 50%;-moz-transform-origin:165% 50%;-ms-transform-origin:165% 50%;-o-transform-origin:165% 50%;transform-origin:165% 50%;-webkit-transform:rotateZ(0deg) scale(0);-moz-transform:rotateZ(0deg) scale(0);-ms-transform:rotateZ(0deg) scale(0);-o-transform:rotateZ(0deg) scale(0);transform:rotateZ(0deg) scale(0);}.image-ultimate-hover-290.left_to_right .iheu-info .iheu-data:hover a:first-child{webkit-transform:rotateZ(360deg) scale(1);-moz-transform:rotateZ(360deg) scale(1);-ms-transform:rotateZ(360deg) scale(1);-o-transform:rotateZ(360deg) scale(1);transform:rotateZ(360deg) scale(1);}.image-ultimate-hover-290.left_to_right .iheu-info .iheu-data a:last-child{-webkit-transform:scale(0);-moz-transform:scale(0);-ms-transform:scale(0);-o-transform:scale(0);transform:scale(0);}.image-ultimate-hover-290.left_to_right .iheu-info .iheu-data:hover a:last-child{-webkit-transform:scale(1);-moz-transform:scale(1);-ms-transform:scale(1);-o-transform:scale(1);transform:scale(1);}.image-ultimate-hover-290.right_to_left .iheu-info .iheu-data a:first-child{-webkit-transform:scale(0);-moz-transform:scale(0);-ms-transform:scale(0);-o-transform:scale(0);transform:scale(0);}.image-ultimate-hover-290.right_to_left .iheu-info .iheu-data:hover a:first-child{-webkit-transform:scale(1);-moz-transform:scale(1);-ms-transform:scale(1);-o-transform:scale(1);transform:scale(1);}.image-ultimate-hover-290.right_to_left .iheu-info .iheu-data a:last-child{-webkit-transform-origin:-65% 50%;-moz-transform-origin:-65% 50%;-ms-transform-origin:-65% 50%;-o-transform-origin:-65% 50%;transform-origin:-65% 50%;-webkit-transform:rotateZ(0deg) scale(0);-moz-transform:rotateZ(0deg) scale(0);-ms-transform:rotateZ(0deg) scale(0);-o-transform:rotateZ(0deg) scale(0);transform:rotateZ(0deg) scale(0);}.image-ultimate-hover-290.right_to_left .iheu-info .iheu-data:hover a:last-child{-webkit-transform:rotateZ(360deg) scale(1);-moz-transform:rotateZ(360deg) scale(1);-ms-transform:rotateZ(360deg) scale(1);-o-transform:rotateZ(360deg) scale(1);transform:rotateZ(360deg) scale(1);}.image-ultimate-hover-290.top_to_bottom .iheu-info .iheu-data a:first-child{-webkit-transform-origin:105% 50%;-moz-transform-origin:105% 50%;-ms-transform-origin:105% 50%;-o-transform-origin:105% 50%;transform-origin:105% 50%;-webkit-transform:rotateZ(360deg) scale(0);-moz-transform:rotateZ(360deg) scale(0);-ms-transform:rotateZ(360deg) scale(0);-o-transform:rotateZ(360deg) scale(0);transform:rotateZ(360deg) scale(0);}.image-ultimate-hover-290.top_to_bottom .iheu-info .iheu-data:hover a:first-child{-webkit-transform:rotateZ(0deg) scale(1);-moz-transform:rotateZ(0deg) scale(1);-ms-transform:rotateZ(0deg) scale(1);-o-transform:rotateZ(0deg) scale(1);transform:rotateZ(0deg) scale(1);}.image-ultimate-hover-290.top_to_bottom .iheu-info .iheu-data a:last-child{-webkit-transform-origin:-5% 50%;-moz-transform-origin:-5% 50%;-ms-transform-origin:-5% 50%;-o-transform-origin:-5% 50%;transform-origin:-5% 50%;-webkit-transform:rotateZ(360deg) scale(0);-moz-transform:rotateZ(360deg) scale(0);-ms-transform:rotateZ(360deg) scale(0);-o-transform:rotateZ(360deg) scale(0);transform:rotateZ(360deg) scale(0);}.image-ultimate-hover-290.top_to_bottom .iheu-info .iheu-data:hover a:last-child{-webkit-transform:rotateZ(0deg) scale(1);-moz-transform:rotateZ(0deg) scale(1);-ms-transform:rotateZ(0deg) scale(1);-o-transform:rotateZ(0deg) scale(1);transform:rotateZ(0deg) scale(1);}</style>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-290 iheu-hidden iheu-visible image-ultimate-hover-animation-290 pulse">
-                                        <div class="image-ultimate-map-290">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-290 right_to_left">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage3; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div> 
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-290 iheu-hidden iheu-visible image-ultimate-hover-animation-290 pulse">
-                                        <div class="image-ultimate-map-290">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-290 left_to_right squar">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage4; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div> <script type="text/javascript">
-                                        jQuery(document).ready(function () {
-                                            jQuery(".image-ultimate-hover-padding-290").addClass("iheu-hidden").viewportChecker({
-                                                classToAdd: "iheu-visible image-ultimate-hover-animation-290 pulse",
-                                                offset: 100
-                                            });
-                                        });
-                                    </script> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="iheb-admin-style-select-panel-bottom">
-                        <div class="iheb-admin-style-select-panel-bottom-left">
-                            Style 5 <span>3 Effects</span>
-                        </div>
-                        <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em> 
-                        </div>
-                    </div>
-                </div>
-          
-                <div class="iheb-admin-style-select-panel">
-                    <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
-                            <div class="image-ultimate-row">
-
-                                <div class="image-ultimate-row">
-                                    <style>.image-ultimate-map-absulate{position:absolute;width:100%;height:100%;top:0;}.image-ultimate-map-absulate img{width:100%;height:100%;}.image-ultimate-map-absulate a{text-decoration:none!important;}.image-ultimate-hover-293{position:relative;width:100%;height:100%;-webkit-transition:all 0.35s ease-in-out;-moz-transition:all 0.35s ease-in-out;transition:all 0.35s ease-in-out;overflow:hidden;}.image-ultimate-hover-293 .iheu-img{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;}.image-ultimate-hover-293 .iheu-info{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:table;}.image-ultimate-hover-animation-293{animation-duration:1s;}.image-ultimate-hover-293,.image-ultimate-hover-293 .iheu-img,.image-ultimate-hover-293 a .iheu-img,.image-ultimate-hover-293 .iheu-img:before,.image-ultimate-hover-293 a .iheu-img:before,.image-ultimate-hover-293 .iheu-img img,.image-ultimate-hover-293 a .iheu-img img,.image-ultimate-hover-293 .iheu-info,.image-ultimate-hover-293 a .iheu-info{border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;transition:0.5s;}.image-ultimate-hover-padding-293{padding:20px;}.image-ultimate-map-293{max-width:250px;width:100%;margin:0 auto;position:relative;}.image-ultimate-map-293:after{padding-bottom:100%;content:"";display:block;}.image-ultimate-hover-293 .iheu-img:before{position:absolute;display:block;content:'';width:100%;height:100%;box-shadow:inset 0 0 0 0px rgba(0,146,194,0.3);}.image-ultimate-hover-293 .iheu-img{width:100%;float:left;}.image-ultimate-hover-293 .iheu-info{background:rgba(0,146,194,0.5);opacity:0;-webkit-transition:all 0.8s ease-in-out;-moz-transition:all 0.8s ease-in-out;transition:all 0.8s ease-in-out;}.image-ultimate-hover-293 .iheu-info .iheu-data{display:table-cell;vertical-align:middle;text-align:center;padding:30px;}.image-ultimate-hover-293 .iheu-info .iheu-data a{display:inline-block;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-293 .iheu-info .iheu-data a:first-child{margin-right:7px;}.image-ultimate-hover-293 .iheu-info .iheu-data a:hover,.image-ultimate-hover-293 .iheu-info .iheu-data a:active,.image-ultimate-hover-293 .iheu-info .iheu-data a:focus{border:none;box-shadow:none;}.image-ultimate-hover-293 .iheu-info .iheu-data .fa{background:rgba(255,255,255,1);-webkit-box-shadow:0 0 1px rgba(0,0,0,0.3);-moz-box-shadow:0 0 1px rgba(0,0,0,0.3);box-shadow:0 0 1px rgba(0,0,0,0.3);-webkit-border-radius:50%;-moz-border-radius:50%;border-radius:50%;color:#7e009e;display:inline-block;line-height:40px;font-size:18px;text-align:center;text-decoration:none;width:40px;height:40px;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-293 .iheu-info .iheu-data .fa:hover{color:#ffffff;background-color:rgba(126,0,158,1);}.image-ultimate-hover-293:hover .iheu-info{opacity:1;}.image-ultimate-hover-293.left_to_right .iheu-info .iheu-data a:first-child{-webkit-transform:translateX(-900%);-moz-transform:translateX(-900%);-ms-transform:translateX(-900%);-o-transform:translateX(-900%);transform:translateX(-900%);}.image-ultimate-hover-293.left_to_right .iheu-info .iheu-data:hover a:first-child{-webkit-transform:translateX(0%);-moz-transform:translateX(0%);-ms-transform:translateX(0%);-o-transform:translateX(0%);transform:translateX(0%);}.image-ultimate-hover-293.left_to_right .iheu-info .iheu-data a:last-child{-webkit-transform:translateX(900%);-moz-transform:translateX(900%);-ms-transform:translateX(900%);-o-transform:translateX(900%);transform:translateX(900%);}.image-ultimate-hover-293.left_to_right .iheu-info .iheu-data:hover a:last-child{-webkit-transform:translateX(0%);-moz-transform:translateX(0%);-ms-transform:translateX(0%);-o-transform:translateX(0%);transform:translateX(0%);}.image-ultimate-hover-293.right_to_left .iheu-info .iheu-data a:first-child{-webkit-transform-origin:-190% 50%;-moz-transform-origin:-190% 50%;-ms-transform-origin:-190% 50%;-o-transform-origin:-190% 50%;transform-origin:-190% 50%;webkit-transform:rotateZ(180deg);-moz-transform:rotateZ(180deg);-ms-transform:rotateZ(180deg);-o-transform:rotateZ(180deg);transform:rotateZ(180deg);}.image-ultimate-hover-293.right_to_left .iheu-info .iheu-data:hover a:first-child{-webkit-transform:rotateZ(0deg);-moz-transform:rotateZ(0deg);-ms-transform:rotateZ(0deg);-o-transform:rotateZ(0deg);transform:rotateZ(0deg);}.image-ultimate-hover-293.right_to_left .iheu-info .iheu-data a:last-child{-webkit-transform-origin:300% 50%;-moz-transform-origin:300% 50%;-ms-transform-origin:300% 50%;-o-transform-origin:300% 50%;transform-origin:300% 50%;-webkit-transform:rotateZ(180deg);-moz-transform:rotateZ(180deg);-ms-transform:rotateZ(180deg);-o-transform:rotateZ(180deg);transform:rotateZ(180deg);}.image-ultimate-hover-293.right_to_left .iheu-info .iheu-data:hover a:last-child{-webkit-transform:rotateZ(0deg);-moz-transform:rotateZ(0deg);-ms-transform:rotateZ(0deg);-o-transform:rotateZ(0deg);transform:rotateZ(0deg);}.image-ultimate-hover-293.top_to_bottom .iheu-info .iheu-data a:first-child{-webkit-transform:translateY(-900%);-moz-transform:translateY(-900%);-ms-transform:translateY(-900%);-o-transform:translateY(-900%);transform:translateY(-900%);}.image-ultimate-hover-293.top_to_bottom .iheu-info .iheu-data:hover a:first-child{-webkit-transform:translateY(0%);-moz-transform:translateY(0%);-ms-transform:translateY(0%);-o-transform:translateY(0%);transform:translateY(0%);}.image-ultimate-hover-293.top_to_bottom .iheu-info .iheu-data a:last-child{-webkit-transform:translateY(900%);-moz-transform:translateY(900%);-ms-transform:translateY(900%);-o-transform:translateY(900%);transform:translateY(900%);}.image-ultimate-hover-293.top_to_bottom .iheu-info .iheu-data:hover a:last-child{-webkit-transform:translateY(0%);-moz-transform:translateY(0%);-ms-transform:translateY(0%);-o-transform:translateY(0%);transform:translateY(0%);}.image-ultimate-hover-293.bottom_to_top .iheu-info .iheu-data a:first-child{-webkit-transform-origin:50% -110%;-moz-transform-origin:50% -110%;-ms-transform-origin:50% -110%;-o-transform-origin:50% -110%;transform-origin:50% -110%;-webkit-transform:rotateZ(180deg);-moz-transform:rotateZ(180deg);-ms-transform:rotateZ(180deg);-o-transform:rotateZ(180deg);transform:rotateZ(180deg);}.image-ultimate-hover-293.bottom_to_top .iheu-info .iheu-data:hover a:first-child{-webkit-transform:rotateZ(0deg);-moz-transform:rotateZ(0deg);-ms-transform:rotateZ(0deg);-o-transform:rotateZ(0deg);transform:rotateZ(0deg);}.image-ultimate-hover-293.bottom_to_top .iheu-info .iheu-data a:last-child{-webkit-transform-origin:50% 210%;-moz-transform-origin:50% 210%;-ms-transform-origin:50% 210%;-o-transform-origin:50% 210%;transform-origin:50% 210%;-webkit-transform:rotateZ(180deg);-moz-transform:rotateZ(180deg);-ms-transform:rotateZ(180deg);-o-transform:rotateZ(180deg);transform:rotateZ(180deg);}.image-ultimate-hover-293.bottom_to_top .iheu-info .iheu-data:hover a:last-child{-webkit-transform:rotateZ(0deg);-moz-transform:rotateZ(0deg);-ms-transform:rotateZ(0deg);-o-transform:rotateZ(0deg);transform:rotateZ(0deg);}</style>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-293 iheu-hidden iheu-visible image-ultimate-hover-animation-293 pulse">
-                                        <div class="image-ultimate-map-293">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-293 top_to_bottom">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage5; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="#"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-293 iheu-hidden iheu-visible image-ultimate-hover-animation-293 pulse">
-                                        <div class="image-ultimate-map-293">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-293 bottom_to_top squar">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage6; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="#"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div><script type="text/javascript">
-                                        jQuery(document).ready(function () {
-                                            jQuery(".image-ultimate-hover-padding-293").addClass("iheu-hidden").viewportChecker({
-                                                classToAdd: "iheu-visible image-ultimate-hover-animation-293 pulse",
-                                                offset: 100
-                                            });
-                                        });
-                                    </script> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="iheb-admin-style-select-panel-bottom">
-                        <div class="iheb-admin-style-select-panel-bottom-left">
-                            Button Effects 6 <span>4 Layout</span>
-                        </div>
-                        <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
-                        </div>
-                    </div>
-                </div>
-             
-                <div class="iheb-admin-style-select-panel margin">
-                    <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
-                            <div class="image-ultimate-row">
-                                <div class="image-ultimate-row">
-                                    <style>.image-ultimate-map-absulate{position:absolute;width:100%;height:100%;top:0;}.image-ultimate-map-absulate img{width:100%;height:100%;}.image-ultimate-map-absulate a{text-decoration:none!important;}.image-ultimate-hover-298{position:relative;width:100%;height:100%;-webkit-transition:all 0.35s ease-in-out;-moz-transition:all 0.35s ease-in-out;transition:all 0.35s ease-in-out;overflow:hidden;}.image-ultimate-hover-298 .iheu-img{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;}.image-ultimate-hover-298 .iheu-info{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:table;}.image-ultimate-hover-animation-298{animation-duration:1s;}
-                                        .image-ultimate-hover-298,.image-ultimate-hover-298 .iheu-img,.image-ultimate-hover-298 a .iheu-img,
-                                        .image-ultimate-hover-298 .iheu-img:before,.image-ultimate-hover-298 a .iheu-img:before,
-                                        .image-ultimate-hover-298 .iheu-img img,.image-ultimate-hover-298 a .iheu-img img,.image-ultimate-hover-298 .iheu-info,
-                                        .image-ultimate-hover-298 a .iheu-info{border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;transition:0.5s;}.image-ultimate-hover-padding-298{padding:20px;}.image-ultimate-map-298{max-width:250px;width:100%;margin:0 auto;position:relative;}.image-ultimate-map-298:after{padding-bottom:100%;content:"";display:block;}.image-ultimate-hover-298 .iheu-img:before{position:absolute;display:block;content:'';width:100%;height:100%;box-shadow:inset 0 0 0 0px rgba(0,146,194,0.3);}.image-ultimate-hover-298 .iheu-img{width:100%;float:left;}.image-ultimate-hover-298 .iheu-info{background:rgba(0,146,194,0.5);opacity:0;-webkit-transition:all 0.8s ease-in-out;-moz-transition:all 0.8s ease-in-out;transition:all 0.8s ease-in-out;}.image-ultimate-hover-298 .iheu-info .iheu-data{display:table-cell;vertical-align:middle;text-align:center;padding:30px;}.image-ultimate-hover-298 .iheu-info .iheu-data a{display:inline-block;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-298 .iheu-info .iheu-data a:first-child{margin-right:7px;}.image-ultimate-hover-298 .iheu-info .iheu-data a:hover,.image-ultimate-hover-298 .iheu-info .iheu-data a:active,.image-ultimate-hover-298 .iheu-info .iheu-data a:focus{border:none;box-shadow:none;}.image-ultimate-hover-298 .iheu-info .iheu-data .fa{background:rgba(255,255,255,1);-webkit-box-shadow:0 0 1px rgba(0,0,0,0.3);-moz-box-shadow:0 0 1px rgba(0,0,0,0.3);box-shadow:0 0 1px rgba(0,0,0,0.3);-webkit-border-radius:50%;-moz-border-radius:50%;border-radius:50%;color:#7e009e;display:inline-block;line-height:40px;font-size:18px;text-align:center;text-decoration:none;width:40px;height:40px;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-298 .iheu-info .iheu-data .fa:hover{color:#ffffff;background-color:rgba(126,0,158,1);}.image-ultimate-hover-298:hover .iheu-info{opacity:1;}.image-ultimate-hover-298.left_to_right .iheu-info .iheu-data a{-webkit-transform:rotateZ(360deg);-moz-transform:rotateZ(360deg);-ms-transform:rotateZ(360deg);-o-transform:rotateZ(360deg);transform:rotateZ(360deg);}.image-ultimate-hover-298.left_to_right .iheu-info .iheu-data:hover a{-webkit-transform:rotateZ(0deg);-moz-transform:rotateZ(0deg);-ms-transform:rotateZ(0deg);-o-transform:rotateZ(0deg);transform:rotateZ(0deg);}.image-ultimate-hover-298.right_to_left .iheu-info .iheu-data a{-webkit-transform:rotateZ(-360deg);-moz-transform:rotateZ(-360deg);-ms-transform:rotateZ(-360deg);-o-transform:rotateZ(-360deg);transform:rotateZ(-360deg);}.image-ultimate-hover-298.right_to_left .iheu-info .iheu-data:hover a{-webkit-transform:rotateZ(0deg);-moz-transform:rotateZ(0deg);-ms-transform:rotateZ(0deg);-o-transform:rotateZ(0deg);transform:rotateZ(0deg);}</style>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-298 iheu-hidden iheu-visible image-ultimate-hover-animation-298 pulse">
-                                        <div class="image-ultimate-map-298">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-298 left_to_right">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage1; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="#"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-298 iheu-hidden iheu-visible image-ultimate-hover-animation-298 pulse">
-                                        <div class="image-ultimate-map-298">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-298 right_to_left squar">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage2; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="#"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div><script type="text/javascript">
-                                        jQuery(document).ready(function () {
-                                            jQuery(".image-ultimate-hover-padding-298").addClass("iheu-hidden").viewportChecker({
-                                                classToAdd: "iheu-visible image-ultimate-hover-animation-298 pulse",
-                                                offset: 100
-                                            });
-                                        });
-                                    </script> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="iheb-admin-style-select-panel-bottom">
-                        <div class="iheb-admin-style-select-panel-bottom-left">
-                            Button Effects 7 <span>2 Layout</span>
-                        </div>
-                        <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
-                        </div>
-                    </div>
-                </div>
-             
-                <div class="iheb-admin-style-select-panel">
-                    <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
-                            <div class="image-ultimate-row">
-                                <div class="image-ultimate-row">
-                                    <style>.image-ultimate-map-absulate{position:absolute;width:100%;height:100%;top:0;}.image-ultimate-map-absulate img{width:100%;height:100%;}.image-ultimate-map-absulate a{text-decoration:none!important;}.image-ultimate-hover-301{position:relative;width:100%;height:100%;-webkit-transition:all 0.35s ease-in-out;-moz-transition:all 0.35s ease-in-out;transition:all 0.35s ease-in-out;overflow:hidden;}.image-ultimate-hover-301 .iheu-img{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;}.image-ultimate-hover-301 .iheu-info{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:table;}.image-ultimate-hover-animation-301{animation-duration:1s;}.image-ultimate-hover-301,.image-ultimate-hover-301 .iheu-img,.image-ultimate-hover-301 a .iheu-img,.image-ultimate-hover-301 .iheu-img:before,.image-ultimate-hover-301 a .iheu-img:before,.image-ultimate-hover-301 .iheu-img img,.image-ultimate-hover-301 a .iheu-img img,.image-ultimate-hover-301 .iheu-info,.image-ultimate-hover-301 a .iheu-info{border-radius:50%;-moz-border-radius:50%;-webkit-border-radius:50%;transition:0.5s;}.image-ultimate-hover-padding-301{padding:20px;}.image-ultimate-map-301{max-width:250px;width:100%;margin:0 auto;position:relative;}.image-ultimate-map-301:after{padding-bottom:100%;content:"";display:block;}.image-ultimate-hover-301 .iheu-img:before{position:absolute;display:block;content:'';width:100%;height:100%;box-shadow:inset 0 0 0 0px rgba(0,146,194,0.3);}.image-ultimate-hover-301 .iheu-img{width:100%;float:left;}.image-ultimate-hover-301 .iheu-info{background:rgba(0,146,194,0.5);opacity:0;-webkit-transition:all 0.8s ease-in-out;-moz-transition:all 0.8s ease-in-out;transition:all 0.8s ease-in-out;}.image-ultimate-hover-301 .iheu-info .iheu-data{display:table-cell;vertical-align:middle;text-align:center;padding:30px;}.image-ultimate-hover-301 .iheu-info .iheu-data a{display:inline-block;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-301 .iheu-info .iheu-data a:first-child{margin-right:7px;}.image-ultimate-hover-301 .iheu-info .iheu-data a:hover,.image-ultimate-hover-301 .iheu-info .iheu-data a:active,.image-ultimate-hover-301 .iheu-info .iheu-data a:focus{border:none;box-shadow:none;}.image-ultimate-hover-301 .iheu-info .iheu-data .fa{background:rgba(255,255,255,1);-webkit-box-shadow:0 0 1px rgba(0,0,0,0.3);-moz-box-shadow:0 0 1px rgba(0,0,0,0.3);box-shadow:0 0 1px rgba(0,0,0,0.3);-webkit-border-radius:50%;-moz-border-radius:50%;border-radius:50%;color:#7e009e;display:inline-block;line-height:40px;font-size:18px;text-align:center;text-decoration:none;width:40px;height:40px;-webkit-transition:all 0.3s ease-in-out;-moz-transition:all 0.3s ease-in-out;transition:all 0.3s ease-in-out;}.image-ultimate-hover-301 .iheu-info .iheu-data .fa:hover{color:#ffffff;background-color:rgba(126,0,158,1);}.image-ultimate-hover-301:hover .iheu-info{opacity:1;}.image-ultimate-hover-301.left_to_right .iheu-info .iheu-data a{webkit-transform:scaleX(0);-moz-transform:scaleX(0);-ms-transform:scaleX(0);-o-transform:scaleX(0);transform:scaleX(0);}.image-ultimate-hover-301.left_to_right .iheu-info .iheu-data:hover a{-webkit-transform:scaleX(1);-moz-transform:scaleX(1);-ms-transform:scaleX(1);-o-transform:scaleX(1);transform:scaleX(1);}.image-ultimate-hover-301.top_to_bottom .iheu-info .iheu-data a{-webkit-transform:scaleY(0);-moz-transform:scaleY(0);-ms-transform:scaleY(0);-o-transform:scaleY(0);transform:scaleY(0);}.image-ultimate-hover-301.top_to_bottom .iheu-info .iheu-data:hover a{-webkit-transform:scaleY(1);-moz-transform:scaleY(1);-ms-transform:scaleY(1);-o-transform:scaleY(1);transform:scaleY(1);}</style>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-301 iheu-hidden iheu-visible image-ultimate-hover-animation-301 pulse">
-                                        <div class="image-ultimate-map-301">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-301 left_to_right">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage5; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="#"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-301 iheu-hidden iheu-visible image-ultimate-hover-animation-301 pulse">
-                                        <div class="image-ultimate-map-301">
-                                            <div class="image-ultimate-map-absulate">
-                                                <div class="image-ultimate-hover image-ultimate-hover-301 top_to_bottom squar">
-                                                    <div class="iheu-img">
-                                                        <img src="<?php echo $iheuimage6; ?>">
-                                                    </div>
-                                                    <div class="iheu-info">
-                                                        <div class="iheu-data">
-                                                            <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                            <a href="#"><i class="fa fa-address-book"></i></a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div><script type="text/javascript">
-                                        jQuery(document).ready(function () {
-                                            jQuery(".image-ultimate-hover-padding-301").addClass("iheu-hidden").viewportChecker({
-                                                classToAdd: "iheu-visible image-ultimate-hover-animation-301 pulse",
-                                                offset: 100
-                                            });
-                                        });
-                                    </script> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="iheb-admin-style-select-panel-bottom">
-                        <div class="iheb-admin-style-select-panel-bottom-left">
-                            Style 8 <span>2 Effects</span>
-                        </div>
-                        <div class="iheb-admin-style-select-panel-bottom-right">
-                      <em>Pro only</em>
-                        </div>
-                    </div>
-                </div>
-           
-                <div class="iheb-admin-style-select-panel margin">
-                    <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
+                      <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -634,7 +591,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                     .image-ultimate-map-absulate a{
                                         text-decoration: none !important;
                                     }
-                                    .image-ultimate-hover-305{
+                                    .image-ultimate-hover-282{
                                         position: relative;
                                         width: 100%;
                                         height: 100%;
@@ -643,7 +600,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         transition: all 0.35s ease-in-out;
                                         overflow: hidden;
                                     }
-                                    .image-ultimate-hover-305 .iheu-img {
+                                    .image-ultimate-hover-282 .iheu-img {
                                         position: absolute;
                                         top: 0;
                                         bottom: 0;
@@ -652,7 +609,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         width: 100%;
                                         height: 100%;
                                     }
-                                    .image-ultimate-hover-305 .iheu-info {
+                                    .image-ultimate-hover-282 .iheu-info {
                                         position: absolute;
                                         top: 0;
                                         bottom: 0;
@@ -664,83 +621,83 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -webkit-backface-visibility: hidden;
                                         backface-visibility: hidden;
                                         display: table;
+                                        z-index:1;
                                     }
-
-                                    .image-ultimate-hover-animation-305 {
+                                    .image-ultimate-hover-animation-282 {
                                         animation-duration: 1s;
                                     }
-                                    .image-ultimate-hover-305, 
-                                    .image-ultimate-hover-305 .iheu-img, .image-ultimate-hover-305 a .iheu-img,
-                                    .image-ultimate-hover-305 .iheu-img:before, .image-ultimate-hover-305 a .iheu-img:before,
-                                    .image-ultimate-hover-305 .iheu-img img, .image-ultimate-hover-305 a .iheu-img img,
-                                    .image-ultimate-hover-305 .iheu-info, .image-ultimate-hover-305 a .iheu-info{
+                                    .image-ultimate-hover-282, 
+                                    .image-ultimate-hover-282 .iheu-img, .image-ultimate-hover-282 a .iheu-img,
+                                    .image-ultimate-hover-282 .iheu-img:before, .image-ultimate-hover-282 a .iheu-img:before,
+                                    .image-ultimate-hover-282 .iheu-img img, .image-ultimate-hover-282 a .iheu-img img,
+                                    .image-ultimate-hover-282 .iheu-info, .image-ultimate-hover-282 a .iheu-info{
                                         border-radius: 50%;
                                         -moz-border-radius:  50%;
                                         -webkit-border-radius:  50%;
                                         transition: 0.5s;
                                     }
-                                    .image-ultimate-hover-padding-305{
+                                    .image-ultimate-hover-padding-282{
                                         padding: 20px;
                                     }
-                                    .image-ultimate-map-305 {
+                                    .image-ultimate-map-282 {
                                         max-width: 250px;
                                         width: 100%;
                                         margin: 0 auto;
                                         position: relative;
                                     }
-                                    .image-ultimate-map-305:after {
+                                    .image-ultimate-map-282:after {
                                         padding-bottom: 100%;
                                         content: "";
                                         display: block;
                                     }
-                                    .image-ultimate-hover-305 .iheu-img:before {
+                                    .image-ultimate-hover-282 .iheu-img:before {
                                         position: absolute;
                                         display: block;
                                         content: '';
                                         width: 100%;
                                         height: 100%;
-                                        box-shadow: inset 0 0 0 0px rgba(0, 146, 194, 0.3);
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
                                     }
-                                    .image-ultimate-hover-305 .iheu-img {
+                                    .image-ultimate-hover-282 .iheu-img {
                                         width: 100%;
                                         float: left;
                                     }
-                                    .image-ultimate-hover-305 .iheu-info {
-                                        background: rgba(116, 0, 194, 0.5);
+                                    .image-ultimate-hover-282 .iheu-info {
+                                        background: rgba(0, 146, 194, 0.5);
                                         opacity: 0;
                                         -webkit-transition: all 0.8s ease-in-out;
                                         -moz-transition: all 0.8s ease-in-out;
                                         transition: all 0.8s ease-in-out;
                                     }
-                                    .image-ultimate-hover-305 .iheu-info .iheu-data{
+                                    .image-ultimate-hover-282 .iheu-info .iheu-data{
                                         display: table-cell;
                                         vertical-align: middle;
                                         text-align: center;
                                         padding: 30px; 
                                     }
-                                    .image-ultimate-hover-305 .iheu-info .iheu-data a{
+                                    .image-ultimate-hover-282 .iheu-info .iheu-data a{
                                         display: inline-block;
                                         -webkit-transition: all 0.3s ease-in-out;
                                         -moz-transition: all 0.3s ease-in-out;
                                         transition: all 0.3s ease-in-out;
                                     }
-                                    .image-ultimate-hover-305 .iheu-info .iheu-data a:first-child{
+                                    .image-ultimate-hover-282 .iheu-info .iheu-data a:first-child{
                                         margin-right: 7px;
                                     }
-                                    .image-ultimate-hover-305 .iheu-info .iheu-data a:hover,
-                                    .image-ultimate-hover-305 .iheu-info .iheu-data a:active,
-                                    .image-ultimate-hover-305 .iheu-info .iheu-data a:focus{
+                                    .image-ultimate-hover-282 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-282 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-282 .iheu-info .iheu-data a:focus{
                                         border:none;
                                         box-shadow: none;
                                     }
-                                    .image-ultimate-hover-305 .iheu-info .iheu-data .fa{
+                                    .image-ultimate-hover-282 .iheu-info .iheu-data .fa{
                                         background: rgba(255, 255, 255, 1);
                                         -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
                                         -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
                                         box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
-                                        -webkit-border-radius: 50%;
-                                        -moz-border-radius:50%;
-                                        border-radius: 50%;
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
                                         color: #7e009e;
                                         display: inline-block;
                                         line-height: 40px;
@@ -753,22 +710,272 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -moz-transition: all 0.3s ease-in-out;
                                         transition: all 0.3s ease-in-out;
                                     }
-                                    .image-ultimate-hover-305 .iheu-info .iheu-data .fa:hover{
+                                    .image-ultimate-hover-282 .iheu-info .iheu-data .fa:hover{
                                         color: #ffffff;
                                         background-color: rgba(126, 0, 158, 1);
                                     }
-                                    .image-ultimate-hover-305:hover .iheu-info {
+                                    .image-ultimate-hover-282:hover .iheu-info {
                                         opacity: 1;
                                     }
-                                    .image-ultimate-hover-305.left_to_right .iheu-info .iheu-data a{
-                                        -webkit-transform: scale(5);
-                                        -moz-transform: scale(5);
-                                        -ms-transform: scale(5);
-                                        -o-transform: scale(5);
-                                        transform: scale(5);
+                                    .image-ultimate-hover-282.left_to_right .iheu-info .iheu-data a:first-child{
+                                        transform: translateX(-100%);
+                                    }
+                                    .image-ultimate-hover-282.left_to_right:hover .iheu-info .iheu-data a:first-child{
+                                        transform: translateX(0%);
+                                    }
+                                    .image-ultimate-hover-282.left_to_right .iheu-info .iheu-data a:last-child{
+                                        transform: translateX(100%);
+                                    }
+                                    .image-ultimate-hover-282.left_to_right:hover .iheu-info .iheu-data a:last-child{
+                                        transform: translateX(0%);
+                                    }
+                                    .image-ultimate-hover-282.right_to_left .iheu-info .iheu-data a:first-child{
+                                        transform: translateX(100%);
+                                    }
+                                    .image-ultimate-hover-282.right_to_left:hover .iheu-info .iheu-data a:first-child{
+                                        transform: translateX(0%);
+                                    }
+                                    .image-ultimate-hover-282.right_to_left .iheu-info .iheu-data a:last-child{
+                                        transform: translateX(-100%);
+                                    }
+                                    .image-ultimate-hover-282.right_to_left:hover .iheu-info .iheu-data a:last-child{
+                                        transform: translateX(0%);
+                                    }
+                                </style>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-282 image-ultimate-hover-animation-282">
+                                    <div class="image-ultimate-map-282">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-282 left_to_right">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage5; ?>">
+                                                </div>
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-282 image-ultimate-hover-animation-282">
+                                    <div class="image-ultimate-map-282">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-282 right_to_left squar">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage6; ?>">
+                                                </div>
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div><script type="text/javascript">
+                                    jQuery(document).ready(function () {
+                                        jQuery(".image-ultimate-hover-padding-282").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-282 pulse",
+                                            offset: 100
+                                        });
+                                    });
+                                </script>        </div>
+                        </div> 
+                     
+
+                    </div>
+                    <div class="iheb-admin-style-select-panel-bottom">
+                        <div class="iheb-admin-style-select-panel-bottom-left">
+                            Style 3 <span>2 Effects</span>
+                        </div>
+                        <div class="iheb-admin-style-select-panel-bottom-right">
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-button-3-data">Select</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal fade" id="iheu-button-3-data" >
+                    <form method="post">
+                        <div class="modal-dialog modal-sm">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title">Style Settings</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="form-group row form-group-sm">
+                                        <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                        <div class="col-sm-6 nopadding">
+                                            <input class="form-control" type="text" value=""  name="style-name">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <input type="hidden" name="style" value="button-3">
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                    <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="iheb-admin-style-select-panel">
+                    <div class="iheb-admin-style-select-panel-upper">
+
+
+                          <div class="image-ultimate-container"> 
+                            <div class="image-ultimate-row">
+                                <style>
+                                    .image-ultimate-map-absulate{
+                                        position: absolute;
+                                        width: 100%;
+                                        height: 100%;
+                                        top: 0;
+                                    }
+                                    .image-ultimate-map-absulate img{
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-map-absulate a{
+                                        text-decoration: none !important;
+                                    }
+                                    .image-ultimate-hover-285{
+                                        position: relative;
+                                        width: 100%;
+                                        height: 100%;
+                                        -webkit-transition: all 0.35s ease-in-out;
+                                        -moz-transition: all 0.35s ease-in-out;
+                                        transition: all 0.35s ease-in-out;
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-img {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-info {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        text-align: center;
+                                        -webkit-backface-visibility: hidden;
+                                        backface-visibility: hidden;
+                                        display: table;
+                                        z-index:1;
+                                    }
+                                    .image-ultimate-hover-animation-285 {
+                                        animation-duration: 1s;
+                                    }
+                                    .image-ultimate-hover-285, 
+                                    .image-ultimate-hover-285 .iheu-img, .image-ultimate-hover-285 a .iheu-img,
+                                    .image-ultimate-hover-285 .iheu-img:before, .image-ultimate-hover-285 a .iheu-img:before,
+                                    .image-ultimate-hover-285 .iheu-img img, .image-ultimate-hover-285 a .iheu-img img,
+                                    .image-ultimate-hover-285 .iheu-info, .image-ultimate-hover-285 a .iheu-info{
+                                        border-radius: 50%;
+                                        -moz-border-radius:  50%;
+                                        -webkit-border-radius:  50%;
+                                        transition: 0.5s;
+                                    }
+                                    .image-ultimate-hover-padding-285{
+                                        padding: 20px;
+                                    }
+                                    .image-ultimate-map-285 {
+                                        max-width: 250px;
+                                        width: 100%;
+                                        margin: 0 auto;
+                                        position: relative;
+                                    }
+                                    .image-ultimate-map-285:after {
+                                        padding-bottom: 100%;
+                                        content: "";
+                                        display: block;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-img:before {
+                                        position: absolute;
+                                        display: block;
+                                        content: '';
+                                        width: 100%;
+                                        height: 100%;
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
+                                    }
+                                    .image-ultimate-hover-285 .iheu-img {
+                                        width: 100%;
+                                        float: left;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-info {
+                                        background: rgba(0, 146, 194, 0.5);
+                                        opacity: 0;
+                                        -webkit-transition: all 0.8s ease-in-out;
+                                        -moz-transition: all 0.8s ease-in-out;
+                                        transition: all 0.8s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-info .iheu-data{
+                                        display: table-cell;
+                                        vertical-align: middle;
+                                        text-align: center;
+                                        padding: 30px; 
+                                    }
+                                    .image-ultimate-hover-285 .iheu-info .iheu-data a{
+                                        display: inline-block;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-info .iheu-data a:first-child{
+                                        margin-right: 7px;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-285 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-285 .iheu-info .iheu-data a:focus{
+                                        border:none;
+                                        box-shadow: none;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-info .iheu-data .fa{
+                                        background: rgba(255, 255, 255, 1);
+                                        -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
+                                        color: #7e009e;
+                                        display: inline-block;
+                                        line-height: 40px;
+                                        font-size: 18px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        width: 40px;
+                                        height: 40px;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-285 .iheu-info .iheu-data .fa:hover{
+                                        color: #ffffff;
+                                        background-color: rgba(126, 0, 158, 1);
+                                    }
+                                    .image-ultimate-hover-285:hover .iheu-info {
+                                        opacity: 1;
+                                    }
+                                    .image-ultimate-hover-285.left_to_right .iheu-info .iheu-data a{
+                                        -webkit-transform: scale(1.5);
+                                        -moz-transform: scale(1.5);
+                                        -ms-transform: scale(1.5);
+                                        -o-transform: scale(1.5);
+                                        transform: scale(1.5);
                                         opacity: 0;
                                     }
-                                    .image-ultimate-hover-305.left_to_right .iheu-info .iheu-data:hover a{
+                                    .image-ultimate-hover-285.left_to_right:hover .iheu-info .iheu-data a{
                                         -webkit-transform: scale(1);
                                         -moz-transform: scale(1);
                                         -ms-transform: scale(1);
@@ -776,15 +983,15 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         transform: scale(1);
                                         opacity: 1;
                                     }
-                                    .image-ultimate-hover-305.top_to_bottom .iheu-info .iheu-data a{
-                                        -webkit-transform: scale(0);
-                                        -moz-transform: scale(0);
-                                        -ms-transform: scale(0);
-                                        -o-transform: scale(0);
-                                        transform: scale(0);
+                                    .image-ultimate-hover-285.right_to_left .iheu-info .iheu-data a{
+                                        -webkit-transform: scale(0.5);
+                                        -moz-transform: scale(0.5);
+                                        -ms-transform: scale(0.5);
+                                        -o-transform: scale(0.5);
+                                        transform: scale(0.5);
                                         opacity: 0;
                                     }
-                                    .image-ultimate-hover-305.top_to_bottom .iheu-info .iheu-data:hover a{
+                                    .image-ultimate-hover-285.right_to_left:hover .iheu-info .iheu-data a{
                                         -webkit-transform: scale(1);
                                         -moz-transform: scale(1);
                                         -ms-transform: scale(1);
@@ -793,34 +1000,34 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         opacity: 1;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-305 iheu-hidden iheu-visible image-ultimate-hover-animation-305 pulse">
-                                    <div class="image-ultimate-map-305">
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-285 image-ultimate-hover-animation-285">
+                                    <div class="image-ultimate-map-285">
                                         <div class="image-ultimate-map-absulate">
-                                            <div class="image-ultimate-hover image-ultimate-hover-305 left_to_right">
+                                            <div class="image-ultimate-hover image-ultimate-hover-285 left_to_right">
                                                 <div class="iheu-img">
-                                                    <img src="<?php echo $iheuimage5; ?>">
+                                                    <img src="<?php echo $iheuimage1; ?>">
                                                 </div>
                                                 <div class="iheu-info">
                                                     <div class="iheu-data">
-                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                        <a href="#"><i class="fa fa-address-book"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-twitter"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-305 iheu-hidden iheu-visible image-ultimate-hover-animation-305 pulse">
-                                    <div class="image-ultimate-map-305">
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-285 image-ultimate-hover-animation-285">
+                                    <div class="image-ultimate-map-285">
                                         <div class="image-ultimate-map-absulate">
-                                            <div class="image-ultimate-hover image-ultimate-hover-305 top_to_bottom squar">
+                                            <div class="image-ultimate-hover image-ultimate-hover-285 right_to_left squar">
                                                 <div class="iheu-img">
-                                                    <img src="<?php echo $iheuimage6; ?>">
+                                                    <img src="<?php echo $iheuimage1; ?>">
                                                 </div>
                                                 <div class="iheu-info">
                                                     <div class="iheu-data">
-                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                        <a href="#"><i class="fa fa-address-book"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-twitter"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -828,27 +1035,1415 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                     </div>
                                 </div><script type="text/javascript">
                                     jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-305").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-305 pulse",
+                                        jQuery(".image-ultimate-hover-padding-285").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-285 pulse",
                                             offset: 100
                                         });
                                     });
                                 </script>        </div>
                         </div>
+
+                    </div>
+                    <div class="iheb-admin-style-select-panel-bottom">
+                        <div class="iheb-admin-style-select-panel-bottom-left">
+                            Style 4 <span>2 Effects</span>
+                        </div>
+                        <div class="iheb-admin-style-select-panel-bottom-right">
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-button-4-data">Select</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal fade" id="iheu-button-4-data" >
+                    <form method="post">
+                        <div class="modal-dialog modal-sm">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title">Style Settings</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="form-group row form-group-sm">
+                                        <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                        <div class="col-sm-6 nopadding">
+                                            <input class="form-control" type="text" value=""  name="style-name">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <input type="hidden" name="style" value="button-4">
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                    <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="iheb-admin-style-select-panel margin">
+                    <div class="iheb-admin-style-select-panel-upper">
+
+                            <div class="image-ultimate-container"> 
+                            <div class="image-ultimate-row">
+                                <style>
+                                    .image-ultimate-map-absulate{
+                                        position: absolute;
+                                        width: 100%;
+                                        height: 100%;
+                                        top: 0;
+                                    }
+                                    .image-ultimate-map-absulate img{
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-map-absulate a{
+                                        text-decoration: none !important;
+                                    }
+                                    .image-ultimate-hover-288{
+                                        position: relative;
+                                        width: 100%;
+                                        height: 100%;
+                                        -webkit-transition: all 0.35s ease-in-out;
+                                        -moz-transition: all 0.35s ease-in-out;
+                                        transition: all 0.35s ease-in-out;
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-img {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-info {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        text-align: center;
+                                        -webkit-backface-visibility: hidden;
+                                        backface-visibility: hidden;
+                                        display: table;
+                                        z-index:1;
+                                    }
+                                    .image-ultimate-hover-animation-288 {
+                                        animation-duration: 1s;
+                                    }
+                                    .image-ultimate-hover-288, 
+                                    .image-ultimate-hover-288 .iheu-img, .image-ultimate-hover-288 a .iheu-img,
+                                    .image-ultimate-hover-288 .iheu-img:before, .image-ultimate-hover-288 a .iheu-img:before,
+                                    .image-ultimate-hover-288 .iheu-img img, .image-ultimate-hover-288 a .iheu-img img,
+                                    .image-ultimate-hover-288 .iheu-info, .image-ultimate-hover-288 a .iheu-info{
+                                        border-radius: 50%;
+                                        -moz-border-radius:  50%;
+                                        -webkit-border-radius:  50%;
+                                        transition: 0.5s;
+                                    }
+                                    .image-ultimate-hover-padding-288{
+                                        padding: 20px;
+                                    }
+                                    .image-ultimate-map-288 {
+                                        max-width: 250px;
+                                        width: 100%;
+                                        margin: 0 auto;
+                                        position: relative;
+                                    }
+                                    .image-ultimate-map-288:after {
+                                        padding-bottom: 100%;
+                                        content: "";
+                                        display: block;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-img:before {
+                                        position: absolute;
+                                        display: block;
+                                        content: '';
+                                        width: 100%;
+                                        height: 100%;
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
+                                    }
+                                    .image-ultimate-hover-288 .iheu-img {
+                                        width: 100%;
+                                        float: left;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-info {
+                                        background: rgba(0, 146, 194, 0.5);
+                                        opacity: 0;
+                                        -webkit-transition: all 0.8s ease-in-out;
+                                        -moz-transition: all 0.8s ease-in-out;
+                                        transition: all 0.8s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-info .iheu-data{
+                                        display: table-cell;
+                                        vertical-align: middle;
+                                        text-align: center;
+                                        padding: 30px; 
+                                    }
+                                    .image-ultimate-hover-288 .iheu-info .iheu-data a{
+                                        display: inline-block;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-info .iheu-data a:first-child{
+                                        margin-right: 7px;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-288 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-288 .iheu-info .iheu-data a:focus{
+                                        border:none;
+                                        box-shadow: none;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-info .iheu-data .fa{
+                                        background: rgba(255, 255, 255, 1);
+                                        -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
+                                        color: #7e009e;
+                                        display: inline-block;
+                                        line-height: 40px;
+                                        font-size: 18px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        width: 40px;
+                                        height: 40px;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-288 .iheu-info .iheu-data .fa:hover{
+                                        color: #ffffff;
+                                        background-color: rgba(126, 0, 158, 1);
+                                    }
+                                    .image-ultimate-hover-288:hover .iheu-info {
+                                        opacity: 1;
+                                    }
+                                    .image-ultimate-hover-288.left_to_right .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform-origin: 165% 50%;
+                                        -moz-transform-origin: 165% 50%;
+                                        -ms-transform-origin: 165% 50%;
+                                        -o-transform-origin: 165% 50%;
+                                        transform-origin: 165% 50%;
+                                        -webkit-transform: rotateZ(0deg) scale(0);
+                                        -moz-transform: rotateZ(0deg) scale(0);
+                                        -ms-transform: rotateZ(0deg) scale(0);
+                                        -o-transform: rotateZ(0deg) scale(0);
+                                        transform: rotateZ(0deg) scale(0);
+                                    }
+                                    .image-ultimate-hover-288.left_to_right:hover .iheu-info .iheu-data a:first-child{
+                                        webkit-transform: rotateZ(360deg) scale(1);
+                                        -moz-transform: rotateZ(360deg) scale(1);
+                                        -ms-transform: rotateZ(360deg) scale(1);
+                                        -o-transform: rotateZ(360deg) scale(1);
+                                        transform: rotateZ(360deg) scale(1);
+                                    }
+                                    .image-ultimate-hover-288.left_to_right .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: scale(0);
+                                        -moz-transform: scale(0);
+                                        -ms-transform: scale(0);
+                                        -o-transform: scale(0);
+                                        transform: scale(0);
+                                    }
+                                    .image-ultimate-hover-288.left_to_right:hover .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: scale(1);
+                                        -moz-transform: scale(1);
+                                        -ms-transform: scale(1);
+                                        -o-transform: scale(1);
+                                        transform: scale(1);
+                                    }
+                                    .image-ultimate-hover-288.right_to_left .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform: scale(0);
+                                        -moz-transform: scale(0);
+                                        -ms-transform: scale(0);
+                                        -o-transform: scale(0);
+                                        transform: scale(0);
+                                    }
+                                    .image-ultimate-hover-288.right_to_left:hover .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform: scale(1);
+                                        -moz-transform: scale(1);
+                                        -ms-transform: scale(1);
+                                        -o-transform: scale(1);
+                                        transform: scale(1);
+                                    }
+                                    .image-ultimate-hover-288.right_to_left .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform-origin: -65% 50%;
+                                        -moz-transform-origin: -65% 50%;
+                                        -ms-transform-origin: -65% 50%;
+                                        -o-transform-origin: -65% 50%;
+                                        transform-origin: -65% 50%;
+                                        -webkit-transform: rotateZ(0deg) scale(0);
+                                        -moz-transform: rotateZ(0deg) scale(0);
+                                        -ms-transform: rotateZ(0deg) scale(0);
+                                        -o-transform: rotateZ(0deg) scale(0);
+                                        transform: rotateZ(0deg) scale(0);
+                                    }
+                                    .image-ultimate-hover-288.right_to_left:hover .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: rotateZ(360deg) scale(1);
+                                        -moz-transform: rotateZ(360deg) scale(1);
+                                        -ms-transform: rotateZ(360deg) scale(1);
+                                        -o-transform: rotateZ(360deg) scale(1);
+                                        transform: rotateZ(360deg) scale(1);
+                                    }
+                                    .image-ultimate-hover-288.top_to_bottom .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform-origin: 105% 50%;
+                                        -moz-transform-origin: 105% 50%;
+                                        -ms-transform-origin: 105% 50%;
+                                        -o-transform-origin: 105% 50%;
+                                        transform-origin: 105% 50%;
+                                        -webkit-transform: rotateZ(360deg) scale(0);
+                                        -moz-transform: rotateZ(360deg) scale(0);
+                                        -ms-transform: rotateZ(360deg) scale(0);
+                                        -o-transform: rotateZ(360deg) scale(0);
+                                        transform: rotateZ(360deg) scale(0);
+                                    }
+                                    .image-ultimate-hover-288.top_to_bottom:hover .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform: rotateZ(0deg) scale(1);
+                                        -moz-transform: rotateZ(0deg) scale(1);
+                                        -ms-transform: rotateZ(0deg) scale(1);
+                                        -o-transform: rotateZ(0deg) scale(1);
+                                        transform: rotateZ(0deg) scale(1);
+                                    }
+                                    .image-ultimate-hover-288.top_to_bottom .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform-origin: -5% 50%;
+                                        -moz-transform-origin: -5% 50%;
+                                        -ms-transform-origin: -5% 50%;
+                                        -o-transform-origin: -5% 50%;
+                                        transform-origin: -5% 50%;
+                                        -webkit-transform: rotateZ(360deg) scale(0);
+                                        -moz-transform: rotateZ(360deg) scale(0);
+                                        -ms-transform: rotateZ(360deg) scale(0);
+                                        -o-transform: rotateZ(360deg) scale(0);
+                                        transform: rotateZ(360deg) scale(0);
+                                    }
+                                    .image-ultimate-hover-288.top_to_bottom:hover .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: rotateZ(0deg) scale(1);
+                                        -moz-transform: rotateZ(0deg) scale(1);
+                                        -ms-transform: rotateZ(0deg) scale(1);
+                                        -o-transform: rotateZ(0deg) scale(1);
+                                        transform: rotateZ(0deg) scale(1);
+                                    }
+                                </style>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-288 image-ultimate-hover-animation-288">
+                                    <div class="image-ultimate-map-288">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-288 left_to_right">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage3; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-288 image-ultimate-hover-animation-288">
+                                    <div class="image-ultimate-map-288">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-288 top-to-bottom squar">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage3; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div><script type="text/javascript">
+                                    jQuery(document).ready(function () {
+                                        jQuery(".image-ultimate-hover-padding-288").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-288 pulse",
+                                            offset: 100
+                                        });
+                                    });
+                                </script>        </div>
+                        </div>
+
+                    </div>
+                    <div class="iheb-admin-style-select-panel-bottom">
+                        <div class="iheb-admin-style-select-panel-bottom-left">
+                            Style 5 <span>3 Effects</span>
+                        </div>
+                        <div class="iheb-admin-style-select-panel-bottom-right">
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#iheu-button-5-data">Select</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal fade" id="iheu-button-5-data" >
+                    <form method="post">
+                        <div class="modal-dialog modal-sm">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title">Style Settings</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="form-group row form-group-sm">
+                                        <label for="style-name" class="col-sm-6 col-form-label"  data-toggle="tooltip" class="tooltipLink" data-original-title="Give Your Template Name">Name</label>
+                                        <div class="col-sm-6 nopadding">
+                                            <input class="form-control" type="text" value=""  name="style-name">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <input type="hidden" name="style" value="button-5">
+                                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                                    <input type="submit" class="btn btn-primary" name="submit" value="Save">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>          
+                <div class="iheb-admin-style-select-panel">
+                    <div class="iheb-admin-style-select-panel-upper">
+
+                           <div class="image-ultimate-container"> 
+                            <div class="image-ultimate-row">
+                                <style>
+                                    .image-ultimate-map-absulate{
+                                        position: absolute;
+                                        width: 100%;
+                                        height: 100%;
+                                        top: 0;
+                                    }
+                                    .image-ultimate-map-absulate img{
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-map-absulate a{
+                                        text-decoration: none !important;
+                                    }
+                                    .image-ultimate-hover-291{
+                                        position: relative;
+                                        width: 100%;
+                                        height: 100%;
+                                        -webkit-transition: all 0.35s ease-in-out;
+                                        -moz-transition: all 0.35s ease-in-out;
+                                        transition: all 0.35s ease-in-out;
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-img {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-info {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        text-align: center;
+                                        -webkit-backface-visibility: hidden;
+                                        backface-visibility: hidden;
+                                        display: table;
+                                        z-index:1;
+                                    }
+
+                                    .image-ultimate-hover-animation-291 {
+                                        animation-duration: 1s;
+                                    }
+                                    .image-ultimate-hover-291, 
+                                    .image-ultimate-hover-291 .iheu-img, .image-ultimate-hover-291 a .iheu-img,
+                                    .image-ultimate-hover-291 .iheu-img:before, .image-ultimate-hover-291 a .iheu-img:before,
+                                    .image-ultimate-hover-291 .iheu-img img, .image-ultimate-hover-291 a .iheu-img img,
+                                    .image-ultimate-hover-291 .iheu-info, .image-ultimate-hover-291 a .iheu-info{
+                                        border-radius: 50%;
+                                        -moz-border-radius:  50%;
+                                        -webkit-border-radius:  50%;
+                                        transition: 0.5s;
+                                    }
+                                    .image-ultimate-hover-padding-291{
+                                        padding: 20px;
+                                    }
+                                    .image-ultimate-map-291 {
+                                        max-width: 250px;
+                                        width: 100%;
+                                        margin: 0 auto;
+                                        position: relative;
+                                    }
+                                    .image-ultimate-map-291:after {
+                                        padding-bottom: 100%;
+                                        content: "";
+                                        display: block;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-img:before {
+                                        position: absolute;
+                                        display: block;
+                                        content: '';
+                                        width: 100%;
+                                        height: 100%;
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
+                                    }
+
+                                    .image-ultimate-hover-291 .iheu-img {
+                                        width: 100%;
+                                        float: left;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-info {
+                                        background: rgba(0, 146, 194, 0.5);
+                                        opacity: 0;
+                                        -webkit-transition: all 0.8s ease-in-out;
+                                        -moz-transition: all 0.8s ease-in-out;
+                                        transition: all 0.8s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-info .iheu-data{
+                                        display: table-cell;
+                                        vertical-align: middle;
+                                        text-align: center;
+                                        padding: 30px; 
+                                    }
+                                    .image-ultimate-hover-291 .iheu-info .iheu-data a{
+                                        display: inline-block;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-info .iheu-data a:first-child{
+                                        margin-right: 7px;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-291 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-291 .iheu-info .iheu-data a:focus{
+                                        border:none;
+                                        box-shadow: none;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-info .iheu-data .fa{
+                                        background: rgba(255, 255, 255, 1);
+                                        -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
+                                        color: #7e009e;
+                                        display: inline-block;
+                                        line-height: 40px;
+                                        font-size: 18px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        width: 40px;
+                                        height: 40px;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-291 .iheu-info .iheu-data .fa:hover{
+                                        color: #ffffff;
+                                        background-color: rgba(126, 0, 158, 1);
+                                    }
+                                    .image-ultimate-hover-291:hover .iheu-info {
+                                        opacity: 1;
+                                    }
+                                    .image-ultimate-hover-291.left_to_right .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform: translateX(-900%);
+                                        -moz-transform: translateX(-900%);
+                                        -ms-transform: translateX(-900%);
+                                        -o-transform: translateX(-900%);
+                                        transform: translateX(-900%);
+                                    }
+                                    .image-ultimate-hover-291.left_to_right:hover .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform: translateX(0%);
+                                        -moz-transform: translateX(0%);
+                                        -ms-transform: translateX(0%);
+                                        -o-transform: translateX(0%);
+                                        transform: translateX(0%);
+                                    }
+                                    .image-ultimate-hover-291.left_to_right .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: translateX(900%);
+                                        -moz-transform: translateX(900%);
+                                        -ms-transform: translateX(900%);
+                                        -o-transform: translateX(900%);
+                                        transform: translateX(900%);
+                                    }
+                                    .image-ultimate-hover-291.left_to_right:hover .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: translateX(0%);
+                                        -moz-transform: translateX(0%);
+                                        -ms-transform: translateX(0%);
+                                        -o-transform: translateX(0%);
+                                        transform: translateX(0%);
+                                    }
+                                    .image-ultimate-hover-291.right_to_left .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform-origin: -190% 50%;
+                                        -moz-transform-origin: -190% 50%;
+                                        -ms-transform-origin: -190% 50%;
+                                        -o-transform-origin: -190% 50%;
+                                        transform-origin: -190% 50%;
+                                        webkit-transform: rotateZ(180deg);
+                                        -moz-transform: rotateZ(180deg);
+                                        -ms-transform: rotateZ(180deg);
+                                        -o-transform: rotateZ(180deg);
+                                        transform: rotateZ(180deg);
+                                    }
+                                    .image-ultimate-hover-291.right_to_left:hover .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform: rotateZ(0deg);
+                                        -moz-transform: rotateZ(0deg);
+                                        -ms-transform: rotateZ(0deg);
+                                        -o-transform: rotateZ(0deg);
+                                        transform: rotateZ(0deg);
+                                    }
+                                    .image-ultimate-hover-291.right_to_left .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform-origin: 300% 50%;
+                                        -moz-transform-origin: 300% 50%;
+                                        -ms-transform-origin: 300% 50%;
+                                        -o-transform-origin: 300% 50%;
+                                        transform-origin: 300% 50%;
+                                        -webkit-transform: rotateZ(180deg);
+                                        -moz-transform: rotateZ(180deg);
+                                        -ms-transform: rotateZ(180deg);
+                                        -o-transform: rotateZ(180deg);
+                                        transform: rotateZ(180deg);
+                                    }
+                                    .image-ultimate-hover-291.right_to_left:hover .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: rotateZ(0deg);
+                                        -moz-transform: rotateZ(0deg);
+                                        -ms-transform: rotateZ(0deg);
+                                        -o-transform: rotateZ(0deg);
+                                        transform: rotateZ(0deg);
+                                    }
+                                    .image-ultimate-hover-291.top_to_bottom .iheu-info .iheu-data a:first-child{
+
+                                        -webkit-transform: translateY(-900%);
+                                        -moz-transform: translateY(-900%);
+                                        -ms-transform: translateY(-900%);
+                                        -o-transform: translateY(-900%);
+                                        transform: translateY(-900%);
+                                    }
+                                    .image-ultimate-hover-291.top_to_bottom:hover .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform: translateY(0%);
+                                        -moz-transform: translateY(0%);
+                                        -ms-transform: translateY(0%);
+                                        -o-transform: translateY(0%);
+                                        transform: translateY(0%);
+                                    }
+                                    .image-ultimate-hover-291.top_to_bottom .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: translateY(900%);
+                                        -moz-transform: translateY(900%);
+                                        -ms-transform: translateY(900%);
+                                        -o-transform: translateY(900%);
+                                        transform: translateY(900%);
+                                    }
+                                    .image-ultimate-hover-291.top_to_bottom:hover .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: translateY(0%);
+                                        -moz-transform: translateY(0%);
+                                        -ms-transform: translateY(0%);
+                                        -o-transform: translateY(0%);
+                                        transform: translateY(0%);
+                                    }
+                                    .image-ultimate-hover-291.bottom_to_top .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform-origin: 50% -110%;
+                                        -moz-transform-origin: 50% -110%;
+                                        -ms-transform-origin: 50% -110%;
+                                        -o-transform-origin: 50% -110%;
+                                        transform-origin: 50% -110%;
+                                        -webkit-transform: rotateZ(180deg);
+                                        -moz-transform: rotateZ(180deg);
+                                        -ms-transform: rotateZ(180deg);
+                                        -o-transform: rotateZ(180deg);
+                                        transform: rotateZ(180deg);
+                                    }
+                                    .image-ultimate-hover-291.bottom_to_top:hover .iheu-info .iheu-data a:first-child{
+                                        -webkit-transform: rotateZ(0deg);
+                                        -moz-transform: rotateZ(0deg);
+                                        -ms-transform: rotateZ(0deg);
+                                        -o-transform: rotateZ(0deg);
+                                        transform: rotateZ(0deg);
+                                    }
+                                    .image-ultimate-hover-291.bottom_to_top .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform-origin: 50% 210%;
+                                        -moz-transform-origin: 50% 210%;
+                                        -ms-transform-origin: 50% 210%;
+                                        -o-transform-origin: 50% 210%;
+                                        transform-origin: 50% 210%;
+                                        -webkit-transform: rotateZ(180deg);
+                                        -moz-transform: rotateZ(180deg);
+                                        -ms-transform: rotateZ(180deg);
+                                        -o-transform: rotateZ(180deg);
+                                        transform: rotateZ(180deg);
+                                    }
+                                    .image-ultimate-hover-291.bottom_to_top:hover .iheu-info .iheu-data a:last-child{
+                                        -webkit-transform: rotateZ(0deg);
+                                        -moz-transform: rotateZ(0deg);
+                                        -ms-transform: rotateZ(0deg);
+                                        -o-transform: rotateZ(0deg);
+                                        transform: rotateZ(0deg);
+                                    }
+                                </style>
+
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-291 image-ultimate-hover-animation-291">
+                                    <div class="image-ultimate-map-291">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-291 left_to_right">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage5; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-291 image-ultimate-hover-animation-291">
+                                    <div class="image-ultimate-map-291">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-291 bottom_to_top squar">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage6; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div><script type="text/javascript">
+                                    jQuery(document).ready(function () {
+                                        jQuery(".image-ultimate-hover-padding-291").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-291 pulse",
+                                            offset: 100
+                                        });
+                                    });
+                                </script>        </div>
+                        </div>
+
+                    </div>
+                    <div class="iheb-admin-style-select-panel-bottom">
+                        <div class="iheb-admin-style-select-panel-bottom-left">
+                            Button Effects 6 <span>4 Layout</span>
+                        </div>
+                        <div class="iheb-admin-style-select-panel-bottom-right">
+                            <em>Pro only</em>
+                        </div>
+                    </div>
+                </div>             
+                <div class="iheb-admin-style-select-panel margin">
+                    <div class="iheb-admin-style-select-panel-upper">
+
+                            <div class="image-ultimate-container"> 
+                            <div class="image-ultimate-row">
+                                <style>
+                                    .image-ultimate-map-absulate{
+                                        position: absolute;
+                                        width: 100%;
+                                        height: 100%;
+                                        top: 0;
+                                    }
+                                    .image-ultimate-map-absulate img{
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-map-absulate a{
+                                        text-decoration: none !important;
+                                    }
+                                    .image-ultimate-hover-297{
+                                        position: relative;
+                                        width: 100%;
+                                        height: 100%;
+                                        -webkit-transition: all 0.35s ease-in-out;
+                                        -moz-transition: all 0.35s ease-in-out;
+                                        transition: all 0.35s ease-in-out;
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-img {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-info {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        text-align: center;
+                                        -webkit-backface-visibility: hidden;
+                                        backface-visibility: hidden;
+                                        display: table;
+                                        z-index:1;
+                                    }
+                                    .image-ultimate-hover-animation-297 {
+                                        animation-duration: 1s;
+                                    }
+                                    .image-ultimate-hover-297, 
+                                    .image-ultimate-hover-297 .iheu-img, .image-ultimate-hover-297 a .iheu-img,
+                                    .image-ultimate-hover-297 .iheu-img:before, .image-ultimate-hover-297 a .iheu-img:before,
+                                    .image-ultimate-hover-297 .iheu-img img, .image-ultimate-hover-297 a .iheu-img img,
+                                    .image-ultimate-hover-297 .iheu-info, .image-ultimate-hover-297 a .iheu-info{
+                                        border-radius: 50%;
+                                        -moz-border-radius:  50%;
+                                        -webkit-border-radius:  50%;
+                                        transition: 0.5s;
+                                    }
+                                    .image-ultimate-hover-padding-297{
+                                        padding: 20px;
+                                    }
+                                    .image-ultimate-map-297 {
+                                        max-width: 250px;
+                                        width: 100%;
+                                        margin: 0 auto;
+                                        position: relative;
+                                    }
+                                    .image-ultimate-map-297:after {
+                                        padding-bottom: 100%;
+                                        content: "";
+                                        display: block;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-img:before {
+                                        position: absolute;
+                                        display: block;
+                                        content: '';
+                                        width: 100%;
+                                        height: 100%;
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
+                                    }
+                                    .image-ultimate-hover-297 .iheu-img {
+                                        width: 100%;
+                                        float: left;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-info {
+                                        background: rgba(0, 146, 194, 0.5);
+                                        opacity: 0;
+                                        -webkit-transition: all 0.8s ease-in-out;
+                                        -moz-transition: all 0.8s ease-in-out;
+                                        transition: all 0.8s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-info .iheu-data{
+                                        display: table-cell;
+                                        vertical-align: middle;
+                                        text-align: center;
+                                        padding: 30px; 
+                                    }
+                                    .image-ultimate-hover-297 .iheu-info .iheu-data a{
+                                        display: inline-block;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-info .iheu-data a:first-child{
+                                        margin-right: 7px;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-297 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-297 .iheu-info .iheu-data a:focus{
+                                        border:none;
+                                        box-shadow: none;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-info .iheu-data .fa{
+                                        background: rgba(255, 255, 255, 1);
+                                        -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
+                                        color: #7e009e;
+                                        display: inline-block;
+                                        line-height: 40px;
+                                        font-size: 18px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        width: 40px;
+                                        height: 40px;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-297 .iheu-info .iheu-data .fa:hover{
+                                        color: #ffffff;
+                                        background-color: rgba(126, 0, 158, 1);
+                                    }
+                                    .image-ultimate-hover-297:hover .iheu-info {
+                                        opacity: 1;
+                                    }
+                                    .image-ultimate-hover-297.left_to_right .iheu-info .iheu-data a{
+                                        -webkit-transform: rotateZ(360deg);
+                                        -moz-transform: rotateZ(360deg);
+                                        -ms-transform: rotateZ(360deg);
+                                        -o-transform: rotateZ(360deg);
+                                        transform: rotateZ(360deg);
+                                    }
+                                    .image-ultimate-hover-297.left_to_right:hover .iheu-info .iheu-data a{
+                                        -webkit-transform: rotateZ(0deg);
+                                        -moz-transform: rotateZ(0deg);
+                                        -ms-transform: rotateZ(0deg);
+                                        -o-transform: rotateZ(0deg);
+                                        transform: rotateZ(0deg);
+                                    }
+                                    .image-ultimate-hover-297.right_to_left .iheu-info .iheu-data a{
+                                        -webkit-transform: rotateZ(-360deg);
+                                        -moz-transform: rotateZ(-360deg);
+                                        -ms-transform: rotateZ(-360deg);
+                                        -o-transform: rotateZ(-360deg);
+                                        transform: rotateZ(-360deg);
+                                    }
+                                    .image-ultimate-hover-297.right_to_left:hover .iheu-info .iheu-data a{
+                                        -webkit-transform: rotateZ(0deg);
+                                        -moz-transform: rotateZ(0deg);
+                                        -ms-transform: rotateZ(0deg);
+                                        -o-transform: rotateZ(0deg);
+                                        transform: rotateZ(0deg);
+                                    }
+                                </style>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-297 image-ultimate-hover-animation-297">
+                                    <div class="image-ultimate-map-297">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-297 left_to_right">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage1; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-297 image-ultimate-hover-animation-297">
+                                    <div class="image-ultimate-map-297">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-297 right_to_left squar">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage2; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div><script type="text/javascript">
+                                    jQuery(document).ready(function () {
+                                        jQuery(".image-ultimate-hover-padding-297").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-297 pulse",
+                                            offset: 100
+                                        });
+                                    });
+                                </script>        </div>
+                        </div>
+                        
+                    </div>
+                    <div class="iheb-admin-style-select-panel-bottom">
+                        <div class="iheb-admin-style-select-panel-bottom-left">
+                            Button Effects 7 <span>2 Layout</span>
+                        </div>
+                        <div class="iheb-admin-style-select-panel-bottom-right">
+                            <em>Pro only</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="iheb-admin-style-select-panel">
+                    <div class="iheb-admin-style-select-panel-upper">
+
+                          <div class="image-ultimate-container"> 
+                            <div class="image-ultimate-row">
+                                <style>
+                                    .image-ultimate-map-absulate{
+                                        position: absolute;
+                                        width: 100%;
+                                        height: 100%;
+                                        top: 0;
+                                    }
+                                    .image-ultimate-map-absulate img{
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-map-absulate a{
+                                        text-decoration: none !important;
+                                    }
+                                    .image-ultimate-hover-300{
+                                        position: relative;
+                                        width: 100%;
+                                        height: 100%;
+                                        -webkit-transition: all 0.35s ease-in-out;
+                                        -moz-transition: all 0.35s ease-in-out;
+                                        transition: all 0.35s ease-in-out;
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-img {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-info {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        text-align: center;
+                                        -webkit-backface-visibility: hidden;
+                                        backface-visibility: hidden;
+                                        display: table;
+                                        z-index:1;
+                                    }
+                                    .image-ultimate-hover-animation-300 {
+                                        animation-duration: 1s;
+                                    }
+                                    .image-ultimate-hover-300, 
+                                    .image-ultimate-hover-300 .iheu-img, .image-ultimate-hover-300 a .iheu-img,
+                                    .image-ultimate-hover-300 .iheu-img:before, .image-ultimate-hover-300 a .iheu-img:before,
+                                    .image-ultimate-hover-300 .iheu-img img, .image-ultimate-hover-300 a .iheu-img img,
+                                    .image-ultimate-hover-300 .iheu-info, .image-ultimate-hover-300 a .iheu-info{
+                                        border-radius: 50%;
+                                        -moz-border-radius:  50%;
+                                        -webkit-border-radius:  50%;
+                                        transition: 0.5s;
+                                    }
+                                    .image-ultimate-hover-padding-300{
+                                        padding: 20px;
+                                    }
+                                    .image-ultimate-map-300 {
+                                        max-width: 250px;
+                                        width: 100%;
+                                        margin: 0 auto;
+                                        position: relative;
+                                    }
+                                    .image-ultimate-map-300:after {
+                                        padding-bottom: 100%;
+                                        content: "";
+                                        display: block;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-img:before {
+                                        position: absolute;
+                                        display: block;
+                                        content: '';
+                                        width: 100%;
+                                        height: 100%;
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
+                                    }
+                                    .image-ultimate-hover-300 .iheu-img {
+                                        width: 100%;
+                                        float: left;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-info {
+                                        background: rgba(0, 146, 194, 0.5);
+                                        opacity: 0;
+                                        -webkit-transition: all 0.8s ease-in-out;
+                                        -moz-transition: all 0.8s ease-in-out;
+                                        transition: all 0.8s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-info .iheu-data{
+                                        display: table-cell;
+                                        vertical-align: middle;
+                                        text-align: center;
+                                        padding: 30px; 
+                                    }
+                                    .image-ultimate-hover-300 .iheu-info .iheu-data a{
+                                        display: inline-block;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-info .iheu-data a:first-child{
+                                        margin-right: 7px;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-300 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-300 .iheu-info .iheu-data a:focus{
+                                        border:none;
+                                        box-shadow: none;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-info .iheu-data .fa{
+                                        background: rgba(255, 255, 255, 1);
+                                        -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
+                                        color: #7e009e;
+                                        display: inline-block;
+                                        line-height: 40px;
+                                        font-size: 18px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        width: 40px;
+                                        height: 40px;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-300 .iheu-info .iheu-data .fa:hover{
+                                        color: #ffffff;
+                                        background-color: rgba(126, 0, 158, 1);
+                                    }
+                                    .image-ultimate-hover-300:hover .iheu-info {
+                                        opacity: 1;
+                                    }
+                                    .image-ultimate-hover-300.left_to_right .iheu-info .iheu-data a{
+                                        webkit-transform: scaleX(0);
+                                        -moz-transform: scaleX(0);
+                                        -ms-transform: scaleX(0);
+                                        -o-transform: scaleX(0);
+                                        transform: scaleX(0);
+                                    }
+                                    .image-ultimate-hover-300.left_to_right:hover .iheu-info .iheu-data a{
+                                        -webkit-transform: scaleX(1);
+                                        -moz-transform: scaleX(1);
+                                        -ms-transform: scaleX(1);
+                                        -o-transform: scaleX(1);
+                                        transform: scaleX(1);
+                                    }
+                                    .image-ultimate-hover-300.top_to_bottom .iheu-info .iheu-data a{
+                                        -webkit-transform: scaleY(0);
+                                        -moz-transform: scaleY(0);
+                                        -ms-transform: scaleY(0);
+                                        -o-transform: scaleY(0);
+                                        transform: scaleY(0);
+                                    }
+                                    .image-ultimate-hover-300.top_to_bottom:hover .iheu-info .iheu-data a{
+
+                                        -webkit-transform: scaleY(1);
+                                        -moz-transform: scaleY(1);
+                                        -ms-transform: scaleY(1);
+                                        -o-transform: scaleY(1);
+                                        transform: scaleY(1);
+                                    }
+                                </style>
+
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-300 image-ultimate-hover-animation-300">
+                                    <div class="image-ultimate-map-300">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-300 left_to_right">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage3; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>        
+                                </div>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-300 image-ultimate-hover-animation-300">
+                                    <div class="image-ultimate-map-300">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-300 top_to_bottom squar">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage4; ?>">
+                                                </div>
+
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>        
+                                </div><script type="text/javascript">
+                                    jQuery(document).ready(function () {
+                                        jQuery(".image-ultimate-hover-padding-300").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-300 pulse",
+                                            offset: 100
+                                        });
+                                    });
+                                </script>        </div>
+                        </div>
+
+                    </div>
+                    <div class="iheb-admin-style-select-panel-bottom">
+                        <div class="iheb-admin-style-select-panel-bottom-left">
+                            Style 8 <span>2 Effects</span>
+                        </div>
+                        <div class="iheb-admin-style-select-panel-bottom-right">
+                            <em>Pro only</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="iheb-admin-style-select-panel margin">
+                    <div class="iheb-admin-style-select-panel-upper">
+
+                              <div class="image-ultimate-container"> 
+                            <div class="image-ultimate-row">
+                                <style>
+                                    .image-ultimate-map-absulate{
+                                        position: absolute;
+                                        width: 100%;
+                                        height: 100%;
+                                        top: 0;
+                                    }
+                                    .image-ultimate-map-absulate img{
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-map-absulate a{
+                                        text-decoration: none !important;
+                                    }
+                                    .image-ultimate-hover-303{
+                                        position: relative;
+                                        width: 100%;
+                                        height: 100%;
+                                        -webkit-transition: all 0.35s ease-in-out;
+                                        -moz-transition: all 0.35s ease-in-out;
+                                        transition: all 0.35s ease-in-out;
+                                        overflow: hidden;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-img {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-info {
+                                        position: absolute;
+                                        top: 0;
+                                        bottom: 0;
+                                        left: 0;
+                                        right: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        text-align: center;
+                                        -webkit-backface-visibility: hidden;
+                                        backface-visibility: hidden;
+                                        display: table;
+                                        z-index:1;
+                                    }
+
+                                    .image-ultimate-hover-animation-303 {
+                                        animation-duration: 1s;
+                                    }
+                                    .image-ultimate-hover-303, 
+                                    .image-ultimate-hover-303 .iheu-img, .image-ultimate-hover-303 a .iheu-img,
+                                    .image-ultimate-hover-303 .iheu-img:before, .image-ultimate-hover-303 a .iheu-img:before,
+                                    .image-ultimate-hover-303 .iheu-img img, .image-ultimate-hover-303 a .iheu-img img,
+                                    .image-ultimate-hover-303 .iheu-info, .image-ultimate-hover-303 a .iheu-info{
+                                        border-radius: 50%;
+                                        -moz-border-radius:  50%;
+                                        -webkit-border-radius:  50%;
+                                        transition: 0.5s;
+                                    }
+                                    .image-ultimate-hover-padding-303{
+                                        padding: 20px;
+                                    }
+                                    .image-ultimate-map-303 {
+                                        max-width: 250px;
+                                        width: 100%;
+                                        margin: 0 auto;
+                                        position: relative;
+                                    }
+                                    .image-ultimate-map-303:after {
+                                        padding-bottom: 100%;
+                                        content: "";
+                                        display: block;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-img:before {
+                                        position: absolute;
+                                        display: block;
+                                        content: '';
+                                        width: 100%;
+                                        height: 100%;
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
+                                    }
+                                    .image-ultimate-hover-303 .iheu-img {
+                                        width: 100%;
+                                        float: left;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-info {
+                                        background: rgba(0, 146, 194, 0.5);
+                                        opacity: 0;
+                                        -webkit-transition: all 0.8s ease-in-out;
+                                        -moz-transition: all 0.8s ease-in-out;
+                                        transition: all 0.8s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-info .iheu-data{
+                                        display: table-cell;
+                                        vertical-align: middle;
+                                        text-align: center;
+                                        padding: 30px; 
+                                    }
+                                    .image-ultimate-hover-303 .iheu-info .iheu-data a{
+                                        display: inline-block;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-info .iheu-data a:first-child{
+                                        margin-right: 7px;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-303 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-303 .iheu-info .iheu-data a:focus{
+                                        border:none;
+                                        box-shadow: none;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-info .iheu-data .fa{
+                                        background: rgba(255, 255, 255, 1);
+                                        -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
+                                        color: #7e009e;
+                                        display: inline-block;
+                                        line-height: 40px;
+                                        font-size: 18px;
+                                        text-align: center;
+                                        text-decoration: none;
+                                        width: 40px;
+                                        height: 40px;
+                                        -webkit-transition: all 0.3s ease-in-out;
+                                        -moz-transition: all 0.3s ease-in-out;
+                                        transition: all 0.3s ease-in-out;
+                                    }
+                                    .image-ultimate-hover-303 .iheu-info .iheu-data .fa:hover{
+                                        color: #ffffff;
+                                        background-color: rgba(126, 0, 158, 1);
+                                    }
+                                    .image-ultimate-hover-303:hover .iheu-info {
+                                        opacity: 1;
+                                    }
+                                    .image-ultimate-hover-303.left_to_right .iheu-info .iheu-data a{
+                                        -webkit-transform: scale(5);
+                                        -moz-transform: scale(5);
+                                        -ms-transform: scale(5);
+                                        -o-transform: scale(5);
+                                        transform: scale(5);
+                                        opacity: 0;
+                                    }
+                                    .image-ultimate-hover-303.left_to_right:hover .iheu-info .iheu-data a{
+                                        -webkit-transform: scale(1);
+                                        -moz-transform: scale(1);
+                                        -ms-transform: scale(1);
+                                        -o-transform: scale(1);
+                                        transform: scale(1);
+                                        opacity: 1;
+                                    }
+                                    .image-ultimate-hover-303.top_to_bottom .iheu-info .iheu-data a{
+                                        -webkit-transform: scale(0);
+                                        -moz-transform: scale(0);
+                                        -ms-transform: scale(0);
+                                        -o-transform: scale(0);
+                                        transform: scale(0);
+                                        opacity: 0;
+                                    }
+                                    .image-ultimate-hover-303.top_to_bottom:hover .iheu-info .iheu-data a{
+                                        -webkit-transform: scale(1);
+                                        -moz-transform: scale(1);
+                                        -ms-transform: scale(1);
+                                        -o-transform: scale(1);
+                                        transform: scale(1);
+                                        opacity: 1;
+                                    }
+                                </style>
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-303 image-ultimate-hover-animation-303">
+                                    <div class="image-ultimate-map-303">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-303 top-to-bottom">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage5; ?>">
+                                                </div>
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> 
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-303 image-ultimate-hover-animation-303">
+                                    <div class="image-ultimate-map-303">
+                                        <div class="image-ultimate-map-absulate">
+                                            <div class="image-ultimate-hover image-ultimate-hover-303 left_to_right squar">
+                                                <div class="iheu-img">
+                                                    <img src="<?php echo $iheuimage6; ?>">
+                                                </div>
+                                                <div class="iheu-info">
+                                                    <div class="iheu-data">
+                                                        <a href="#"><i class="fa  fa-facebook"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> <script type="text/javascript">
+                                    jQuery(document).ready(function () {
+                                        jQuery(".image-ultimate-hover-padding-303").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-303 pulse",
+                                            offset: 100
+                                        });
+                                    });
+                                </script>        </div>
+                        </div>
+
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
                         <div class="iheb-admin-style-select-panel-bottom-left">
                             Style 9 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                            <em>Pro only</em>
                         </div>
                     </div>
                 </div>
-          
+
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
+                        
+                           <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -894,7 +2489,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -webkit-backface-visibility: hidden;
                                         backface-visibility: hidden;
                                         display: table;
-                                        
+                                        z-index:1;
                                     }
 
                                     .image-ultimate-hover-animation-306 {
@@ -930,7 +2525,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         content: '';
                                         width: 100%;
                                         height: 100%;
-                                        box-shadow: inset 0 0 0 0px rgba(0, 146, 194, 0.3);
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
                                     }
                                     .image-ultimate-hover-306 .iheu-img {
                                         width: 100%;
@@ -984,9 +2579,9 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
                                         -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
                                         box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
-                                        -webkit-border-radius: 50%;
-                                        -moz-border-radius:50%;
-                                        border-radius: 50%;
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
                                         color: #7e009e;
                                         display: inline-block;
                                         line-height: 40px;
@@ -1083,7 +2678,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         top: 0;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-306 iheu-hidden iheu-visible image-ultimate-hover-animation-306 pulse">
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-306 image-ultimate-hover-animation-306">
                                     <div class="image-ultimate-map-306">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-306 left_to_right">
@@ -1095,14 +2690,14 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                                 <div class="iheu-info">
                                                     <div class="iheu-data">
                                                         <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                        <a href="#"><i class="fa fa-address-book"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-306 iheu-hidden iheu-visible image-ultimate-hover-animation-306 pulse">
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-306 image-ultimate-hover-animation-306">
                                     <div class="image-ultimate-map-306">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-306 right_to_left squar">
@@ -1114,13 +2709,13 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                                 <div class="iheu-info">
                                                     <div class="iheu-data">
                                                         <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                        <a href="#"><i class="fa fa-address-book"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div> 
+                                </div>
                                 <script type="text/javascript">
                                     jQuery(document).ready(function () {
                                         jQuery(".image-ultimate-hover-padding-306").addClass("iheu-hidden").viewportChecker({
@@ -1130,20 +2725,22 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                     });
                                 </script>        </div>
                         </div>
+
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
                         <div class="iheb-admin-style-select-panel-bottom-left">
                             Button Effects 10 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em> 
+                            <em>Pro only</em> 
                         </div>
                     </div>
                 </div>
-              
+
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
-                        <div class="image-ultimate-container"> 
+
+                            <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -1159,7 +2756,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                     .image-ultimate-map-absulate a{
                                         text-decoration: none !important;
                                     }
-                                    .image-ultimate-hover-314{
+                                    .image-ultimate-hover-312{
                                         position: relative;
                                         width: 100%;
                                         height: 100%;
@@ -1168,7 +2765,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         transition: all 0.35s ease-in-out;
                                         overflow: hidden;
                                     }
-                                    .image-ultimate-hover-314 .iheu-img {
+                                    .image-ultimate-hover-312 .iheu-img {
                                         position: absolute;
                                         top: 0;
                                         bottom: 0;
@@ -1177,7 +2774,7 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         width: 100%;
                                         height: 100%;
                                     }
-                                    .image-ultimate-hover-314 .iheu-info {
+                                    .image-ultimate-hover-312 .iheu-info {
                                         position: absolute;
                                         top: 0;
                                         bottom: 0;
@@ -1189,53 +2786,54 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -webkit-backface-visibility: hidden;
                                         backface-visibility: hidden;
                                         display: table;
+                                        z-index:1;
                                     }
-                                    .image-ultimate-hover-animation-314 {
+                                    .image-ultimate-hover-animation-312 {
                                         animation-duration: 1s;
                                     }
-                                    .image-ultimate-hover-314, 
-                                    .image-ultimate-hover-314 .iheu-img, .image-ultimate-hover-314 a .iheu-img,
-                                    .image-ultimate-hover-314 .iheu-img:before, .image-ultimate-hover-314 a .iheu-img:before,
-                                    .image-ultimate-hover-314 .iheu-img img, .image-ultimate-hover-314 a .iheu-img img,
-                                    .image-ultimate-hover-314 .iheu-info, .image-ultimate-hover-314 a .iheu-info{
+                                    .image-ultimate-hover-312, 
+                                    .image-ultimate-hover-312 .iheu-img, .image-ultimate-hover-312 a .iheu-img,
+                                    .image-ultimate-hover-312 .iheu-img:before, .image-ultimate-hover-312 a .iheu-img:before,
+                                    .image-ultimate-hover-312 .iheu-img img, .image-ultimate-hover-312 a .iheu-img img,
+                                    .image-ultimate-hover-312 .iheu-info, .image-ultimate-hover-312 a .iheu-info{
                                         border-radius: 50%;
                                         -moz-border-radius:  50%;
                                         -webkit-border-radius:  50%;
                                         transition: 0.5s;
                                     }
-                                    .image-ultimate-hover-padding-314{
+                                    .image-ultimate-hover-padding-312{
                                         padding: 20px;
                                     }
-                                    .image-ultimate-map-314 {
+                                    .image-ultimate-map-312 {
                                         max-width: 250px;
                                         width: 100%;
                                         margin: 0 auto;
                                         position: relative;
                                     }
-                                    .image-ultimate-map-314:after {
+                                    .image-ultimate-map-312:after {
                                         padding-bottom: 100%;
                                         content: "";
                                         display: block;
                                     }
-                                    .image-ultimate-hover-314 .iheu-img:before {
+                                    .image-ultimate-hover-312 .iheu-img:before {
                                         position: absolute;
                                         display: block;
                                         content: '';
                                         width: 100%;
                                         height: 100%;
-                                        box-shadow: inset 0 0 0 0px rgba(0, 146, 194, 0.3);
+                                        box-shadow: inset 0 0 0 15px rgba(0, 146, 194, 0.3);
                                     }
-                                    .image-ultimate-hover-314 .iheu-img {
+                                    .image-ultimate-hover-312 .iheu-img {
                                         width: 100%;
                                         float: left;
                                     }
-                                    .image-ultimate-hover-314 .iheu-info { 
+                                    .image-ultimate-hover-312 .iheu-info { 
                                         opacity: 0;
                                         -webkit-transition: all 0.8s ease-in-out;
                                         -moz-transition: all 0.8s ease-in-out;
                                         transition: all 0.8s ease-in-out;
                                     }
-                                    .image-ultimate-hover-314 .overlayT{
+                                    .image-ultimate-hover-312 .overlayT{
                                         background: rgba(0, 146, 194, 0.5);
                                         position: absolute;
                                         -webkit-transition: all 0.3s;
@@ -1243,35 +2841,35 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -o-transition: all 0.3s;
                                         transition: all 0.3s;
                                     }
-                                    .image-ultimate-hover-314 .iheu-info .iheu-data{
+                                    .image-ultimate-hover-312 .iheu-info .iheu-data{
                                         display: table-cell;
                                         vertical-align: middle;
                                         text-align: center;
                                         padding: 30px; 
                                     }
-                                    .image-ultimate-hover-314 .iheu-info .iheu-data a{
+                                    .image-ultimate-hover-312 .iheu-info .iheu-data a{
                                         display: inline-block;
                                         -webkit-transition: all 0.3s ease-in-out;
                                         -moz-transition: all 0.3s ease-in-out;
                                         transition: all 0.3s ease-in-out;
                                     }
-                                    .image-ultimate-hover-314 .iheu-info .iheu-data a:first-child{
+                                    .image-ultimate-hover-312 .iheu-info .iheu-data a:first-child{
                                         margin-right: 7px;
                                     }
-                                    .image-ultimate-hover-314 .iheu-info .iheu-data a:hover,
-                                    .image-ultimate-hover-314 .iheu-info .iheu-data a:active,
-                                    .image-ultimate-hover-314 .iheu-info .iheu-data a:focus{
+                                    .image-ultimate-hover-312 .iheu-info .iheu-data a:hover,
+                                    .image-ultimate-hover-312 .iheu-info .iheu-data a:active,
+                                    .image-ultimate-hover-312 .iheu-info .iheu-data a:focus{
                                         border:none;
                                         box-shadow: none;
                                     }
-                                    .image-ultimate-hover-314 .iheu-info .iheu-data .fa{
+                                    .image-ultimate-hover-312 .iheu-info .iheu-data .fa{
                                         background: rgba(255, 255, 255, 1);
                                         -webkit-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
                                         -moz-box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
                                         box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
-                                        -webkit-border-radius: 50%;
-                                        -moz-border-radius:50%;
-                                        border-radius: 50%;
+                                        -webkit-border-radius: 46px;
+                                        -moz-border-radius:46px;
+                                        border-radius: 46px;
                                         color: #7e009e;
                                         display: inline-block;
                                         line-height: 40px;
@@ -1284,14 +2882,14 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -moz-transition: all 0.3s ease-in-out;
                                         transition: all 0.3s ease-in-out;
                                     }
-                                    .image-ultimate-hover-314 .iheu-info .iheu-data .fa:hover{
+                                    .image-ultimate-hover-312 .iheu-info .iheu-data .fa:hover{
                                         color: #ffffff;
                                         background-color: rgba(126, 0, 158, 1);
                                     }
-                                    .image-ultimate-hover-314:hover .iheu-info {
+                                    .image-ultimate-hover-312:hover .iheu-info {
                                         opacity: 1;
                                     }
-                                    .image-ultimate-hover-314.left_to_right .overlayT{
+                                    .image-ultimate-hover-312.left_to_right .overlayT{
                                         height: 300%;
                                         left: -300%;
                                         width: 300%;
@@ -1302,10 +2900,10 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -o-transform: skewX(-45deg);
                                         transform: skewX(-45deg);
                                     }
-                                    .image-ultimate-hover-314.left_to_right:hover .overlayT{
+                                    .image-ultimate-hover-312.left_to_right:hover .overlayT{
                                         left: 0;
                                     }
-                                    .image-ultimate-hover-314.right_to_left .overlayT{
+                                    .image-ultimate-hover-312.right_to_left .overlayT{
                                         height: 300%;
                                         left: 300%;
                                         width: 300%;
@@ -1316,10 +2914,10 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -o-transform: skewX(45deg);
                                         transform: skewX(45deg);
                                     }               
-                                    .image-ultimate-hover-314.right_to_left:hover .overlayT{
+                                    .image-ultimate-hover-312.right_to_left:hover .overlayT{
                                         left: 0%;
                                     }
-                                    .image-ultimate-hover-314.top_to_bottom .overlayT{
+                                    .image-ultimate-hover-312.top_to_bottom .overlayT{
                                         height: 300%;
                                         left: 300%;
                                         width: 300%;
@@ -1330,10 +2928,10 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -o-transform: skewX(-45deg);
                                         transform: skewX(-45deg);
                                     }
-                                    .image-ultimate-hover-314.top_to_bottom:hover .overlayT{
+                                    .image-ultimate-hover-312.top_to_bottom:hover .overlayT{
                                         left: -150%;
                                     }
-                                    .image-ultimate-hover-314.bottom_to_top .overlayT{
+                                    .image-ultimate-hover-312.bottom_to_top .overlayT{
                                         height: 300%;
                                         left: -300%;
                                         width: 300%;
@@ -1344,14 +2942,14 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                         -o-transform: skewX(45deg);
                                         transform: skewX(45deg);
                                     }
-                                    .image-ultimate-hover-314.bottom_to_top:hover .overlayT{
+                                    .image-ultimate-hover-312.bottom_to_top:hover .overlayT{
                                         left: 0%;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-314 iheu-hidden iheu-visible image-ultimate-hover-animation-314 pulse">
-                                    <div class="image-ultimate-map-314">
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-312 image-ultimate-hover-animation-312">
+                                    <div class="image-ultimate-map-312">
                                         <div class="image-ultimate-map-absulate">
-                                            <div class="image-ultimate-hover image-ultimate-hover-314 top_to_bottom">
+                                            <div class="image-ultimate-hover image-ultimate-hover-312 left_to_right">
                                                 <div class="iheu-img">
                                                     <img src="<?php echo $iheuimage3; ?>">
                                                 </div>
@@ -1359,17 +2957,17 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                                 <div class="iheu-info">
                                                     <div class="iheu-data">
                                                         <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                        <a href="#"><i class="fa fa-address-book"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-314 iheu-hidden iheu-visible image-ultimate-hover-animation-314 pulse">
-                                    <div class="image-ultimate-map-314">
+                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-312 image-ultimate-hover-animation-312">
+                                    <div class="image-ultimate-map-312">
                                         <div class="image-ultimate-map-absulate">
-                                            <div class="image-ultimate-hover image-ultimate-hover-314 left_to_right squar">
+                                            <div class="image-ultimate-hover image-ultimate-hover-312 top_to_bottom squar">
                                                 <div class="iheu-img">
                                                     <img src="<?php echo $iheuimage4; ?>">
                                                 </div>
@@ -1377,29 +2975,29 @@ if ($_POST['submit'] != '' && $_POST['submit'] == 'Save') {
                                                 <div class="iheu-info">
                                                     <div class="iheu-data">
                                                         <a href="#"><i class="fa  fa-facebook"></i></a>
-                                                        <a href="#"><i class="fa fa-address-book"></i></a>
+                                                        <a href="#"><i class="fa fa-twitter"></i></a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <script type="text/javascript">
+                                </div><script type="text/javascript">
                                     jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-314").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-314 pulse",
+                                        jQuery(".image-ultimate-hover-padding-312").addClass("iheu-hidden").viewportChecker({
+                                            classToAdd: "iheu-visible image-ultimate-hover-animation-312 pulse",
                                             offset: 100
                                         });
                                     });
                                 </script>        </div>
                         </div>
+
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
                         <div class="iheb-admin-style-select-panel-bottom-left">
                             Button Effects 11 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em> 
+                            <em>Pro only</em> 
                         </div>
                     </div>
                 </div>

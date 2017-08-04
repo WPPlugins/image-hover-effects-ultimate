@@ -13,7 +13,12 @@ $link1 = '';
 $icon2 = '';
 $link2 = '';
 $image = '';
+$hoverimage = '';
 $itemid = '';
+$opennewtab = '';
+$backgoundimage = '';
+$valuedata1 = '';
+$valuedata2 = '';
 
 if (!empty($_POST['submit']) && $_POST['submit'] == 'submit') {
     $nonce = $_REQUEST['_wpnonce'];
@@ -25,12 +30,13 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'submit') {
         $ihicon2 = $_POST['iheu-icon-2'];
         $ihicon2link = $_POST['iheu-icon-2-link'];
         $ihimage = sanitize_text_field($_POST['iheu-image-upload-url']);
+        $ihhoverimage = '';
         if ($_POST['item-id'] == '') {
-            $wpdb->query($wpdb->prepare("INSERT INTO {$table_list} (data1, data1link, data2, data2link, image, styleid) VALUES ( %s, %s, %s, %s, %s, %d)", array($ihicon1, $ihicon1link, $ihicon2, $ihicon2link, $ihimage, $styleid)));
+            $wpdb->query($wpdb->prepare("INSERT INTO {$table_list} (data1, data1link, data2, data2link, image, hoverimage, styleid) VALUES ( %s, %s, %s, %s, %s, %s, %d)", array($ihicon1, $ihicon1link, $ihicon2, $ihicon2link, $ihimage, $ihhoverimage, $styleid)));
         }
         if ($_POST['item-id'] != '' && is_numeric($_POST['item-id'])) {
             $item_id = (int) $_POST['item-id'];
-            $wpdb->update("$table_list", array("data1" => $ihicon1, "data1link" => $ihicon1link, "data2" => $ihicon2, "data2link" => $ihicon2link, "image" => $ihimage), array('id' => $item_id), array('%s', '%s', '%s', '%s'), array('%d'));
+            $wpdb->update("$table_list", array("data1" => $ihicon1, "data1link" => $ihicon1link, "data2" => $ihicon2, "data2link" => $ihicon2link, "image" => $ihimage, "hoverimage" => $ihhoverimage), array('id' => $item_id), array('%s', '%s', '%s', '%s', '%s', '%s'), array('%d'));
         }
     }
 }
@@ -46,6 +52,8 @@ if (!empty($_POST['edit']) && is_numeric($_POST['item-id'])) {
         $icon2 = $data['data2'];
         $link2 = $data['data2link'];
         $image = $data['image'];
+        $hoverimage = $data['hoverimage'];
+
         $itemid = $data['id'];
         echo '<script type="text/javascript"> jQuery(document).ready(function () {setTimeout(function() { jQuery("#iheb-add-new-item-data").modal("show")  }, 500); });</script>';
     }
@@ -71,45 +79,45 @@ if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
                 . 'image-margin |' . sanitize_text_field($_POST['image-margin']) . '|'
                 . 'image-padding |' . sanitize_text_field($_POST['image-padding']) . '|'
                 . 'background-color |rgba(0, 146, 194, 0.5)|'
-                . 'content-alignment |' . sanitize_text_field($_POST['content-alignment']) . '|'
+                . 'content-alignment ||'
                 . 'open-in-new-tab ||'
                 . 'image-animation ||'
-                . 'animation-durations |0|'
+                . 'animation-durations |' . sanitize_text_field($_POST['animation-durations']) . '|'
                 . 'content-animation ||'
                 . 'inner-shadow |0|'
                 . 'inner-shadow-color |' . sanitize_text_field($_POST['inner-shadow-color']) . '|'
-                . 'box-shadow |' . sanitize_text_field($_POST['box-shadow']) . '|'
-                . 'box-shadow-color |' . sanitize_text_field($_POST['box-shadow-color']) . '|'
-                . 'heading-font-size |' . sanitize_text_field($_POST['heading-font-size']) . '|'
-                . 'heading-font-color |' . sanitize_text_field($_POST['heading-font-color']) . '|'
-                . 'heading-font-familly |' . sanitize_text_field($_POST['heading-font-familly']) . '|'
-                . 'heading-font-weight |' . sanitize_text_field($_POST['heading-font-weight']) . '|'
-                . 'heading-underline |' . sanitize_text_field($_POST['heading-underline']) . '|'
-                . 'heading-padding-bottom |' . sanitize_text_field($_POST['heading-padding-bottom']) . '|'
-                . 'heading-margin-bottom |' . sanitize_text_field($_POST['heading-margin-bottom']) . '|'
-                . 'desc-font-size |' . sanitize_text_field($_POST['desc-font-size']) . '|'
+                . 'box-shadow ||'
+                . 'box-shadow-color ||'
+                . 'heading-font-size ||'
+                . 'heading-font-color ||'
+                . 'heading-font-familly ||'
+                . 'heading-font-weight ||'
+                . 'heading-underline ||'
+                . 'heading-padding-bottom ||'
+                . 'heading-margin-bottom ||'
+                . 'desc-font-size ||'
                 . 'desc-font-color ||'
                 . 'desc-font-familly ||'
-                . 'desc-font-weight |' . sanitize_text_field($_POST['desc-font-weight']) . '|'
-                . 'desc-padding-bottom |' . sanitize_text_field($_POST['desc-padding-bottom']) . '|'
-                . 'bottom-font-size |' . sanitize_text_field($_POST['bottom-font-size']) . '|'
-                . 'bottom-font-color |' . sanitize_text_field($_POST['bottom-font-color']) . '|'
-                . 'bottom-font-background |' . sanitize_text_field($_POST['bottom-font-background']) . '|'
-                . 'bottom-font-familly |' . sanitize_text_field($_POST['bottom-font-familly']) . '|'
-                . 'bottom-font-weight |' . sanitize_text_field($_POST['bottom-font-weight']) . '|'
-                . 'bottom-hover-color |' . sanitize_text_field($_POST['bottom-hover-color']) . '|'
-                . 'bottom-hover-background |' . sanitize_text_field($_POST['bottom-hover-background']) . '|'
-                . 'bottom-border-radius |' . sanitize_text_field($_POST['bottom-border-radius']) . '|'
-                . 'bottom-padding-top-bottom |' . sanitize_text_field($_POST['bottom-padding-top-bottom']) . '|'
-                . 'bottom-padding-left-right |' . sanitize_text_field($_POST['bottom-padding-left-right']) . '|'
-                . 'bottom-align |' . sanitize_text_field($_POST['bottom-align']) . '|'
-                . 'bottom-margin-left |' . sanitize_text_field($_POST['bottom-margin-left']) . '|'
-                . 'bottom-margin-right |' . sanitize_text_field($_POST['bottom-margin-right']) . '|'
-                . 'iheu-css |' . sanitize_text_field($_POST['iheu-css']) . '|'
-                . 'button-font-size |' . sanitize_text_field($_POST['button-font-size']) . '|'
+                . 'desc-font-weight ||'
+                . 'desc-padding-bottom ||'
+                . 'bottom-font-size ||'
+                . 'bottom-font-color ||'
+                . 'bottom-font-background ||'
+                . 'bottom-font-familly ||'
+                . 'bottom-font-weight ||'
+                . 'bottom-hover-color ||'
+                . 'bottom-hover-background ||'
+                . 'bottom-border-radius ||'
+                . 'bottom-padding-top-bottom ||'
+                . 'bottom-padding-left-right ||'
+                . 'bottom-align ||'
+                . 'bottom-margin-left ||'
+                . 'bottom-margin-right ||'
+                . 'iheu-css ||'
+                . 'button-font-size |18|'
                 . 'button-font-color |#7e009e|'
-                . 'button-font-background |' . sanitize_text_field($_POST['button-font-background']) . '|'
-                . 'button-hover-color |' . sanitize_text_field($_POST['button-hover-color']) . '|'
+                . 'button-font-background |#FFF|'
+                . 'button-hover-color |#fff|'
                 . 'button-hover-background |#7e009e|'
                 . 'button-border-radius |' . sanitize_text_field($_POST['button-border-radius']) . '|'
                 . 'button-height-width |' . sanitize_text_field($_POST['button-height-width']) . '|'
@@ -124,8 +132,7 @@ $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id =
 $styledata = $styledata['css'];
 $styledata = explode('|', $styledata);
 ?>
-<div class="wrap">
-    <?php iheu_promote_free();?>
+<div class="wrap"> <?php iheu_promote_free(); ?>
     <div class="iheu-admin-wrapper">
         <div class="iheu-admin-row">
             <div class="iheu-style-panel-left">
@@ -207,21 +214,21 @@ $styledata = explode('|', $styledata);
                                                     }
                                                     ?>">
                                                         <input type="radio" name="open-in-new-tab" id="open-in-new-tab-yes" autocomplete="off"  value="_blank" <?php
-                                                    if ($styledata[17] == 'image-ultimate-hover-circle') {
-                                                        echo 'checked';
-                                                    }
-                                                    ?>> Yes
+                                                        if ($styledata[17] == '_blank') {
+                                                            echo 'checked';
+                                                        }
+                                                        ?>> Yes
                                                     </label>
                                                     <label class="btn btn-info <?php
-                                                        if ($styledata[17] == '') {
-                                                            echo 'active';
-                                                        }
+                                                    if ($styledata[17] == '') {
+                                                        echo 'active';
+                                                    }
                                                     ?>">
                                                         <input type="radio" name="open-in-new-tab" id="open-in-new-tab-no" autocomplete="off" value="" <?php
-                                                    if ($styledata[17] == '') {
-                                                        echo 'checked';
-                                                    }
-                                                    ?>> No
+                                                        if ($styledata[17] == '') {
+                                                            echo 'checked';
+                                                        }
+                                                        ?>> No
                                                     </label>
                                                 </div>
                                             </div>
@@ -258,25 +265,25 @@ $styledata = explode('|', $styledata);
                                 <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-5">
                                     <div class="iheu-admin-style-settings-div-left">
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-font-size" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Icon Font Size as you want" >font Size</label>
+                                            <label for="button-font-size" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Icon Font Size as you want" >Font Size  <span>Pro Only</span></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="number" class="form-control" min="0" max="100" step="1" id="button-font-size" name="button-font-size" value="<?php echo$styledata[85]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Color, Based on Color">Font Color <span>Pro Only</span></label>
+                                            <label for="button-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Color, Based on Color">Font Color  <span>Pro Only</span></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" id="button-font-color" name="button-font-color" value="<?php echo $styledata[87]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-font-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon background Color, Based on Color">Background Color </label>
+                                            <label for="button-font-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon background Color, Based on Color">Background Color  <span>Pro Only</span></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="button-font-background" name="button-font-background" value="<?php echo $styledata[89]; ?>">
                                             </div>
                                         </div>          
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-hover-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Hover Color, Based on Color">Hover Color</label>
+                                            <label for="button-hover-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Hover Color, Based on Color">Hover Color <span>Pro Only</span> </label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" id="button-hover-color" name="button-hover-color" value="<?php echo $styledata[91]; ?>">
                                             </div>
@@ -290,7 +297,7 @@ $styledata = explode('|', $styledata);
                                     </div>
                                     <div class="iheu-admin-style-settings-div-right">
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-border-radius" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make Radius on Your Icon" >Icon Radius</label>
+                                            <label for="button-border-radius" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make Radius on Your Icon" >Button Radius</label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="number" class="form-control" min="0" max="100" step="1" id="button-border-radius" name="button-border-radius" value="<?php echo$styledata[95]; ?>">
                                             </div>
@@ -313,7 +320,7 @@ $styledata = explode('|', $styledata);
                                 <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-2">
                                     <div class="iheu-admin-style-settings-div-css">
                                         <div class="form-group">
-                                            <label for="iheu-css">Add Your Custom CSS Code Here <span>Pro Only</span></label>
+                                            <label for="iheu-css">Add Your Custom CSS Code Here  <span>Pro Only</span></label>
                                             <textarea class="form-control" rows="4" id="iheu-css" name="iheu-css"><?php echo$styledata[83]; ?></textarea>
                                         </div>
                                     </div>
@@ -359,7 +366,6 @@ $styledata = explode('|', $styledata);
                             <div class="image-ultimate-row">
 
                                 <style>
-
                                     .image-ultimate-map-absulate{
                                         position: absolute;
                                         width: 100%;
@@ -370,7 +376,6 @@ $styledata = explode('|', $styledata);
                                         width: 100%;
                                         height: 100%;
                                     }
-
                                     .image-ultimate-map-absulate a{
                                         text-decoration: none !important;
                                     }
@@ -503,12 +508,15 @@ $styledata = explode('|', $styledata);
                                     <?php echo $styledata[83]; ?>
                                     .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info {
                                         opacity: 1;
+                                        z-index:1;
                                     }
                                 </style>
 
                                 <?php
                                 foreach ($listdata as $value) {
-
+                                    if ($value['hoverimage'] != '') {
+                                        $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
+                                    }
                                     if ($styledata[17] == '_blank') {
                                         $opennewtab = 'target="_blank"';
                                     }
@@ -527,7 +535,7 @@ $styledata = explode('|', $styledata);
                                                              <img src="' . $value['image'] . '">
                                                         </div>
                                                            
-                                                        <div class="iheu-info">
+                                                        <div class="iheu-info" ' . $backgoundimage . '>
                                                             <div class="iheu-data">
                                                              ' . $valuedata1 . '
                                                              ' . $valuedata2 . '
@@ -619,7 +627,7 @@ $styledata = explode('|', $styledata);
                             </div>
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
-                         <div class="form-group">
+                        <div class="form-group">
                             <label for="ctu-title">Hover Background Image <span>Pro Only</span></label>
                             <div class="col-xs-12-div">
                                 <div class="col-xs-8-div">

@@ -1,16 +1,16 @@
 <?php
 /*
-  Plugin Name: Image Hover Effects Ultimate
+  Plugin Name: Image Hover Effects Ultimate - Caption Hover with Visual Composer
   Plugin URI: https://www.oxilab.org/downloads/image-hover-ultimate-pro/
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 7.2
+  Version: 7.3
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '7.2';
+$image_hover_ultimate_version = '7.3';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 
 add_shortcode('iheu_ultimate_oxi', 'iheu_ultimate_oxi_shortcode');
@@ -19,7 +19,9 @@ include image_hover_ultimate_plugin_url . 'public-data.php';
 function iheu_ultimate_oxi_shortcode($atts) {
     extract(shortcode_atts(array('id' => ' ',), $atts));
     $styleid = $atts['id'];
+    ob_start();
     iheu_ultimate_oxi_shortcode_function($styleid);
+    return ob_get_clean();
 }
 
 add_action('admin_menu', 'image_hover_ultimate_menu');
@@ -123,8 +125,6 @@ function image_hover_ultimate_install() {
     add_option('image_hover_ultimate_version', $image_hover_ultimate_version);
 }
 
-add_filter('widget_text', 'do_shortcode');
-
 function iheu_html_special_charecter($data) {
     $data = str_replace("\'", "'", $data);
     $data = str_replace('\"', '"', $data);
@@ -139,42 +139,53 @@ function iheu_font_familly_special_charecter($data) {
     return $data;
 }
 
-add_action('vc_before_init', 'iheu_oxi_VC_extension');
-add_shortcode('iheu_oxi_VC', 'iheu_oxi_VC_shortcode');
-
-function iheu_oxi_VC_shortcode($atts) {
-    extract(shortcode_atts(array(
-        'id' => ''
-                    ), $atts));
-    $styleid = $atts['id'];
-    $data = iheu_ultimate_oxi_shortcode_function($styleid);
-    return $data;
+if (!function_exists('is_plugin_active')) {
+    include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 }
+if (is_plugin_active('js_composer/js_composer.php')) {
+    add_action('vc_before_init', 'iheu_oxi_VC_extension');
+    add_shortcode('iheu_oxi_VC', 'iheu_oxi_VC_shortcode');
 
-function iheu_oxi_VC_extension() {
-    global $wpdb;
-    $data = $wpdb->get_results('SELECT * FROM ' . $wpdb->prefix . 'image_hover_ultimate_style ORDER BY id DESC', ARRAY_A);
-    $vcdata = array();
-    foreach ($data as $value) {
-        $vcdata[] = $value['id'];
+    function iheu_oxi_VC_shortcode($atts) {
+        extract(shortcode_atts(array(
+            'id' => ''
+                        ), $atts));
+        $styleid = $atts['id'];
+        ob_start();
+        iheu_ultimate_oxi_shortcode_function($styleid);
+        return ob_get_clean();
     }
-    vc_map(array(
-        "name" => __("Image Hover Ultimate"),
-        "base" => "iheu_oxi_VC",
-        "category" => __("Content"),
-        "params" => array(
-            array(
-                "type" => "dropdown",
-                "heading" => "Image Hover Select",
-                "param_name" => "id",
-                "value" => $vcdata,
-                'save_always' => true,
-                "description" => "Select your Image Hover ID",
-                "group" => 'Settings',
-            ),
-        )
-    ));
+
+    function iheu_oxi_VC_extension() {
+        global $wpdb;
+        $data = $wpdb->get_results('SELECT * FROM ' . $wpdb->prefix . 'image_hover_ultimate_style ORDER BY id DESC', ARRAY_A);
+        $vcdata = array();
+        foreach ($data as $value) {
+            $vcdata[] = $value['id'];
+        }
+        vc_map(array(
+            "name" => __("Image Hover Ultimate"),
+            "base" => "iheu_oxi_VC",
+            "category" => __("Content"),
+            "params" => array(
+                array(
+                    "type" => "dropdown",
+                    "heading" => "Image Hover Select",
+                    "param_name" => "id",
+                    "value" => $vcdata,
+                    'save_always' => true,
+                    "description" => "Select your Image Hover ID",
+                    "group" => 'Settings',
+                ),
+            )
+        ));
+    }
+
 }
+
+
+add_filter('widget_text', 'do_shortcode');
+include image_hover_ultimate_plugin_url . 'widget.php';
 
 function iheu_video_toturial() {
     ?>
@@ -183,7 +194,6 @@ function iheu_video_toturial() {
     </div>
     <?php
 }
-
 
 function iheu_promote_free() {
     ?>

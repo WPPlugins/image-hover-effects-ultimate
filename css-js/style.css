@@ -24,6 +24,12 @@
     box-shadow: 0 0 3px #898989;
     margin-bottom: 20px;
 }
+@media only screen and (max-width: 600px){
+    .iheb-admin-style-select-panel, .iheb-admin-style-select-panel.margin{
+        width: 100%;
+        margin-right: 0;
+    }
+}
 .iheb-admin-style-select-panel.margin{
     margin-right: 16px;
 }
@@ -57,13 +63,6 @@
     float: left;
     text-align: center;
 }
-.iheb-admin-style-select-panel-bottom-right em{
-    font-style: normal;
-    color: orangered;
-    line-height: 34px;
-    font-size: 24px;
-    }
-
 .iheu-style-panel-left{
     width: calc(100% - 300px);
     float: left;
@@ -72,6 +71,22 @@
 .iheu-style-panel-right{
     width: 285px;
     float: left;
+}
+@media only screen and (max-width: 900px){
+    .iheu-style-panel-left{
+        width:100%;
+        margin-right: 0;
+    }
+    .iheu-style-panel-right{
+        width: 100%;
+        float: left;
+        max-width: 400px;
+        margin-top: 20px;
+    }
+    .ctu-ulimate-style-3 {
+        overflow-x: scroll;
+        overflow-y: hidden;
+    }
 }
 
 .iheu-style-setting-panel{
@@ -134,6 +149,12 @@
     width: 50%;
     float: left;
     padding: 20px 20px 20px 10px;
+}
+@media only screen and (max-width: 600px){
+    .iheu-admin-style-settings-div-left, .iheu-admin-style-settings-div-right{
+        width: 100%;
+        padding: 20px 20px;
+    }
 }
 .iheu-admin-style-settings-div-css{
     width: 100%;
@@ -576,6 +597,12 @@
     color: #fff;
     margin-bottom: 20px;
 }
+.iheu-admin-wrapper-promote h1{
+    font-size: 35px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-align: center;
+}
 .iheu-admin-wrapper-promote .iheu-h1{
     font-size: 40px;
     line-height: 1.1;
@@ -591,10 +618,12 @@
     text-align: center;
 }
 .iheu-admin-wrapper-promote .iheu-admin-wrapper-promote-rate p{
-
     text-align: left;
 }
-
-.form-group span{
-    color: orangered
+.form-group span, .iheb-admin-style-select-panel-bottom-right em{
+    color: orangered;
+    font-style:  normal;
+}
+.iheb-admin-style-select-panel-bottom-right em{
+    font-size: 22px;
 }
