@@ -103,10 +103,7 @@ $iheuimage4 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/4.jpg'
 $iheuimage5 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/5.jpg';
 $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg';
 ?>
-
-
 <div class="wrap">
-    <?php iheu_promote_free();?>
     <div class="iheu-admin-wrapper">
         <h1>Select Style</h1>
         <p>Select Style from our Template list</p>
@@ -255,7 +252,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         opacity: 1;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-4 iheu-hidden iheu-visible image-ultimate-hover-animation-4 zoomIn">
+                                 <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-4 image-ultimate-hover-animation-4"  data-av-animation="zoomIn">
                                     <div class="image-ultimate-map-4">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-4">
@@ -272,7 +269,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-4 iheu-hidden iheu-visible image-ultimate-hover-animation-4 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-4 image-ultimate-hover-animation-4"  data-av-animation="zoomIn">
                                     <div class="image-ultimate-map-4">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-4 squar">
@@ -288,14 +285,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-4").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-4 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>  
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -591,7 +581,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-10 iheu-hidden">
+                                 <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-10 image-ultimate-hover-animation-10"  data-av-animation="zoomIn">
                                     <div class="image-ultimate-map-10">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-10 right_to_left">
@@ -608,7 +598,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-10 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-10 image-ultimate-hover-animation-10"  data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-10">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-10 left_to_right squar">
@@ -625,14 +615,6 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-10").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-10 slideInUp",
-                                            offset: 100
-                                        });
-                                    });
-                                </script> 
                             </div>
                         </div>
                     </div>
@@ -954,7 +936,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-17 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-17 image-ultimate-hover-animation-17" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-17">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-17 top_to_bottom">
@@ -973,7 +955,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-17 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-17  image-ultimate-hover-animation-17" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-17">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-17 bottom_to_top squar">
@@ -992,14 +974,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-17").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-17 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script> 
+                               
                             </div>
                         </div>
                     </div>
@@ -1325,7 +1300,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-23 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-23  image-ultimate-hover-animation-23" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-23">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-23 right_to_left">
@@ -1344,7 +1319,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-23 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-23  image-ultimate-hover-animation-23" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-23">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-23 left_to_right squar">
@@ -1362,14 +1337,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-23").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-23 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>   
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1638,7 +1606,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-29 iheu-hidden iheu-visible image-ultimate-hover-animation-29 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-29  image-ultimate-hover-animation-29" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-29">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-29 bottom_to_top">
@@ -1659,7 +1627,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-29 iheu-hidden iheu-visible image-ultimate-hover-animation-29 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-29  image-ultimate-hover-animation-23" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-29">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-29 left_to_right squar">
@@ -1679,14 +1647,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div> <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-29").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-29 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>   
+                                </div> 
                             </div>
                         </div>
                     </div>
@@ -1956,7 +1917,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-34 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-34  image-ultimate-hover-animation-34" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-34">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-34 scale_down">
@@ -1975,7 +1936,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-34 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-34  image-ultimate-hover-animation-34" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-34">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-34 scale_up squar">
@@ -1993,14 +1954,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-34").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-34 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>   
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -2266,7 +2220,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-40 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-40  image-ultimate-hover-animation-40" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-40">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-40 left_to_right">
@@ -2285,7 +2239,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-40 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-40  image-ultimate-hover-animation-40" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-40">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-40 right_to_left squar">
@@ -2304,14 +2258,6 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-40").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-40 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script> 
                             </div>
                         </div>
                     </div>
@@ -2668,7 +2614,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-46 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-46  image-ultimate-hover-animation-46" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-46">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-46 left_to_right">
@@ -2691,7 +2637,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-46 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-46  image-ultimate-hover-animation-46" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-46">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-46 top_to_bottom squar">
@@ -2713,14 +2659,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-46").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-46 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>     
+                                </div> 
                             </div>
                         </div>
                     </div>
@@ -2986,7 +2925,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-53 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-53  image-ultimate-hover-animation-53" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-53">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-53 right_to_left">
@@ -3005,7 +2944,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-53 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-53  image-ultimate-hover-animation-53" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-53">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-53 bottom_to_top squar">
@@ -3023,14 +2962,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-53").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-53 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>   
+                                </div>     
                             </div>
                         </div>
                     </div>
@@ -3073,7 +3005,6 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                         <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
-
                                     .image-ultimate-map-absulate{
                                         position: absolute;
                                         width: 100%;
@@ -3254,7 +3185,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-59 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-59  image-ultimate-hover-animation-59" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-59">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-59 bottom_to_top">
@@ -3273,7 +3204,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-59 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-59  image-ultimate-hover-animation-59" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-59">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-59 bottom_to_top squar">
@@ -3291,14 +3222,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-59").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-59 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script> 
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3614,7 +3538,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         transform: translateZ(0) rotateX(0);
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-65 iheu-hidden iheu-visible image-ultimate-hover-animation-65 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-65  image-ultimate-hover-animation-65" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-65">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-65 right_to_left">
@@ -3633,7 +3557,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-65 iheu-hidden iheu-visible image-ultimate-hover-animation-65 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-65  image-ultimate-hover-animation-65" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-65">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-65 left_to_right squar">
@@ -3652,14 +3576,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-65").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-65 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script> 
+                                                     
                             </div>
                         </div>
                     </div>
@@ -3992,7 +3909,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-71 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-71  image-ultimate-hover-animation-71" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-71">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-71 right_to_left">
@@ -4011,7 +3928,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-71 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-71  image-ultimate-hover-animation-71" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-71">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-71 left_to_right squar">
@@ -4029,14 +3946,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-71").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-71 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script> 
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -4224,7 +4134,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-77 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-77  image-ultimate-hover-animation-77" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-77">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-77">
@@ -4243,7 +4153,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-77 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-77  image-ultimate-hover-animation-77" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-77">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-77 squar">
@@ -4261,14 +4171,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-77").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-77 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>  
+                                </div> 
                             </div>
                         </div>
                     </div>
@@ -4613,7 +4516,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-83 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-83 image-ultimate-hover-animation-83" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-83">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-83 left_to_right">
@@ -4632,7 +4535,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-83 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-83  image-ultimate-hover-animation-83" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-83">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-83 right_to_left squar">
@@ -4651,14 +4554,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-83").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-83 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>
+                              
                             </div>
                         </div>
                     </div>
@@ -4872,7 +4768,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         transform: scale(1) rotate(0);
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-89 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-89  image-ultimate-hover-animation-89" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-89">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-89">
@@ -4891,7 +4787,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-89 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-89  image-ultimate-hover-animation-89" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-89">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-89 squar">
@@ -4909,14 +4805,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-89").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-89 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -5148,7 +5037,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
 
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-95 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-95  image-ultimate-hover-animation-95" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-95">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-95 left_to_right">
@@ -5167,7 +5056,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-95 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-95  image-ultimate-hover-animation-95" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-95">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-95 right_to_left squar">
@@ -5185,14 +5074,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-95").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-95 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script> 
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -5201,7 +5083,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 16 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>  
+                         <em>Pro only</em> 
                         </div>
                     </div>
             
@@ -5368,7 +5250,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         transform: scale(1);
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-101 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-101  image-ultimate-hover-animation-101" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-101">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-101">
@@ -5387,7 +5269,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-101 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-101  image-ultimate-hover-animation-101" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-101">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-101 squar">
@@ -5405,14 +5287,8 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-101").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-101 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>  
+                                </div>
+        
                             </div>
                         </div>
                     </div>
@@ -5421,10 +5297,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 17 <span>Single Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                       <em>Pro only</em>
+                          <em>Pro only</em> 
                         </div>
                     </div>
-           
+            
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -5644,7 +5520,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-107 iheu-hidden iheu-visible image-ultimate-hover-animation-107 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-107  image-ultimate-hover-animation-107" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-107">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-107 left_to_right">
@@ -5663,7 +5539,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-107 iheu-hidden iheu-visible image-ultimate-hover-animation-107 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-107  image-ultimate-hover-animation-107" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-107">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-107 right_to_left squar">
@@ -5681,14 +5557,8 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-107").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-107 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>  
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -5697,10 +5567,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 18 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                        <em>Pro only</em> 
                         </div>
                     </div>
-               
+                
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -5929,7 +5799,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             }
                         </style>
 
-                        <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-115 iheu-hidden">
+                        <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-115  image-ultimate-hover-animation-115" data-av-animation="slideInUp">
                             <div class="image-ultimate-map-115">
                                 <div class="image-ultimate-map-absulate">
                                     <div class="image-ultimate-hover image-ultimate-hover-115 left_to_right">
@@ -5947,7 +5817,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     </div>
                                 </div>
                             </div>
-                        </div> <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-115 iheu-hidden">
+                        </div> <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-115  image-ultimate-hover-animation-115" data-av-animation="slideInUp">
                             <div class="image-ultimate-map-115">
                                 <div class="image-ultimate-map-absulate">
                                     <div class="image-ultimate-hover image-ultimate-hover-115 bottom_to_top squar">
@@ -5966,14 +5836,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                 </div>
                             </div>
                         </div>
-                        <script type="text/javascript">
-                            jQuery(document).ready(function () {
-                                jQuery(".image-ultimate-hover-padding-115").addClass("iheu-hidden").viewportChecker({
-                                    classToAdd: "iheu-visible image-ultimate-hover-animation-115 zoomIn",
-                                    offset: 100
-                                });
-                            });
-                        </script> 
+                      
                             </div>
                         </div>
                     </div>
@@ -5982,10 +5845,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 19 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>  
+                         <em>Pro only</em> 
                         </div>
                     </div>
-               
+                   
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -6160,7 +6023,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                 transform: translate(15px, -15px);
                             }
                         </style>
-                        <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-121 iheu-hidden">
+                        <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-121  image-ultimate-hover-animation-121" data-av-animation="slideInUp">
                             <div class="image-ultimate-map-121">
                                 <div class="image-ultimate-map-absulate">
                                     <div class="image-ultimate-hover image-ultimate-hover-121 left_to_right">
@@ -6179,7 +6042,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                 </div>
                             </div>
                         </div>
-                        <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-121 iheu-hidden">
+                        <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-121  image-ultimate-hover-animation-121" data-av-animation="slideInUp">
                             <div class="image-ultimate-map-121">
                                 <div class="image-ultimate-map-absulate">
                                     <div class="image-ultimate-hover image-ultimate-hover-121 right_to_left squar">
@@ -6197,14 +6060,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     </div>
                                 </div>
                             </div>
-                        </div><script type="text/javascript">
-                            jQuery(document).ready(function () {
-                                jQuery(".image-ultimate-hover-padding-121").addClass("iheu-hidden").viewportChecker({
-                                    classToAdd: "iheu-visible image-ultimate-hover-animation-121 zoomIn",
-                                    offset: 100
-                                });
-                            });
-                        </script>
+                        </div>
                             </div>
                         </div>
                     </div>
@@ -6213,10 +6069,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 20 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                        <em>Pro only</em> 
                         </div>
                     </div>
-               
+            
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -6415,7 +6271,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                         </style>
 
-                        <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-126 iheu-hidden iheu-visible image-ultimate-hover-animation-126 zoomIn">
+                        <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-126  image-ultimate-hover-animation-126" data-av-animation="slideInUp">
                             <div class="image-ultimate-map-126">
                                 <div class="image-ultimate-map-absulate">
                                     <div class="image-ultimate-hover image-ultimate-hover-126 right_to_left">
@@ -6436,7 +6292,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                 </div>
                             </div>
                         </div>
-                        <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-126 iheu-hidden iheu-visible image-ultimate-hover-animation-126 zoomIn">
+                        <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-126  image-ultimate-hover-animation-126" data-av-animation="slideInUp">
                             <div class="image-ultimate-map-126">
                                 <div class="image-ultimate-map-absulate">
                                     <div class="image-ultimate-hover image-ultimate-hover-126 left_to_right squar">
@@ -6456,14 +6312,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     </div>
                                 </div>
                             </div>
-                        </div><script type="text/javascript">
-                            jQuery(document).ready(function () {
-                                jQuery(".image-ultimate-hover-padding-126").addClass("iheu-hidden").viewportChecker({
-                                    classToAdd: "iheu-visible image-ultimate-hover-animation-126 zoomIn",
-                                    offset: 100
-                                });
-                            });
-                        </script> 
+                        </div>
                             </div>
                         </div>
                     </div>
@@ -6472,10 +6321,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 21 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                      <em>Pro only</em>
+                          <em>Pro only</em>  
                         </div>
                     </div>
-                
+              
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -6715,7 +6564,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                         </style>
 
-                        <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-133 iheu-hidden">
+                        <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-133  image-ultimate-hover-animation-133" data-av-animation="slideInUp">
                             <div class="image-ultimate-map-133">
                                 <div class="image-ultimate-map-absulate">
                                     <div class="image-ultimate-hover image-ultimate-hover-133 left_to_right">
@@ -6734,7 +6583,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                 </div>
                             </div>
                         </div>
-                         <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-133 iheu-hidden">
+                         <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-133  image-ultimate-hover-animation-133" data-av-animation="slideInUp">
                             <div class="image-ultimate-map-133">
                                 <div class="image-ultimate-map-absulate">
                                     <div class="image-ultimate-hover image-ultimate-hover-133 right_to_left squar">
@@ -6752,14 +6601,8 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                     </div>
                                 </div>
                             </div>
-                        </div><script type="text/javascript">
-                            jQuery(document).ready(function () {
-                                jQuery(".image-ultimate-hover-padding-133").addClass("iheu-hidden").viewportChecker({
-                                    classToAdd: "iheu-visible image-ultimate-hover-animation-133 zoomIn",
-                                    offset: 100
-                                });
-                            });
-                        </script>
+                        </div>
+  
                             </div>
                         </div>
                     </div>
@@ -6768,9 +6611,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 22 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                          <em>Pro only</em> 
                         </div>
                     </div>
+                 
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -6979,7 +6823,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-138 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-138  image-ultimate-hover-animation-138" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-138">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-138 left_to_right">
@@ -6998,7 +6842,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-138 iheu-hidden">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-138  image-ultimate-hover-animation-138" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-138">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-138 right_to_left squar">
@@ -7017,14 +6861,6 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-138").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-138 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>     
 
                             </div>
                         </div>
@@ -7034,9 +6870,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 23 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                      <em>Pro only</em>
+                          <em>Pro only</em> 
                         </div>
                     </div>
+                
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -7221,7 +7058,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-145 iheu-hidden iheu-visible image-ultimate-hover-animation-145 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-145  image-ultimate-hover-animation-145" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-145">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-145 right_to_left">
@@ -7240,7 +7077,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-145 iheu-hidden iheu-visible image-ultimate-hover-animation-145 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-145  image-ultimate-hover-animation-145" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-145">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-145 left_to_right squar">
@@ -7259,15 +7096,6 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-145").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-145 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>  
-
                             </div>
                         </div>
                     </div>
@@ -7276,9 +7104,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 24 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                          <em>Pro only</em> 
                         </div>
                     </div>
+                   
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -7437,7 +7266,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-151 iheu-hidden iheu-visible image-ultimate-hover-animation-151 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-151 image-ultimate-hover-animation-151" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-151">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-151 ">
@@ -7456,7 +7285,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-151 iheu-hidden iheu-visible image-ultimate-hover-animation-151 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-151  image-ultimate-hover-animation-151" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-151">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-151 square">
@@ -7475,15 +7304,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-151").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-151 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>  
-
+                              
                             </div>
                         </div>
                     </div>
@@ -7492,9 +7313,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 25 <span>Single Effect</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                         <em>Pro only</em> 
                         </div>
                     </div>
+                
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -7655,7 +7477,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-158 iheu-hidden iheu-visible image-ultimate-hover-animation-158 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-158  image-ultimate-hover-animation-158" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-158">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-158 ">
@@ -7674,7 +7496,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-158 iheu-hidden iheu-visible image-ultimate-hover-animation-158 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-158  image-ultimate-hover-animation-158" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-158">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-158 squar">
@@ -7692,14 +7514,8 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-158").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-158 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script> 
+                                </div>
+     
 
                             </div>
                         </div>
@@ -7709,9 +7525,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 26 <span>Single Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em>
+                          <em>Pro only</em> 
                         </div>
                     </div>
+               
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -8020,7 +7837,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-163 iheu-hidden iheu-visible image-ultimate-hover-animation-163 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-163  image-ultimate-hover-animation-163" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-163">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-163 right_to_left">
@@ -8039,7 +7856,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-163 iheu-hidden iheu-visible image-ultimate-hover-animation-163 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-163 image-ultimate-hover-animation-163" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-163">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-163 top_to_bottom squar">
@@ -8057,14 +7874,8 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-163").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-163 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -8073,9 +7884,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 27 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                        <em>Pro only</em> 
+                         <em>Pro only</em> 
                         </div>
                     </div>
+                 
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -8268,7 +8080,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-169 iheu-hidden iheu-visible image-ultimate-hover-animation-169 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-169  image-ultimate-hover-animation-169" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-169">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-169 right_to_left">
@@ -8287,7 +8099,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-169 iheu-hidden iheu-visible image-ultimate-hover-animation-169 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-169 image-ultimate-hover-animation-169" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-169">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-169 left_to_right squar">
@@ -8305,15 +8117,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-169").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-169 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>
+                                </div>               
                             </div>
                         </div>
                     </div>
@@ -8322,9 +8126,10 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 28 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                       <em>Pro only</em>
+                          <em>Pro only</em> 
                         </div>
                     </div>
+            
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
@@ -8548,7 +8353,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-175 iheu-hidden iheu-visible image-ultimate-hover-animation-175 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-175  image-ultimate-hover-animation-175" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-175">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-175 ">
@@ -8567,7 +8372,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-175 iheu-hidden iheu-visible image-ultimate-hover-animation-175 zoomIn">
+                                <div class="image-ultimate-responsive-2  image-ultimate-animation-js image-ultimate-hover-padding-175  image-ultimate-hover-animation-175" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-175">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-175 squar">
@@ -8586,15 +8391,6 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-175").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-175 zoomIn",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>  
-
                             </div>
                         </div>
                     </div>
@@ -8603,10 +8399,9 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
                             Style 29 <span>Single Effect</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                       <em>Pro only</em>
+                          <em>Pro only</em>  
                         </div>
                     </div>
-                
                 </div>
 
             </div>

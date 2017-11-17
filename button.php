@@ -231,7 +231,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-273 image-ultimate-hover-animation-273 ">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-273 image-ultimate-hover-animation-273" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-273">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-273">
@@ -249,7 +249,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div> 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-273 image-ultimate-hover-animation-273 ">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-273 image-ultimate-hover-animation-273" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-273">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-273 squar">
@@ -267,14 +267,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div> 
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-273").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-273 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                            </div>
                         </div>
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
@@ -313,7 +306,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
-                      <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -494,7 +487,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         width: 100%;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-276 image-ultimate-hover-animation-276">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-276 image-ultimate-hover-animation-276" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-276">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-276 left_to_right">
@@ -511,7 +504,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div> 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-276 image-ultimate-hover-animation-276">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-276 image-ultimate-hover-animation-276" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-276">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-276 right_to_left squar">
@@ -528,14 +521,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div> 
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-276").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-276 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                            </div>
                         </div>
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
@@ -575,7 +561,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
 
-                      <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -742,7 +728,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         transform: translateX(0%);
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-282 image-ultimate-hover-animation-282">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-282 image-ultimate-hover-animation-282" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-282">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-282 left_to_right">
@@ -759,7 +745,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-282 image-ultimate-hover-animation-282">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-282 image-ultimate-hover-animation-282" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-282">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-282 right_to_left squar">
@@ -775,16 +761,10 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-282").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-282 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                                </div>
+
+                            </div>
                         </div> 
-                     
 
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
@@ -823,9 +803,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 </div>
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
-
-
-                          <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -1000,7 +978,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         opacity: 1;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-285 image-ultimate-hover-animation-285">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-285 image-ultimate-hover-animation-285" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-285">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-285 left_to_right">
@@ -1017,7 +995,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-285 image-ultimate-hover-animation-285">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-285 image-ultimate-hover-animation-285" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-285">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-285 right_to_left squar">
@@ -1033,16 +1011,9 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-285").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-285 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                                </div>
+                            </div>
                         </div>
-
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
                         <div class="iheb-admin-style-select-panel-bottom-left">
@@ -1080,8 +1051,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 </div>
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
-
-                            <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -1328,7 +1298,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         transform: rotateZ(0deg) scale(1);
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-288 image-ultimate-hover-animation-288">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-288 image-ultimate-hover-animation-288" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-288">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-288 left_to_right">
@@ -1346,7 +1316,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-288 image-ultimate-hover-animation-288">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-288 image-ultimate-hover-animation-288" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-288">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-288 top-to-bottom squar">
@@ -1363,16 +1333,9 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-288").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-288 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
-                        </div>
-
+                                </div>
+                            </div>
+                        </div>                        
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
                         <div class="iheb-admin-style-select-panel-bottom-left">
@@ -1411,7 +1374,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
 
-                           <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -1690,7 +1653,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-291 image-ultimate-hover-animation-291">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-291 image-ultimate-hover-animation-291" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-291">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-291 left_to_right">
@@ -1708,7 +1671,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-291 image-ultimate-hover-animation-291">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-291 image-ultimate-hover-animation-291" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-291">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-291 bottom_to_top squar">
@@ -1725,16 +1688,9 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-291").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-291 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                                </div>
+                            </div>
                         </div>
-
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
                         <div class="iheb-admin-style-select-panel-bottom-left">
@@ -1748,7 +1704,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
 
-                            <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -1919,7 +1875,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         transform: rotateZ(0deg);
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-297 image-ultimate-hover-animation-297">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-297 image-ultimate-hover-animation-297" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-297">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-297 left_to_right">
@@ -1937,7 +1893,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-297 image-ultimate-hover-animation-297">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-297 image-ultimate-hover-animation-297" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-297">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-297 right_to_left squar">
@@ -1954,16 +1910,10 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-297").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-297 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                                </div>
+                            </div>
                         </div>
-                        
+
                     </div>
                     <div class="iheb-admin-style-select-panel-bottom">
                         <div class="iheb-admin-style-select-panel-bottom-left">
@@ -1978,7 +1928,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
 
-                          <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -2151,7 +2101,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                     }
                                 </style>
 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-300 image-ultimate-hover-animation-300">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-300 image-ultimate-hover-animation-300" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-300">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-300 left_to_right">
@@ -2169,7 +2119,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>        
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-300 image-ultimate-hover-animation-300">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-300 image-ultimate-hover-animation-300" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-300">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-300 top_to_bottom squar">
@@ -2186,14 +2136,9 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                             </div>
                                         </div>
                                     </div>        
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-300").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-300 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                                </div>
+
+                            </div>
                         </div>
 
                     </div>
@@ -2210,7 +2155,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
 
-                              <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -2386,7 +2331,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         opacity: 1;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-303 image-ultimate-hover-animation-303">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-303 image-ultimate-hover-animation-303" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-303">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-303 top-to-bottom">
@@ -2403,7 +2348,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div> 
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-303 image-ultimate-hover-animation-303">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-303 image-ultimate-hover-animation-303" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-303">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-303 left_to_right squar">
@@ -2419,14 +2364,8 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                             </div>
                                         </div>
                                     </div>
-                                </div> <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-303").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-303 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                                </div> 
+                            </div>
                         </div>
 
                     </div>
@@ -2442,8 +2381,8 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
 
                 <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
-                        
-                           <div class="image-ultimate-container"> 
+
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -2678,7 +2617,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         top: 0;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-306 image-ultimate-hover-animation-306">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-306 image-ultimate-hover-animation-306" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-306">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-306 left_to_right">
@@ -2697,7 +2636,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-306 image-ultimate-hover-animation-306">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-306 image-ultimate-hover-animation-306" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-306">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-306 right_to_left squar">
@@ -2716,14 +2655,8 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div>
-                                <script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-306").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-306 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+
+                            </div>
                         </div>
 
                     </div>
@@ -2740,7 +2673,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
 
-                            <div class="image-ultimate-container"> 
+                        <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
                                 <style>
                                     .image-ultimate-map-absulate{
@@ -2946,7 +2879,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         left: 0%;
                                     }
                                 </style>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-312 image-ultimate-hover-animation-312">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-312 image-ultimate-hover-animation-312" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-312">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-312 left_to_right">
@@ -2964,7 +2897,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="image-ultimate-responsive-2 image-ultimate-hover-padding-312 image-ultimate-hover-animation-312">
+                                <div class="image-ultimate-responsive-2 image-ultimate-animation-js image-ultimate-hover-padding-312 image-ultimate-hover-animation-312" data-av-animation="slideInUp">
                                     <div class="image-ultimate-map-312">
                                         <div class="image-ultimate-map-absulate">
                                             <div class="image-ultimate-hover image-ultimate-hover-312 top_to_bottom squar">
@@ -2981,14 +2914,8 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                                             </div>
                                         </div>
                                     </div>
-                                </div><script type="text/javascript">
-                                    jQuery(document).ready(function () {
-                                        jQuery(".image-ultimate-hover-padding-312").addClass("iheu-hidden").viewportChecker({
-                                            classToAdd: "iheu-visible image-ultimate-hover-animation-312 pulse",
-                                            offset: 100
-                                        });
-                                    });
-                                </script>        </div>
+                                </div>
+                            </div>
                         </div>
 
                     </div>

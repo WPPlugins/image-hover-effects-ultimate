@@ -1,80 +1,98 @@
-/*
- Version 1.3.2
- The MIT License (MIT)
- 
- Copyright (c) 2014 Dirk Groenen
- 
- Permission is hereby granted, free of charge, to any person obtaining a copy of
- this software and associated documentation files (the "Software"), to deal in
- the Software without restriction, including without limitation the rights to
- use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
- the Software, and to permit persons to whom the Software is furnished to do so,
- subject to the following conditions:
- 
- The above copyright notice and this permission notice shall be included in all
- copies or substantial portions of the Software.
- */
-
-(function ($) {
-    $.fn.viewportChecker = function (useroptions) {
-        // Define options and extend with user
-        var options = {
-            classToAdd: 'visible',
-            offset: 100,
-            callbackFunction: function (elem) {}
-        };
-        $.extend(options, useroptions);
-
-        // Cache the given element and height of the browser
-        var $elem = this,
-                windowHeight = $(window).height();
-
-        this.checkElements = function () {
-            // Set some vars to check with
-            var scrollElem = ((navigator.userAgent.toLowerCase().indexOf('webkit') != -1) ? 'body' : 'html'),
-                    viewportTop = $(scrollElem).scrollTop(),
-                    viewportBottom = (viewportTop + windowHeight);
-
-            $elem.each(function () {
-                var $obj = $(this);
-                // If class already exists; quit
-                if ($obj.hasClass(options.classToAdd)) {
-                    return;
-                }
-
-                // define the top position of the element and include the offset which makes is appear earlier or later
-                var elemTop = Math.round($obj.offset().top) + options.offset,
-                        elemBottom = elemTop + ($obj.height());
-
-                // Add class if in viewport
-                if ((elemTop < viewportBottom) && (elemBottom > viewportTop)) {
-                    $obj.addClass(options.classToAdd);
-
-                    // Do the callback function. Callback wil send the jQuery object as parameter
-                    options.callbackFunction($obj);
-                }
-            });
-        };
-
-        // Run checkelements on load and scroll
-        $(window).scroll(this.checkElements);
-        this.checkElements();
-
-        // On resize change the height var
-        $(window).resize(function (e) {
-            windowHeight = e.currentTarget.innerHeight;
-        });
-    };
-})(jQuery);
-jQuery('.iheutabhover').on('touchstart', function (e) {
+jQuery('.image-ultimate-hover').on('touchstart', function (e) {
     "use strict";
     var link = jQuery(this);
     if (link.hasClass("iheu-touch")) {
         return true;
     } else {
         link.addClass("iheu-touch");
-        jQuery(".iheutabhover").not(this).removeClass("iheu-touch");
+        jQuery(".image-ultimate-hover").not(this).removeClass("iheu-touch");
         e.preventDefault();
         return false;
     }
+});
+
+
+(function ($) {
+
+    //custom scroll replacement to allow for interval-based 'polling'
+    //rather than checking on every pixel.
+    var uniqueCntr = 0;
+    $.fn.scrolled = function (waitTime, fn) {
+        if (typeof waitTime === 'function') {
+            fn = waitTime;
+            waitTime = 200;
+        }
+        var tag = 'scrollTimer' + uniqueCntr++;
+        this.scroll(function () {
+            var self = $(this);
+            clearTimeout(self.data(tag));
+            self.data(tag, setTimeout(function () {
+                self.removeData(tag);
+                fn.call(self[0]);
+            }, waitTime));
+        });
+    };
+
+    $.fn.AniView = function (options) {
+
+        //some default settings. animateThreshold controls the trigger point
+        //for animation and is subtracted from the bottom of the viewport.
+        var settings = $.extend({
+            animateThreshold: 0,
+            scrollPollInterval: 20
+        }, options);
+
+        //keep the matched elements in a variable for easy reference
+        var collection = this;
+
+        //cycle through each matched element and wrap it in a block/div
+        //and then proceed to fade out the inner contents of each matched element
+        $(collection).each(function (index, element) {
+            $(element).addClass('iheu-hidden');
+        });
+
+        /**
+         * returns boolean representing whether element's top is coming into bottom of viewport
+         *
+         * @param HTMLDOMElement element the current element to check
+         */
+        function EnteringViewport(element) {
+            var elementTop = $(element).offset().top;
+            var viewportBottom = $(window).scrollTop() + $(window).height();
+            return (elementTop < (viewportBottom - settings.animateThreshold)) ? true : false;
+        }
+
+        /**
+         * cycle through each element in the collection to make sure that any
+         * elements which should be animated into view, are...
+         *
+         * @param collection of elements to check
+         */
+        function RenderElementsCurrentlyInViewport(collection) {
+            $(collection).each(function (index, element) {
+                if ($(element).is('[data-av-animation]') && EnteringViewport($(element))) {
+                    $(element).addClass('iheu-visible');
+                     $(element).removeClass('iheu-hidden');
+                    $(element).addClass($(element).attr('data-av-animation'));
+                }
+            });
+        }
+
+        //on page load, render any elements that are currently/already in view
+        RenderElementsCurrentlyInViewport(collection);
+
+        //enable the scrolled event timer to watch for elements coming into the viewport
+        //from the bottom. default polling time is 20 ms. This can be changed using
+        //'scrollPollInterval' from the user visible options
+        $(window).scrolled(settings.scrollPollInterval, function () {
+            RenderElementsCurrentlyInViewport(collection);
+        });
+    };
+})(jQuery);
+
+
+jQuery(document).ready(function () {
+    setTimeout(function () {       
+             jQuery('.image-ultimate-animation-js').AniView();
+       }, 500);
 });

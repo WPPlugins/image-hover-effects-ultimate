@@ -33,7 +33,7 @@ class iheu_widget extends WP_Widget {
 
 // before and after widget arguments are defined by themes
         echo $args['before_widget'];
-        echo iheu_ultimate_oxi_shortcode_function($title);
+        echo iheu_ultimate_oxi_shortcode_function($title, 'user');
         echo $args['after_widget'];
     }
 
