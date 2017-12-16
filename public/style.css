@@ -1756,18 +1756,18 @@
 .image-ultimate-hover:hover .iheu-zoom-out,
 .image-ultimate-hover:hover .iheu-flip-x,
 .image-ultimate-hover:hover .iheu-flip-y,
-.image-ultimate-hover .iheu-touch .iheu-fade-up,
-.image-ultimate-hover .iheu-touch .iheu-fade-down,
-.image-ultimate-hover .iheu-touch .iheu-fade-left,
-.image-ultimate-hover .iheu-touch .iheu-fade-right,
-.image-ultimate-hover .iheu-touch .iheu-fade-up-big,
-.image-ultimate-hover .iheu-touch .iheu-fade-down-big,
-.image-ultimate-hover .iheu-touch .iheu-fade-left-big,
-.image-ultimate-hover .iheu-touch .iheu-fade-right-big,
-.image-ultimate-hover .iheu-touch .iheu-zoom-in,
-.image-ultimate-hover .iheu-touch .iheu-zoom-out,
-.image-ultimate-hover .iheu-touch .iheu-flip-x,
-.image-ultimate-hover .iheu-touch .iheu-flip-y{
+.image-ultimate-hover.iheu-touch .iheu-fade-up,
+.image-ultimate-hover.iheu-touch .iheu-fade-down,
+.image-ultimate-hover.iheu-touch .iheu-fade-left,
+.image-ultimate-hover.iheu-touch .iheu-fade-right,
+.image-ultimate-hover.iheu-touch .iheu-fade-up-big,
+.image-ultimate-hover.iheu-touch .iheu-fade-down-big,
+.image-ultimate-hover.iheu-touch .iheu-fade-left-big,
+.image-ultimate-hover.iheu-touch .iheu-fade-right-big,
+.image-ultimate-hover.iheu-touch .iheu-zoom-in,
+.image-ultimate-hover.iheu-touch .iheu-zoom-out,
+.image-ultimate-hover.iheu-touch .iheu-flip-x,
+.image-ultimate-hover.iheu-touch .iheu-flip-y{
     -webkit-transform: translate(0, 0) scale(1) rotate(0);
     -moz-transform: translate(0, 0) scale(1) rotate(0);
     -ms-transform: translate(0, 0) scale(1) rotate(0);
@@ -1786,5 +1786,6 @@
  @media only screen and (max-width: 850px){
                    .image-ultimate-container{
                         overflow-x: hidden;
+                        overflow-y: hidden;
                     }
                 }

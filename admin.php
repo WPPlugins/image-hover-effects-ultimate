@@ -2,11 +2,11 @@
 if (!defined('ABSPATH'))
     exit;
 
-if (empty($_GET['styleid'])) {
+if (!isset($_GET['styleid'])) {
     iheu_vendor_js_css('new');
     include image_hover_ultimate_plugin_url . 'public/style-new.php';
 }
-if (!empty($_GET['styleid'])) {
+if (isset($_GET['styleid'])) {
     $id = $_GET['styleid'];
     global $wpdb;
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
@@ -118,7 +118,7 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hov
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
                          <div class="form-group">
-                             <label for="ctu-title">Hover Background Image <span>Pro Only</span></label>
+                            <label for="ctu-title">Hover Background Image <span class="ctu-pro-only">Pro Only</span></label>
                             <div class="col-xs-12-div">
                                 <div class="col-xs-8-div">
                                     <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
@@ -576,7 +576,12 @@ function iheu_item_admin_data($data) {
 
 function iheu_image_animation_admin_data($data) {
     ?>
-
+     <optgroup label="No Animation">
+     <option <?php
+        if ($data == '') {
+            echo 'selected';
+        }
+        ?> value="">No Animation</option>
     <optgroup label="Attention Seekers">
         <option <?php
         if ($data == 'bounce') {
@@ -819,7 +824,11 @@ function iheu_image_animation_admin_data($data) {
 
 function iheu_content_animation_admin_panel($contentanimation) {
     ?>
-
+      <option value="iheu-no-animation" <?php
+    if ($contentanimation == 'iheu-no-animation') {
+        echo 'selected';
+    }
+    ?>>No Animation</option>
     <option value="iheu-fade-up" <?php
     if ($contentanimation == 'iheu-fade-up') {
         echo 'selected';

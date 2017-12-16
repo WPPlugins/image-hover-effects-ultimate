@@ -1,11 +1,11 @@
 === Image Hover Effects Ultimate - Captions Hover with Visual Composer ===
 Contributors: biplob018
 Donate link: https://www.oxilab.org
-Tags: 3d, responsive, responsive image effects, awesome css3 effects, awesome image effects, image style, modern style, CSS Animation, css effects, css3, responsive plugin, css3 effects, effects, effects css3, responsive images, css3 powered effects, effects hover, hover, hover css effects, hover effects, mouse over top hover effects wordpress, animated image wp, 3d style effects, top image effects for wordpress, top image caption for wordpress, wordpress image hover plugin, image styles wordpress, best photo caption, best hover effects, best image caption wordpress, wordpress animation, css3 image caption, hover effect, css3 hover effects, css3 transition, animation, button, circle, css3, creative, css, effect, gallery, grid, hover, image, material, minimal, 3d, animated, animation, clean, css, css3, effects, hover, gallery, grid, hover, square, thumbnail, transition, caption, css3, hover, image, Caption Wordpress Plugin, latest css3 effects, Css Caption Plugin, pure css3 effects, awesome image effects, responsive hover effects, gallery, photogallery, photos, text effect, thumbnails, wordpress hover, ihover wordpress plugin, image hover, wp image caption, css3 transition, content hover, captions, image captions, pure css3 effects, css3 hover item, css3 effects for wordpress, 2016 top image caption. 
+Tags: responsive image effects, awesome css3 effects, awesome image effects,  css3 effects, effects, top image effects for wordpress,  hover effect. 
 Requires at least: 3.0.1
-Stable tag: 7.5
-Requires PHP: 5.3
-Tested up to: 4.9
+Stable tag: 7.6
+Tested up to: 4.9.1
+Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,6 @@ Image Hover Effects Ultimate - Captions Hover with Visual Composer is an impress
 == Description ==
 <blockquote>
    <strong>Best Image Hover Effects or Captions Hover Plugin for WordPress</strong>
-   <br>
    <br>
 </blockquote>
 
@@ -42,7 +41,7 @@ Our Each Design Works on Touch Screen device smoothly Such as your image hover e
 	<li><a href="https://youtu.be/fUZ1SC0UAtY">How to Use (Video)</a></li>
 	<li><a href="http://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/">How to Use (Documentation)</a></li>
 	<li><a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate/">Help and Support</a></li>
-	<li><a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/">Upgrade to Pro</a></li>
+	
 </ul>
 
 The plugin allows creating image hover within the features bellow:
@@ -112,8 +111,6 @@ Installation process of this plugin is very easy. First one has to download our 
 
 </blockquote>
 
-For <strong>Upgrade</strong> your free version to pro Go to Wordpress Dashboard and click plugins menu located on left side bar. Then find out ‘Image Hover Effects Ultimate’ plugin from other plugins on your list. Now click <strong>Deactivate</strong>. You should get your pro version activate successfully. 
-
 That’s all about the installation process. For further query you’re welcome to contact us.
 
 
@@ -129,21 +126,17 @@ Yes. Basic Html has a support possibility.Such as you can add </br>,  <strong> .
 
 Yes, reacts and displays resizing images, videos, titles and descriptions for mobile devices and tablets.
 
-= I bought Image Hover Effects Ultimate Plugin, I have not received it yet. Please suggest, how can I activate it or get the Pro version? =
-
-If You acquired the image hover effects ultimate - caption hover with Visual composer and have not received it, please just contact with our Support Team. Send a letter with purchase image hover effects ultimate Order Number.
-
-= I use free version of image hover effects ultimate and placing Pro version arise a problem, what to do? =
-
-- Please delete the free version until installing the Pro version.
-
-- Download Image Hover Effects Ultimate Pro version. If You still see the old version press Ctrl+F5 for refresh the page.
-
-- If you can not do that, please contact with us, we will solve this little problem.
-
 = How to enable the Image hover effects ultimate to in a post or page? =
 
-[iheu_ultimate_oxi id="1"]
+[iheu_ultimate_oxi id="1"] as demo for post. You can also add into page as shortcode for page.
+
+=Is Image Hover Effects Support Page Builder
+
+Yes, On Page Builder you Use shortcode for page builder. We also add extension for Visual Composer and SiteOrgin.
+
+= Do i Make Clone of any Style
+
+Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Screenshots ==
@@ -156,6 +149,12 @@ If You acquired the image hover effects ultimate - caption hover with Visual com
 
 == Changelog ==
 = 7.5 = 
+*Resolved Bugs.
+
+= 7.5 = 
+*Solved Bugs.
+
+= 7.4 = 
 *Solved Bugs.
 
 = 7.3 = 
@@ -221,8 +220,14 @@ If You acquired the image hover effects ultimate - caption hover with Visual com
 
 
 == Upgrade Notice ==
+= 7.6 =
+Resolve Bugs.
+
 = 7.5 =
-Added Some Features also resolved Viewport
+Upgrade to Resolve Viewport Capable Hover effects.
+
+= 7.4 =
+Upgrade to Resolve Touchscreen Device Capable Hover effects.
 
 = 7.3 =
 Upgrade to Resolve Touchscreen Device Capable Hover effects. Also Solved some responsive bugs. 

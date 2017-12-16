@@ -11,7 +11,6 @@ jQuery('.image-ultimate-hover').on('touchstart', function (e) {
     }
 });
 
-
 (function ($) {
 
     //custom scroll replacement to allow for interval-based 'polling'

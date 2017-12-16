@@ -1,17 +1,22 @@
 <?php
 /*
-  Plugin Name: Image Hover Effects Ultimate - Caption Hover with Visual Composer
+  Plugin Name: Image Hover Effects Ultimate - Captions Hover with Visual Composer
   Plugin URI: https://www.oxilab.org/downloads/image-hover-ultimate-pro/
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 7.5
+  Version: 7.6
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '7.3';
+$image_hover_ultimate_version = '7.6';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
+define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
+// the name of your product. This should match the download name in EDD exactly
+define('IMAGE_HOVER_EFFECTS_ULTIMATE', 'Image Hover Effects Ultimate'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
+// the name of the settings page for the license input to be displayed
+define('IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE', 'image-hover-ultimate-license');
 
 add_shortcode('iheu_ultimate_oxi', 'iheu_ultimate_oxi_shortcode');
 include image_hover_ultimate_plugin_url . 'public-data.php';
@@ -32,7 +37,7 @@ function image_hover_ultimate_menu() {
     add_submenu_page('image-hover-ultimate', 'General Effects', 'General Effects', 'manage_options', 'image-hover-ultimate-new', 'image_hover_ultimate_new');
     add_submenu_page('image-hover-ultimate', 'Square Effects', 'Square Effects', 'manage_options', 'image-hover-ultimate-square', 'image_hover_ultimate_square');
     add_submenu_page('image-hover-ultimate', 'Button Effects', 'Button Effects', 'manage_options', 'image-hover-ultimate-button', 'image_hover_ultimate_button');
-    add_submenu_page('image-hover-ultimate', 'Other Plugins', 'Other Plugins', 'manage_options', 'image-hover-ultimate-other-plugins', 'image_hover_ultimate_other_plugins');
+    add_submenu_page('image-hover-ultimate', 'Product License', 'Product License', 'manage_options', IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE, 'image_hover_ultimate_license_page');
 }
 
 function image_hover_ultimate_home() {
@@ -61,13 +66,6 @@ function image_hover_ultimate_button() {
         wp_die(__('You do not have sufficient permissions to access this page.'));
     }
     include image_hover_ultimate_plugin_url . 'button.php';
-}
-
-function image_hover_ultimate_other_plugins() {
-    if (!current_user_can('edit_others_pages')) {
-        wp_die(__('You do not have sufficient permissions to access this page.'));
-    }
-    include image_hover_ultimate_plugin_url . 'other-plugins/other-plugins.php';
 }
 
 add_action('admin_head', 'add_image_hover_ultimate_icons_styles');
@@ -106,15 +104,15 @@ function image_hover_ultimate_install() {
 		id mediumint(5) NOT NULL AUTO_INCREMENT,
                 styleid mediumint(6) NOT NULL,
 		title varchar(100),
-                files varchar(400),
+                files varchar(2000),
                 buttom_text varchar(100),
-                link varchar(500),
-                image varchar(500),
-                hoverimage varchar(500),
+                link varchar(800),
+                image varchar(800),
+                hoverimage varchar(800),
                 data1 varchar(50),
-                data1link varchar(500),
+                data1link varchar(800),
                 data2 varchar(50),
-                data2link varchar(500),
+                data2link varchar(800),
 		PRIMARY KEY  (id)
 	) $charset_collate;";
 
@@ -123,8 +121,9 @@ function image_hover_ultimate_install() {
     dbDelta($sql2);
 
     add_option('image_hover_ultimate_version', $image_hover_ultimate_version);
-     set_transient('_Iheu_image_hover_welcome_activation_redirect', true, 30);
+    set_transient('_Iheu_image_hover_welcome_activation_redirect', true, 30);
 }
+
 add_action('admin_init', 'Iheu_image_hover_welcome_do_activation_redirect');
 
 function Iheu_image_hover_welcome_do_activation_redirect() {
@@ -137,6 +136,7 @@ function Iheu_image_hover_welcome_do_activation_redirect() {
     }
     wp_safe_redirect(add_query_arg(array('page' => 'Iheu-image-hover-effects-welcome'), admin_url('index.php')));
 }
+
 add_action('admin_menu', 'iheu_image_hover_welcome_pages');
 
 function iheu_image_hover_welcome_pages() {
@@ -166,10 +166,10 @@ function iheu_image_hover_effects_welcome() {
             <h3>Creating Your First Hover Effects</h3>
             <p>Image Hover Effects makes it easy to create Hover Effects in WordPress. You can follow the video tutorial on the right or read our how to 
                 <a href="http://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/" target="_blank" rel="noopener">create your first Hover effects guide</a>.					</p>
-            <p>But in reality, the process is so intuitive that you can just start by going to <a href="<?php echo admin_url();?>admin.php?page=image-hover-ultimate-new">Image Hover - &gt; General Effects</a>.				</p>
+            <p>But in reality, the process is so intuitive that you can just start by going to <a href="<?php echo admin_url(); ?>admin.php?page=image-hover-ultimate-new">Image Hover - &gt; General Effects</a>.				</p>
             </br>
             </br>
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/fUZ1SC0UAtY" frameborder="0" allowfullscreen></iframe>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/fUZ1SC0UAtY" frameborder="0" gesture="media" allow="encrypted-media" allowfullscreen></iframe>
         </div>
         <div class="feature-section">
             <h3>See all Image Hover Effects Ultimate Features</h3>
@@ -257,14 +257,55 @@ if (is_plugin_active('js_composer/js_composer.php')) {
 }
 
 
+
 add_filter('widget_text', 'do_shortcode');
 include image_hover_ultimate_plugin_url . 'widget.php';
 
 function iheu_video_toturial() {
     ?>
-    <div class="iheu-admin-style-settings-div-css">
-        <iframe width="100%" height="500" src="https://www.youtube.com/embed/fUZ1SC0UAtY" frameborder="0" allowfullscreen></iframe>
-    </div>
+    <div class="ihewc-admin-style-settings-div-css">
+        <div class="col-xs-12">                                           
+            <a href="https://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/" target="_blank">
+                <div class="col-xs-support-ihewc">
+                    <div class="ihewc-admin-support-icon">
+                        <i class="fa fa-file" aria-hidden="true"></i>
+                    </div>  
+                    <div class="ihewc-admin-support-heading">
+                        Read Our Docs
+                    </div> 
+                    <div class="ihewc-admin-support-info">
+                        Learn how to set up and using Image Hover Ultimate
+                    </div> 
+                </div>
+            </a>
+            <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate" target="_blank">
+                <div class="col-xs-support-ihewc">
+                    <div class="ihewc-admin-support-icon">
+                        <i class="fa fa-users" aria-hidden="true"></i>
+                    </div>  
+                    <div class="ihewc-admin-support-heading">
+                        Support
+                    </div> 
+                    <div class="ihewc-admin-support-info">
+                        Powered by WordPress.org, Issues resolved by Plugins Author.
+                    </div> 
+                </div>
+            </a>
+            <a href="https://www.youtube.com/watch?v=fUZ1SC0UAtY" target="_blank">
+                <div class="col-xs-support-ihewc">
+                    <div class="ihewc-admin-support-icon">
+                        <i class="fa fa-ticket" aria-hidden="true"></i>
+                    </div>  
+                    <div class="ihewc-admin-support-heading">
+                        Video Tutorial 
+                    </div> 
+                    <div class="ihewc-admin-support-info">
+                        Watch our Using Video Toturial in Youtube.
+                    </div> 
+                </div>
+            </a>
+        </div>
+    </div> 
     <?php
 }
 
@@ -289,45 +330,347 @@ function iheu_promote_free() {
     <?php
 }
 
-if (!class_exists('VP_IHEB_OXI_AutoLoader')) {
-    defined('VP_IHEB_OXI_VERSION') or define('VP_IHEB_OXI_VERSION', '2.0');
-    defined('VP_IHEB_OXI_URL') or define('VP_IHEB_OXI_URL', plugin_dir_url(__FILE__));
-    defined('VP_IHEB_OXI_DIR') or define('VP_IHEB_OXI_DIR', plugin_dir_path(__FILE__));
-    defined('VP_IHEB_OXI_FILE') or define('VP_IHEB_OXI_FILE', __FILE__);
+// load our custom updater
+include( dirname(__FILE__) . '/Plugin_Updater.php' );
 
-// Looding Bootstrap framework
-    require 'framework/bootstrap.php';
+function image_hover_ultimate_plugin_updater() {
+    $license_key = trim(get_option('image_hover_ultimate_license_key'));
+    // retrieve our license key from the DB
+    // setup the updater
+    $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
+        'version' => '7.6', // current version number
+        'license' => $license_key, // license key (used get_option above to retrieve from DB)
+        'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
+        'author' => 'Biplob Adhikari', // author of this plugin
+        'beta' => false
+            )
+    );
 }
 
-// Register Custom Post
-function iheb_oxi_custom_post_calling() {
-    register_post_type('iheb-oxi-hov', array(
-        'labels' => array(
-            'name' => __('Image Effects'),
-            'singular_name' => __('Image Hover Effect'),
-            'add_new_item' => __('Add New Item')
-        ),
-        'public' => true,
-        'supports' => array('title'),
-        'show_ui' => true,
-        'has_archive' => true,
-        'rewrite' => array('slug' => 'iheb-hover-effects'),
-        'show_in_menu' => false,
-    ));
+$status = get_option('image_hover_ultimate_license_status');
+if ($status == 'valid') {
+    add_action('admin_init', 'image_hover_ultimate_plugin_updater', 0);
 }
 
-add_action('init', 'iheb_oxi_custom_post_calling');
+/* * **********************************
+ * the code below is just a standard
+ * options page. Substitute with
+ * your own.
+ * *********************************** */
 
-// Loading Option Framework Main Metaboxes 
-new VP_Metabox(array
-    (
-    'id' => 'iheb_oxi_meta',
-    'types' => array('iheb-oxi-hov'),
-    'title' => __('Image Hover Effects ', 'vp_textdomain'),
-    'priority' => 'high',
-    'template' => VP_IHEB_OXI_DIR . '/admin/metabox.php'
-        ));
-// calling shortcode
-require (VP_IHEB_OXI_DIR . 'admin/views.php');
-require (VP_IHEB_OXI_DIR . 'admin/shortcode.php');
+function image_hover_ultimate_license_page() {
+    $license = get_option('image_hover_ultimate_license_key');
+    $status = get_option('image_hover_ultimate_license_status');
+    ?>
+    <div class="wrap">
+        <h2><?php _e('Product License Activation'); ?></h2>
+        <p>Activate your copy to get direct plugin updates and official support.</p>
+        <form method="post" action="options.php">
 
+            <?php settings_fields('image_hover_ultimate_license'); ?>
+
+            <table class="form-table">
+                <tbody>
+                    <tr valign="top">
+                        <th scope="row" valign="top">
+                            <?php _e('License Key'); ?>
+                        </th>
+                        <td>
+                            <input id="image_hover_ultimate_license_key" name="image_hover_ultimate_license_key" type="text" class="regular-text" value="<?php esc_attr_e($license); ?>" />
+                            <label class="description" for="image_hover_ultimate_license_key"><?php _e('Enter your license key'); ?></label>
+                        </td>
+                    </tr>
+                    <?php if (!empty($license)) { ?>
+                        <tr valign="top">
+                            <th scope="row" valign="top">
+                                <?php _e('Activate License'); ?>
+                            </th>
+                            <td>
+                                <?php if ($status !== false && $status == 'valid') { ?>
+                                    <span style="color:green;"><?php _e('active'); ?></span>
+                                    <?php wp_nonce_field('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce'); ?>
+                                    <input type="submit" class="button-secondary" name="image_hover_ultimate_license_deactivate" value="<?php _e('Deactivate License'); ?>"/>
+                                    <?php
+                                } else {
+                                    wp_nonce_field('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce');
+                                    ?>
+                                    <input type="submit" class="button-secondary" name="image_hover_ultimate_license_activate" value="<?php _e('Activate License'); ?>"/>
+                                <?php } ?>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+            <?php submit_button(); ?>
+
+        </form>
+        <?php
+    }
+
+    function image_hover_ultimate_register_option() {
+        // creates our settings in the options table
+        register_setting('image_hover_ultimate_license', 'image_hover_ultimate_license_key', 'image_hover_ultimate_sanitize_license');
+    }
+
+    add_action('admin_init', 'image_hover_ultimate_register_option');
+
+    function image_hover_ultimate_sanitize_license($new) {
+        $old = get_option('image_hover_ultimate_license_key');
+        if ($old && $old != $new) {
+            delete_option('image_hover_ultimate_license_status'); // new license has been entered, so must reactivate
+        }
+        return $new;
+    }
+
+    /*     * **********************************
+     * this illustrates how to activate
+     * a license key
+     * *********************************** */
+
+    function image_hover_ultimate_activate_license() {
+
+        // listen for our activate button to be clicked
+        if (isset($_POST['image_hover_ultimate_license_activate'])) {
+
+            // run a quick security check
+            if (!check_admin_referer('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce'))
+                return; // get out if we didn't click the Activate button
+
+
+
+
+
+
+
+
+
+                
+// retrieve the license from the database
+            $license = trim(get_option('image_hover_ultimate_license_key'));
+
+
+            // data to send in our API request
+            $api_params = array(
+                'edd_action' => 'activate_license',
+                'license' => $license,
+                'item_name' => urlencode(IMAGE_HOVER_EFFECTS_ULTIMATE), // the name of our product in EDD
+                'url' => home_url()
+            );
+
+            // Call the custom API.
+            $response = wp_remote_post(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, array('timeout' => 15, 'sslverify' => false, 'body' => $api_params));
+
+            // make sure the response came back okay
+            if (is_wp_error($response) || 200 !== wp_remote_retrieve_response_code($response)) {
+
+                if (is_wp_error($response)) {
+                    $message = $response->get_error_message();
+                } else {
+                    $message = __('An error occurred, please try again.');
+                }
+            } else {
+
+                $license_data = json_decode(wp_remote_retrieve_body($response));
+
+                if (false === $license_data->success) {
+
+                    switch ($license_data->error) {
+
+                        case 'expired' :
+
+                            $message = sprintf(
+                                    __('Your license key expired on %s.'), date_i18n(get_option('date_format'), strtotime($license_data->expires, current_time('timestamp')))
+                            );
+                            break;
+
+                        case 'revoked' :
+
+                            $message = __('Your license key has been disabled.');
+                            break;
+
+                        case 'missing' :
+
+                            $message = __('Invalid license.');
+                            break;
+
+                        case 'invalid' :
+                        case 'site_inactive' :
+
+                            $message = __('Your license is not active for this URL.');
+                            break;
+
+                        case 'item_name_mismatch' :
+
+                            $message = sprintf(__('This appears to be an invalid license key for %s.'), IMAGE_HOVER_EFFECTS_ULTIMATE);
+                            break;
+
+                        case 'no_activations_left':
+
+                            $message = __('Your license key has reached its activation limit.');
+                            break;
+
+                        default :
+
+                            $message = __('An error occurred, please try again.');
+                            break;
+                    }
+                }
+            }
+
+            // Check if anything passed on a message constituting a failure
+            if (!empty($message)) {
+                $base_url = admin_url('admin.php?page=' . IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE);
+                $redirect = add_query_arg(array('sl_activation' => 'false', 'message' => urlencode($message)), $base_url);
+
+                wp_redirect($redirect);
+                exit();
+            }
+
+            // $license_data->license will be either "valid" or "invalid"
+
+            update_option('image_hover_ultimate_license_status', $license_data->license);
+            wp_redirect(admin_url('admin.php?page=' . IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE));
+            exit();
+        }
+    }
+
+    add_action('admin_init', 'image_hover_ultimate_activate_license');
+
+
+    /*     * *********************************************
+     * Illustrates how to deactivate a license key.
+     * This will decrease the site count
+     * ********************************************* */
+
+    function image_hover_ultimate_deactivate_license() {
+
+        // listen for our activate button to be clicked
+        if (isset($_POST['image_hover_ultimate_license_deactivate'])) {
+
+            // run a quick security check
+            if (!check_admin_referer('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce'))
+                return; // get out if we didn't click the Activate button
+
+
+
+
+
+
+
+
+
+                
+// retrieve the license from the database
+            $license = trim(get_option('image_hover_ultimate_license_key'));
+
+
+            // data to send in our API request
+            $api_params = array(
+                'edd_action' => 'deactivate_license',
+                'license' => $license,
+                'item_name' => urlencode(IMAGE_HOVER_EFFECTS_ULTIMATE), // the name of our product in EDD
+                'url' => home_url()
+            );
+
+            // Call the custom API.
+            $response = wp_remote_post(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, array('timeout' => 15, 'sslverify' => false, 'body' => $api_params));
+
+            // make sure the response came back okay
+            if (is_wp_error($response) || 200 !== wp_remote_retrieve_response_code($response)) {
+
+                if (is_wp_error($response)) {
+                    $message = $response->get_error_message();
+                } else {
+                    $message = __('An error occurred, please try again.');
+                }
+
+                $base_url = admin_url('admin.php?page=' . IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE);
+                $redirect = add_query_arg(array('sl_activation' => 'false', 'message' => urlencode($message)), $base_url);
+
+                wp_redirect($redirect);
+                exit();
+            }
+
+            // decode the license data
+            $license_data = json_decode(wp_remote_retrieve_body($response));
+
+            // $license_data->license will be either "deactivated" or "failed"
+            if ($license_data->license == 'deactivated') {
+                delete_option('image_hover_ultimate_license_status');
+            }
+
+            wp_redirect(admin_url('admin.php?page=' . IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE));
+            exit();
+        }
+    }
+
+    add_action('admin_init', 'image_hover_ultimate_deactivate_license');
+
+
+    /*     * **********************************
+     * this illustrates how to check if
+     * a license key is still valid
+     * the updater does this for you,
+     * so this is only needed if you
+     * want to do something custom
+     * *********************************** */
+
+    function image_hover_ultimate_check_license() {
+
+        global $wp_version;
+
+        $license = trim(get_option('image_hover_ultimate_license_key'));
+
+        $api_params = array(
+            'edd_action' => 'check_license',
+            'license' => $license,
+            'item_name' => urlencode(IMAGE_HOVER_EFFECTS_ULTIMATE),
+            'url' => home_url()
+        );
+
+        // Call the custom API.
+        $response = wp_remote_post(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, array('timeout' => 15, 'sslverify' => false, 'body' => $api_params));
+
+        if (is_wp_error($response))
+            return false;
+
+        $license_data = json_decode(wp_remote_retrieve_body($response));
+
+        if ($license_data->license == 'valid') {
+            echo 'valid';
+            exit;
+            // this license is still valid
+        } else {
+            echo 'invalid';
+            exit;
+            // this license is no longer valid
+        }
+    }
+
+    /**
+     * This is a means of catching errors from the activation method above and displaying it to the customer
+     */
+    function image_hover_ultimate_admin_notices() {
+        if (isset($_GET['sl_activation']) && !empty($_GET['message'])) {
+
+            switch ($_GET['sl_activation']) {
+
+                case 'false':
+                    $message = urldecode($_GET['message']);
+                    ?>
+                    <div class="error">
+                        <p><?php echo $message; ?></p>
+                    </div>
+                    <?php
+                    break;
+
+                case 'true':
+                default:
+                    // Developers can put a custom success message here for when activation is successful if they way.
+                    break;
+            }
+        }
+    }
+
+    add_action('admin_notices', 'image_hover_ultimate_admin_notices');
+    

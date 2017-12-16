@@ -24,10 +24,10 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'submit') {
     if (!wp_verify_nonce($nonce, 'iheuitemdata')) {
         die('You do not have sufficient permissions to access this page.');
     } else {
-        $ihicon1 = $_POST['iheu-icon-1'];
-        $ihicon1link = $_POST['iheu-icon-1-link'];
-        $ihicon2 = $_POST['iheu-icon-2'];
-        $ihicon2link = $_POST['iheu-icon-2-link'];
+        $ihicon1 = sanitize_text_field($_POST['iheu-icon-1']);
+        $ihicon1link = sanitize_text_field($_POST['iheu-icon-1-link']);
+        $ihicon2 = sanitize_text_field($_POST['iheu-icon-2']);
+        $ihicon2link = sanitize_text_field($_POST['iheu-icon-2-link']);
         $ihimage = sanitize_text_field($_POST['iheu-image-upload-url']);
         $ihhoverimage = '';
         if ($_POST['item-id'] == '') {
@@ -78,12 +78,12 @@ if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
                 . 'image-padding |' . sanitize_text_field($_POST['image-padding']) . '|'
                 . 'background-color |rgba(0, 146, 194, 0.5)|'
                 . 'content-alignment ||'
-                . 'open-in-new-tab ||'
+                . 'open-in-new-tab |' . sanitize_text_field($_POST['open-in-new-tab']) . '|'
                 . 'image-animation ||'
                 . 'animation-durations |' . sanitize_text_field($_POST['animation-durations']) . '|'
                 . 'content-animation ||'
                 . 'inner-shadow |0|'
-                . 'inner-shadow-color |' . sanitize_text_field($_POST['inner-shadow-color']) . '|'
+                . 'inner-shadow-color |' . sanitize_hex_color($_POST['inner-shadow-color']) . '|'
                 . 'box-shadow ||'
                 . 'box-shadow-color ||'
                 . 'heading-font-size ||'
@@ -112,11 +112,11 @@ if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
                 . 'bottom-margin-left ||'
                 . 'bottom-margin-right | |'
                 . 'iheu-css ||'
-                . 'button-font-size |18|'
+                . 'button-font-size |' . sanitize_text_field($_POST['button-font-size']) . '|'
                 . 'button-font-color |#7e009e|'
-                . 'button-font-background |#FFF|'
-                . 'button-hover-color |#FFF|'
-                . 'button-hover-background |#7e009e|'
+                . 'button-font-background |rgba(255, 255, 255, 1)|'
+                . 'button-hover-color |#ffffff|'
+                . 'button-hover-background |rgba(126, 0, 158, 1)|'
                 . 'button-border-radius |' . sanitize_text_field($_POST['button-border-radius']) . '|'
                 . 'button-height-width |' . sanitize_text_field($_POST['button-height-width']) . '|'
                 . 'button-margin-right |' . sanitize_text_field($_POST['button-margin-right']) . '|'
@@ -131,7 +131,8 @@ $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id =
 $styledata = $styledata['css'];
 $styledata = explode('|', $styledata);
 ?>
-<div class="wrap"> <?php iheu_promote_free(); ?>
+<div class="wrap">
+    <?php echo iheu_promote_free(); ?> 
     <div class="iheu-admin-wrapper">
         <div class="iheu-admin-row">
             <div class="iheu-style-panel-left">
@@ -150,7 +151,7 @@ $styledata = explode('|', $styledata);
                                     Custom CSS
                                 </li>
                                 <li ref="#ctu-ulitate-style-3-id-1">
-                                    Video Tutorial
+                                    Support
                                 </li>
                             </ul>
 
@@ -219,15 +220,15 @@ $styledata = explode('|', $styledata);
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="background-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your image hover background Color, Based on Color">Background <span>Pro Only</span> </label>
+                                            <label for="background-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your image hover background Color, Based on Color">Background <span class="ctu-pro-only">Pro</span></label>
                                             <div class="col-sm-6 nopadding">
-                                                <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true" id="background-color" name="background-color" value="<?php echo $styledata[13]; ?>">
+                                                <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="background-color" name="background-color" value="<?php echo $styledata[13]; ?>">
                                             </div>
                                         </div>
                                     </div>
                                     <div class="iheu-admin-style-settings-div-right">
                                         <div class="form-group row row form-group-sm">
-                                            <label class="col-sm-6 control-label"  data-toggle="tooltip" data-placement="top" title="Make sure that You want to Open your link in same Tab or new Tab">Open In New Tab? <span>Pro Only</span></label>
+                                            <label class="col-sm-6 control-label"  data-toggle="tooltip" data-placement="top" title="Make sure that You want to Open your link in same Tab or new Tab">Open In New Tab?</label>
                                             <div class="col-sm-6">
                                                 <div class="btn-group" data-toggle="buttons">
                                                     <label class="btn btn-info <?php
@@ -256,7 +257,7 @@ $styledata = explode('|', $styledata);
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="image-animation" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Image Vewing Animaion">Image Animation <span>Pro Only</span></label>
+                                            <label for="image-animation" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Image Vewing Animaion">Image Animation <span class="ctu-pro-only">Pro</span></label>
                                             <div class="col-sm-6 nopadding">
                                                 <select class="form-control" id="image-animation" name="image-animation">                                           
                                                     <?php iheu_image_animation_admin_data($styledata[19]) ?>
@@ -270,7 +271,7 @@ $styledata = explode('|', $styledata);
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="inner-shadow" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Inner Shadow is showing on Image inner, Doesn't want make it 0" >Inner Shadow <span>Pro Only</span></label>
+                                            <label for="inner-shadow" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Inner Shadow is showing on Image inner, Doesn't want make it 0" >Inner Shadow <span class="ctu-pro-only">Pro</span></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="number" class="form-control"  min="0" max="100" step="1" id="inner-shadow" name="inner-shadow" value="<?php echo $styledata[25]; ?>">
                                             </div>
@@ -278,7 +279,7 @@ $styledata = explode('|', $styledata);
                                         <div class="form-group row form-group-sm">
                                             <label for="inner-shadow-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Customize Your Inner Shadow Color">Inner Shadow Color </label>
                                             <div class="col-sm-6 nopadding">
-                                                <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="inner-shadow-color" name="inner-shadow-color" value="<?php echo $styledata[27]; ?>">
+                                                <input type="text" class="form-control iheu-vendor-color"  data-format="rgb" data-opacity="true"  id="inner-shadow-color" name="inner-shadow-color" value="<?php echo $styledata[27]; ?>">
                                             </div>
                                         </div>
                                     </div>
@@ -287,33 +288,33 @@ $styledata = explode('|', $styledata);
                                 <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-5">
                                     <div class="iheu-admin-style-settings-div-left">
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-font-size" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Icon Font Size as you want" >Font Size <span>Pro Only</span></label>
+                                            <label for="button-font-size" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Icon Font Size as you want" >Font Size</label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="number" class="form-control" min="0" max="100" step="1" id="button-font-size" name="button-font-size" value="<?php echo$styledata[85]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Color, Based on Color">Font Color <span>Pro Only</span> </label>
+                                            <label for="button-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Color, Based on Color">Font Color <span class="ctu-pro-only">Pro</span></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" id="button-font-color" name="button-font-color" value="<?php echo $styledata[87]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-font-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Background Color, Based on Color">Background Color <span>Pro Only</span> </label>
+                                            <label for="button-font-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Background Color, Based on Color">Background Color <span class="ctu-pro-only">Pro</span></label>
                                             <div class="col-sm-6 nopadding">
-                                                <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="button-font-background" name="button-font-background" value="<?php echo $styledata[89]; ?>">
+                                                <input type="text" class="form-control iheu-vendor-color"  data-format="rgb" data-opacity="true"  id="button-font-background" name="button-font-background" value="<?php echo $styledata[89]; ?>">
                                             </div>
                                         </div>          
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-hover-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Hover Color, Based on Color">Hover Color <span>Pro Only</span> </label>
+                                            <label for="button-hover-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Hover Color, Based on Color">Hover Color <span class="ctu-pro-only">Pro</span></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" id="button-hover-color" name="button-hover-color" value="<?php echo $styledata[91]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="button-hover-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Hover background Color, Based on Color">Hover Background <span>Pro Only</span> </label>
+                                            <label for="button-hover-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Icon Hover background Color, Based on Color">Hover Background <span class="ctu-pro-only">Pro</span></label>
                                             <div class="col-sm-6 nopadding">
-                                                <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true"  id="button-hover-background" name="button-hover-background" value="<?php echo $styledata[93]; ?>">
+                                                <input type="text" class="form-control iheu-vendor-color"  data-format="rgb" data-opacity="true"  id="button-hover-background" name="button-hover-background" value="<?php echo $styledata[93]; ?>">
                                             </div>
                                         </div>
                                     </div>
@@ -342,7 +343,7 @@ $styledata = explode('|', $styledata);
                                 <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-2">
                                     <div class="iheu-admin-style-settings-div-css">
                                         <div class="form-group">
-                                            <label for="iheu-css">Add Your Custom CSS Code Here <span>Pro Only</span></label>
+                                            <label for="iheu-css">Add Your Custom CSS Code Here <span class="ctu-pro-only">Pro</span></label>
                                             <textarea class="form-control" rows="4" id="iheu-css" name="iheu-css"><?php echo$styledata[83]; ?></textarea>
                                         </div>
                                     </div>
@@ -380,11 +381,13 @@ $styledata = explode('|', $styledata);
                             Preview
                         </div>
                         <div class="iheb-style-settings-preview-heading-right">
-                            <input type="text" class="form-control iheu-vendor-color"  data-format="rgb" data-opacity="true"  id="iheb-preview-data-background" name="iheb-preview-data-background" value="rgba(255, 255, 255, 1)">
+                            <input type="text" class="form-control iheu-vendor-color"     id="iheb-preview-data-background" name="iheb-preview-data-background" value="rgba(255, 255, 255, 1)">
                         </div>
                     </div>
                     <div class="iheb-preview-data" id="iheb-preview-data">
-                       <?php iheu_ultimate_oxi_shortcode_function($styleid, 'admin');?>
+                        <?php
+                        iheu_ultimate_oxi_shortcode_function($styleid, 'admin')
+                        ?>
                     </div>
 
                 </div>
@@ -440,7 +443,7 @@ $styledata = explode('|', $styledata);
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
                         <div class="form-group">
-                            <label for="ctu-title">Hover Background Image <span>Pro Only</span></label>
+                            <label for="ctu-title">Hover Background Image <span class="ctu-pro-only">Pro Only</span></label>
                             <div class="col-xs-12-div">
                                 <div class="col-xs-8-div">
                                     <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
