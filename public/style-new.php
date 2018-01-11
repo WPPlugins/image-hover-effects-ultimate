@@ -108,6 +108,7 @@ $iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg'
 
 
 <div class="wrap">
+    <?php echo iheu_promote_free();?> 
     <div class="iheu-admin-wrapper">
         <h1>Select Style</h1>
         <p>Select Style from our Template list</p>

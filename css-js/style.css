@@ -588,33 +588,6 @@
 }
 
 
-.iheu-admin-wrapper-promote{
-    width: 100%;
-    float: left;
-    background-color: #191A1E;
-    border-radius: 5px;
-    padding: 20px 0;
-    color: #fff;
-    margin-bottom: 20px;
-}
-.iheu-admin-wrapper-promote .iheu-h1{
-    font-size: 35px;
-    line-height: 1.1;
-    margin-bottom: 20px;
-    text-align: center;
-}
-.iheu-admin-wrapper-promote a,.iheu-admin-wrapper-promote a:hover, .iheu-admin-wrapper-promote span{
-    color: #30c2f3;
-    text-decoration: none;
-}
-.iheu-admin-wrapper-promote p{
-    font-size: 20px;
-    text-align: center;
-}
-.iheu-admin-wrapper-promote .iheu-admin-wrapper-promote-rate p{
-
-    text-align: left;
-}
 
 .col-xs-support-ihewc{
     width: calc(33.33% - 20px);
@@ -651,4 +624,46 @@
     text-align: center;
     color: #737373;
     margin-bottom: 20px;
+}
+.oxilab-admin-notifications{
+    position: relative;
+    max-width: 1280px;
+    margin: 20px 0 1px;
+    padding: 20px 20px 0;
+    border: 1px solid #e5e5e5;
+    background-color: #fdfdfd;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+.oxilab-admin-notifications h3{
+    margin: -20px -20px 0;
+    padding: 1em;
+    border-bottom: 1px solid #ccc;
+    background-color: #fdfdfd;
+    font-size: 1.4em;
+}
+.oxilab-admin-notifications .dashicons-flag{
+    color: rgb(93, 35, 122);
+}
+.oxilab-admin-notifications-holder{
+    display: flex;
+}
+.oxilab-admin-notifications-holder p{
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 1em 0px;
+}
+.oxilab-admin-notifications-alert{
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 2px;
+    padding: 0px 12px;
+    border-left: 4px solid rgb(255, 255, 255);
+    background: rgb(255, 255, 255);
+    width: 100%;
+    border-left-color: rgb(93, 35, 122);
+}
+.oxilab-admin-notifications-alert a{
+    color: #dc128a;
+    text-decoration: underline;
+}
+.oxilab-pro-only{
+    color: red;
 }

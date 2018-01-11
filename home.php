@@ -13,6 +13,7 @@ if (!empty($_REQUEST['_wpnonce'])) {
 }
 ?>
 <div class="wrap">
+    <?php echo iheu_promote_free(); ?> 
     <h1> Image Hover Effects <a href="<?php echo admin_url("admin.php?page=image-hover-ultimate-new"); ?>" class="btn btn-primary"> Add New</a></h1>
     <div class="iheu-admin-wrapper table-responsive" style="margin-top: 20px; margin-bottom: 20px;">
         <table class="table table-hover widefat " style="background-color: #fff; border: 1px solid #ccc">

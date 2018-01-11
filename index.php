@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 7.6
+  Version: 8.0
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '7.6';
+$image_hover_ultimate_version = '8.0';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
 // the name of your product. This should match the download name in EDD exactly
@@ -121,6 +121,8 @@ function image_hover_ultimate_install() {
     dbDelta($sql2);
 
     add_option('image_hover_ultimate_version', $image_hover_ultimate_version);
+     $now = strtotime("now");
+    add_option('image_hover_ultimate_activation_date', $now);
     set_transient('_Iheu_image_hover_welcome_activation_redirect', true, 30);
 }
 
@@ -261,75 +263,6 @@ if (is_plugin_active('js_composer/js_composer.php')) {
 add_filter('widget_text', 'do_shortcode');
 include image_hover_ultimate_plugin_url . 'widget.php';
 
-function iheu_video_toturial() {
-    ?>
-    <div class="ihewc-admin-style-settings-div-css">
-        <div class="col-xs-12">                                           
-            <a href="https://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/" target="_blank">
-                <div class="col-xs-support-ihewc">
-                    <div class="ihewc-admin-support-icon">
-                        <i class="fa fa-file" aria-hidden="true"></i>
-                    </div>  
-                    <div class="ihewc-admin-support-heading">
-                        Read Our Docs
-                    </div> 
-                    <div class="ihewc-admin-support-info">
-                        Learn how to set up and using Image Hover Ultimate
-                    </div> 
-                </div>
-            </a>
-            <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate" target="_blank">
-                <div class="col-xs-support-ihewc">
-                    <div class="ihewc-admin-support-icon">
-                        <i class="fa fa-users" aria-hidden="true"></i>
-                    </div>  
-                    <div class="ihewc-admin-support-heading">
-                        Support
-                    </div> 
-                    <div class="ihewc-admin-support-info">
-                        Powered by WordPress.org, Issues resolved by Plugins Author.
-                    </div> 
-                </div>
-            </a>
-            <a href="https://www.youtube.com/watch?v=fUZ1SC0UAtY" target="_blank">
-                <div class="col-xs-support-ihewc">
-                    <div class="ihewc-admin-support-icon">
-                        <i class="fa fa-ticket" aria-hidden="true"></i>
-                    </div>  
-                    <div class="ihewc-admin-support-heading">
-                        Video Tutorial 
-                    </div> 
-                    <div class="ihewc-admin-support-info">
-                        Watch our Using Video Toturial in Youtube.
-                    </div> 
-                </div>
-            </a>
-        </div>
-    </div> 
-    <?php
-}
-
-function iheu_promote_free() {
-    ?>
-
-    <div class="iheu-admin-wrapper-promote">
-        <div class="col-lg-5 col-md-5 hidden-sm hidden-xs">
-            <div class="iheu-h1">Image Hover Effects  <span>Ultimate</div>
-            <p>If you have any difficulties in using the options, please follow the link to <a href="http://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/">Documentation</a> </p>
-        </div>
-        <div class="col-lg-4 col-md-4 col-sm-12 col-xm-12">
-            <p><a target="_blank" href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/" class="ctu-admin-wrapper-promote-botton"><i class="fa fa-cart-plus" aria-hidden="true"></i> Upgrade NOW </a> <br> Just click on "Upgrade NOW" to get Pro Version only $10.99.</p>
-        </div>
-        <div class="col-lg-3 col-md-3  hidden-sm hidden-xs iheu-admin-wrapper-promote-rate">
-            <p> <i class="fa fa-heart" aria-hidden="true"></i>  <a target="_blank" href="https://wordpress.org/support/plugin/image-hover-effects-ultimate/reviews/">Rate Us</a></p>
-            <p> <i class="fa fa-life-ring" aria-hidden="true"></i>  <a target="_blank" href="https://wordpress.org/support/plugin/image-hover-effects-ultimate/">Support Ticket</a></p>
-            <p> <i class="fa fa-envelope" aria-hidden="true"></i>  <a target="_blank" href="https://www.oxilab.org/contact-us/">Contact Oxilab</a></p>
-            <p> <i class="fa fa-youtube" aria-hidden="true"></i> <a target="_blank" href="https://youtu.be/fUZ1SC0UAtY">Video Tutorials</a></p>
-        </div>
-    </div>
-    <?php
-}
-
 // load our custom updater
 include( dirname(__FILE__) . '/Plugin_Updater.php' );
 
@@ -338,7 +271,7 @@ function image_hover_ultimate_plugin_updater() {
     // retrieve our license key from the DB
     // setup the updater
     $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
-        'version' => '7.6', // current version number
+        'version' => '8.0', // current version number
         'license' => $license_key, // license key (used get_option above to retrieve from DB)
         'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
         'author' => 'Biplob Adhikari', // author of this plugin
@@ -363,6 +296,12 @@ function image_hover_ultimate_license_page() {
     $status = get_option('image_hover_ultimate_license_status');
     ?>
     <div class="wrap">
+        <?php if ($status !== false && $status == 'valid') { ?>
+            <div class="updated">
+                <p>Thank you to Active our Plugins. Kindly wait 2-3 minute to get update notification if you using free or older version. Once you get notification please update.</p>
+            </div>
+        <?php }
+        ?>
         <h2><?php _e('Product License Activation'); ?></h2>
         <p>Activate your copy to get direct plugin updates and official support.</p>
         <form method="post" action="options.php">
@@ -435,6 +374,12 @@ function image_hover_ultimate_license_page() {
             // run a quick security check
             if (!check_admin_referer('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce'))
                 return; // get out if we didn't click the Activate button
+
+
+
+
+
+
 
 
 
@@ -559,6 +504,12 @@ function image_hover_ultimate_license_page() {
 
 
 
+
+
+
+
+
+
                 
 // retrieve the license from the database
             $license = trim(get_option('image_hover_ultimate_license_key'));
@@ -673,4 +624,124 @@ function image_hover_ultimate_license_page() {
     }
 
     add_action('admin_notices', 'image_hover_ultimate_admin_notices');
-    
+
+    function iheu_video_toturial() {
+        ?>
+        <div class="ihewc-admin-style-settings-div-css">
+            <div class="col-xs-12">                                           
+                <a href="https://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/" target="_blank">
+                    <div class="col-xs-support-ihewc">
+                        <div class="ihewc-admin-support-icon">
+                            <i class="fa fa-file" aria-hidden="true"></i>
+                        </div>  
+                        <div class="ihewc-admin-support-heading">
+                            Read Our Docs
+                        </div> 
+                        <div class="ihewc-admin-support-info">
+                            Learn how to set up and using Image Hover Ultimate
+                        </div> 
+                    </div>
+                </a>
+                <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate" target="_blank">
+                    <div class="col-xs-support-ihewc">
+                        <div class="ihewc-admin-support-icon">
+                            <i class="fa fa-users" aria-hidden="true"></i>
+                        </div>  
+                        <div class="ihewc-admin-support-heading">
+                            Support
+                        </div> 
+                        <div class="ihewc-admin-support-info">
+                            Powered by WordPress.org, Issues resolved by Plugins Author.
+                        </div> 
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=fUZ1SC0UAtY" target="_blank">
+                    <div class="col-xs-support-ihewc">
+                        <div class="ihewc-admin-support-icon">
+                            <i class="fa fa-ticket" aria-hidden="true"></i>
+                        </div>  
+                        <div class="ihewc-admin-support-heading">
+                            Video Tutorial 
+                        </div> 
+                        <div class="ihewc-admin-support-info">
+                            Watch our Using Video Toturial in Youtube.
+                        </div> 
+                    </div>
+                </a>
+            </div>
+        </div> 
+        <?php
+    }
+
+    function iheu_promote_free() {
+        ?>
+        <div class="oxilab-admin-notifications">
+            <h3>
+                <span class="dashicons dashicons-flag"></span> 
+                Notifications
+            </h3>
+            <p></p>
+            <div class="oxilab-admin-notifications-holder">
+                <div class="oxilab-admin-notifications-alert">
+                    <p>Thank you for using Image Hover Effects Ultimate – Captions Hover with Visual Composer. I Just wanted to see if you have any questions or concerns about my plugins. If you do, Please do not hesitate to <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post">file a bug report</a>. By the way, did you know we also have a <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/">Premium Version</a>? It offers lots of options with automatic update. It also comes with 16/5 personal support.</p>
+                    <p>Thanks Again!</p>
+                    <p></p>
+                </div>                        
+            </div>
+            <p></p>
+        </div> 
+        <p></p>
+        <?php
+    }
+     function image_hover_ultimate_check_installation_date() {
+        $nobug = "";
+        $nobug = get_option('image_hover_ultimate_nobug');
+        if ($nobug != 'already') {
+            $install_date = get_option('image_hover_ultimate_activation_date');
+            if (empty($install_date)) {
+                $now = strtotime("now");
+                add_option('image_hover_ultimate_activation_date', $now);
+            }
+            $past_date = strtotime('-7 days');
+            if ($past_date >= $install_date) {
+                add_action('admin_notices', 'image_hover_ultimate_display_admin_notice');
+            }
+        }
+    }
+
+    add_action('admin_init', 'image_hover_ultimate_check_installation_date');
+
+    function image_hover_ultimate_display_admin_notice() {
+
+        // Review URL - Change to the URL of your plugin on WordPress.org
+        $reviewurl = 'https://wordpress.org/plugins/image-hover-effects-ultimate/';
+
+        $nobugurl = get_admin_url() . '?image_hover_ultimate_nobug=later';
+        $nobugurl2 = get_admin_url() . '?image_hover_ultimate_nobug=already';
+
+        echo '<div class="updated">';
+        echo '<p></p>';
+
+        printf(__('<p>Hey, You’ve using <strong>Image Hover Effects Ultimate – Captions Hover with Visual Composer </strong> for more than 1 week – that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? Just to help us spread the word and boost our motivation.!
+                     </p>
+                    <p><a href=%s target="_blank"><strong>Ok, you deserve it</strong></a></p>
+                    <p><a href=%s><strong>Nope, maybe later</strong></a> </p>
+                    <p><a href=%s><strong>I already did</strong></a> </p>'), $reviewurl, $nobugurl, $nobugurl2);
+        echo '<p></p>';
+        echo "</div>";
+    }
+
+    function image_hover_ultimate_set_no_bug() {
+        $nobug = "";
+        if (isset($_GET['image_hover_ultimate_nobug'])) {
+            $nobug = esc_attr($_GET['image_hover_ultimate_nobug']);
+        }
+        if ('already' == $nobug) {
+            add_option('image_hover_ultimate_no_bug', 'already');
+        } elseif ('later' == $nobug) {
+            $now = strtotime("now");
+            update_option('image_hover_ultimate_activation_date', $now);
+        }
+    }
+
+    add_action('admin_init', 'image_hover_ultimate_set_no_bug');

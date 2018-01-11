@@ -117,7 +117,7 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hov
                             </div>
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
-                         <div class="form-group">
+                        <div class="form-group">
                             <label for="ctu-title">Hover Background Image <span class="ctu-pro-only">Pro Only</span></label>
                             <div class="col-xs-12-div">
                                 <div class="col-xs-8-div">
@@ -543,41 +543,51 @@ function iheu_item_admin_data($data) {
     <option value="image-ultimate-responsive-1"     <?php
     if ($data == 'image-ultimate-responsive-1') {
         echo 'selected';
-    };
+    }
     ?>>Single Item per Row</option>
     <option value="image-ultimate-responsive-2"     <?php
     if ($data == 'image-ultimate-responsive-2') {
         echo 'selected';
-    };
+    }
     ?>>2 Items per Row</option>
     <option value="image-ultimate-responsive-3"     <?php
     if ($data == 'image-ultimate-responsive-3') {
         echo 'selected';
-    };
+    }
     ?>>3 Items per Row</option>
     <option value="image-ultimate-responsive-4"     <?php
     if ($data == 'image-ultimate-responsive-4') {
         echo 'selected';
-    };
+    }
     ?>>4 Items per Row</option>
     <option value="image-ultimate-responsive-5"     <?php
     if ($data == 'image-ultimate-responsive-5') {
         echo 'selected';
-    };
+    }
     ?>>5 Items per Row</option>
     <option value="image-ultimate-responsive-6"     <?php
     if ($data == 'image-ultimate-responsive-6') {
         echo 'selected';
-    };
+    }
     ?>>6 Items per Row</option>
+    <option value="image-ultimate-responsive-7"     <?php
+    if ($data == 'image-ultimate-responsive-7') {
+        echo 'selected';
+    }
+    ?>>7 Items per Row</option>
+    <option value="image-ultimate-responsive-8"     <?php
+    if ($data == 'image-ultimate-responsive-8') {
+        echo 'selected';
+    }
+    ?>>8 Items per Row</option>
 
     <?php
 }
 
 function iheu_image_animation_admin_data($data) {
     ?>
-     <optgroup label="No Animation">
-     <option <?php
+    <optgroup label="No Animation">
+        <option <?php
         if ($data == '') {
             echo 'selected';
         }
@@ -824,7 +834,7 @@ function iheu_image_animation_admin_data($data) {
 
 function iheu_content_animation_admin_panel($contentanimation) {
     ?>
-      <option value="iheu-no-animation" <?php
+    <option value="iheu-no-animation" <?php
     if ($contentanimation == 'iheu-no-animation') {
         echo 'selected';
     }

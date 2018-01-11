@@ -116,6 +116,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
 
 
 <div class="wrap">
+    <?php echo iheu_promote_free(); ?> 
     <div class="iheu-admin-wrapper">
         <h1>Select Style</h1>
         <p>Select Style from our Template list</p>
@@ -2825,7 +2826,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                         </div>
                     </div>
                 </div>
-                 <div class="iheb-admin-style-select-panel margin">
+                <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
                         <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
@@ -3038,7 +3039,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                         </div>
                     </div>
                 </div>
-                 <div class="iheb-admin-style-select-panel">
+                <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
                         <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
@@ -3270,7 +3271,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                         </div>
                     </div>
                 </div>
-                  <div class="iheb-admin-style-select-panel margin">
+                <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
                         <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
@@ -3453,7 +3454,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                         </div>
                     </div>
                 </div>
-                 <div class="iheb-admin-style-select-panel">
+                <div class="iheb-admin-style-select-panel">
                     <div class="iheb-admin-style-select-panel-upper">
                         <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">
@@ -3633,7 +3634,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                         </div>
                     </div>
                 </div>
-                 <div class="iheb-admin-style-select-panel margin">
+                <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
                         <div class="image-ultimate-container"> 
                             <div class="image-ultimate-row">

@@ -80,6 +80,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
 </style>
 
 <div class="wrap">
+    <?php echo iheu_promote_free();?> 
     <div class="iheu-admin-wrapper">
         <h1>Select Style</h1>
         <p>Select Style from our Template list</p>

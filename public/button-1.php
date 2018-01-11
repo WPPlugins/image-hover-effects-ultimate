@@ -133,7 +133,7 @@ $styledata = $styledata['css'];
 $styledata = explode('|', $styledata);
 ?>
 <div class="wrap">
-       <?php echo iheu_promote_free();?> 
+    <?php echo iheu_promote_free(); ?> 
     <div class="iheu-admin-wrapper">
         <div class="iheu-admin-row">
             <div class="iheu-style-panel-left">
