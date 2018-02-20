@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 8.0
+  Version: 8.1
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '8.0';
+$image_hover_ultimate_version = '8.1';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
 // the name of your product. This should match the download name in EDD exactly
@@ -121,7 +121,7 @@ function image_hover_ultimate_install() {
     dbDelta($sql2);
 
     add_option('image_hover_ultimate_version', $image_hover_ultimate_version);
-     $now = strtotime("now");
+    $now = strtotime("now");
     add_option('image_hover_ultimate_activation_date', $now);
     set_transient('_Iheu_image_hover_welcome_activation_redirect', true, 30);
 }
@@ -271,7 +271,7 @@ function image_hover_ultimate_plugin_updater() {
     // retrieve our license key from the DB
     // setup the updater
     $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
-        'version' => '8.0', // current version number
+        'version' => '8.1', // current version number
         'license' => $license_key, // license key (used get_option above to retrieve from DB)
         'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
         'author' => 'Biplob Adhikari', // author of this plugin
@@ -374,6 +374,7 @@ function image_hover_ultimate_license_page() {
             // run a quick security check
             if (!check_admin_referer('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce'))
                 return; // get out if we didn't click the Activate button
+
 
 
 
@@ -495,6 +496,7 @@ function image_hover_ultimate_license_page() {
             // run a quick security check
             if (!check_admin_referer('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce'))
                 return; // get out if we didn't click the Activate button
+
 
 
 
@@ -683,7 +685,8 @@ function image_hover_ultimate_license_page() {
             <p></p>
             <div class="oxilab-admin-notifications-holder">
                 <div class="oxilab-admin-notifications-alert">
-                    <p>Thank you for using Image Hover Effects Ultimate – Captions Hover with Visual Composer. I Just wanted to see if you have any questions or concerns about my plugins. If you do, Please do not hesitate to <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post">file a bug report</a>. By the way, did you know we also have a <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/">Premium Version</a>? It offers lots of options with automatic update. It also comes with 16/5 personal support.</p>
+                    <p>Thank you for using Image Hover Effects Ultimate – Captions Hover with Visual Composer. I Just wanted to see if you have any questions or concerns about my plugins. If you do, Please do not hesitate to <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post">file a bug report</a>.</p>
+                    <p> By the way, did you know we also have a <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/">Premium Version</a>? It offers lots of options with automatic update. It also comes with 16/5 personal support.</p>
                     <p>Thanks Again!</p>
                     <p></p>
                 </div>                        
@@ -693,55 +696,28 @@ function image_hover_ultimate_license_page() {
         <p></p>
         <?php
     }
-     function image_hover_ultimate_check_installation_date() {
-        $nobug = "";
-        $nobug = get_option('image_hover_ultimate_nobug');
-        if ($nobug != 'already') {
-            $install_date = get_option('image_hover_ultimate_activation_date');
-            if (empty($install_date)) {
-                $now = strtotime("now");
-                add_option('image_hover_ultimate_activation_date', $now);
-            }
-            $past_date = strtotime('-7 days');
-            if ($past_date >= $install_date) {
-                add_action('admin_notices', 'image_hover_ultimate_display_admin_notice');
-            }
+
+    function image_hover_ultimate_check_installation_date() {
+        $status = get_option('image_hover_ultimate_license_status');
+        if ($status !== false && $status == 'valid') {
+            add_action('admin_notices', 'image_hover_ultimate_update_admin_notice');
         }
     }
 
     add_action('admin_init', 'image_hover_ultimate_check_installation_date');
 
-    function image_hover_ultimate_display_admin_notice() {
+    function image_hover_ultimate_update_admin_notice() {
 
-        // Review URL - Change to the URL of your plugin on WordPress.org
-        $reviewurl = 'https://wordpress.org/plugins/image-hover-effects-ultimate/';
-
-        $nobugurl = get_admin_url() . '?image_hover_ultimate_nobug=later';
-        $nobugurl2 = get_admin_url() . '?image_hover_ultimate_nobug=already';
-
+        // Review URL - Change to the URL of your plugin on WordPress.org      
+        $pluginpage = get_admin_url() . '/plugins.php';
+        $Oxilab = 'https://www.oxilab.org/contact-us/';
         echo '<div class="updated">';
         echo '<p></p>';
 
-        printf(__('<p>Hey, You’ve using <strong>Image Hover Effects Ultimate – Captions Hover with Visual Composer </strong> for more than 1 week – that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? Just to help us spread the word and boost our motivation.!
+        printf(__('<p>Hey, Thank you for using <strong>Image Hover Effects Ultimate - Captions Hover with Visual Composer </strong>! There are an Important update for You as our Premium Customer. Kindly Check Into Your <a href=%s><strong>Plugins Menu</strong></a>. If not get kindly wait 3-10 minute and check again hope you will get update notifiction. later any trouble to Update or anythings more kindly Contact via <a href=%s><strong>Oxilab Support</strong></a>.
                      </p>
-                    <p><a href=%s target="_blank"><strong>Ok, you deserve it</strong></a></p>
-                    <p><a href=%s><strong>Nope, maybe later</strong></a> </p>
-                    <p><a href=%s><strong>I already did</strong></a> </p>'), $reviewurl, $nobugurl, $nobugurl2);
+                    <p>Thank You</p>'), $pluginpage, $Oxilab);
         echo '<p></p>';
         echo "</div>";
     }
-
-    function image_hover_ultimate_set_no_bug() {
-        $nobug = "";
-        if (isset($_GET['image_hover_ultimate_nobug'])) {
-            $nobug = esc_attr($_GET['image_hover_ultimate_nobug']);
-        }
-        if ('already' == $nobug) {
-            add_option('image_hover_ultimate_no_bug', 'already');
-        } elseif ('later' == $nobug) {
-            $now = strtotime("now");
-            update_option('image_hover_ultimate_activation_date', $now);
-        }
-    }
-
-    add_action('admin_init', 'image_hover_ultimate_set_no_bug');
+    

@@ -3,8 +3,8 @@ Contributors: biplob018
 Donate link: https://www.oxilab.org
 Tags: responsive image effects, awesome css3 effects, awesome image effects,  css3 effects, effects, top image effects for wordpress,  hover effect. 
 Requires at least: 3.0.1
-Stable tag: 8.0
-Tested up to: 4.9.1
+Stable tag: 8.1
+Tested up to: 4.9.4
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -23,7 +23,7 @@ Image Hover Effects Ultimate - Captions Hover with Visual Composer is an impress
 Hover effect on the image is an important part of creating an attractive and professional looking webpage. With Image Hover Effects, you can reach your website an apex level of beautifulness. In the past, we had to rely on Javascript for getting those special images hover effect on our webpage. And that was complicated enough as firstly we had to been through complex Javascript coding which could be the scariest thing for some people. And secondly we had to hire an expensive developer for accomplishing this task. It was the biggest problem for non-programming person who wanted to develop their own site for the amateur usage or something like that, such as a personal blog or something that is not much professional, but essential. In those days they had to learn coding even though they didn’t want to, or they had to solve the coding stuff by hiring a programmer. For those reasons they had to face much complexities if they want to add a special hover effect, or add caption hover to their webpages. But now-a-days plugin like Image Hover Effect brings us the special convenience to add captions hover/image showcase items/image hover in WordPress site using shortcodes and custom post. 
 
 
-= Quick Links =
+=Quick Links=
 
 + [Demo (Features) ](https://www.oxilab.org/image-hover-effects-ultimate-demo "Demo (Features)")
 + [Demo 1(General Hover Effects) ](https://www.oxilab.org/image-hover-effects-ultimate-demo-general "Demo 1(General Hover Effects)")
@@ -37,7 +37,7 @@ Hover effect on the image is an important part of creating an attractive and pro
 Consider the comfort of developers we’ve lunched an advanced pure CSS3 based Image hover effect plugin named Image Hover Effect Ultimate. A non-coding person can easily develop his/her own site by using our plugin. We designer our image hover plugin very handy for all users. Everybody can add a beautiful image with amazing hover style to their web page by using our plugin. Image hover effect ultimate Wordpress plugin is fully responsive hover effect plugin with Visual Composer built into it. With this plugin a developer can easily add 60+ amazing image hover effects/caption hover (with pro version) without any scripting at all. Bring your images to live with some beautiful animation and transition hover effects with this awesome plugin. Image hover effect on your website it’s really attractive and very important part of your page. If you are looking for fast, easy caption hovers effect with simple and very beautiful, highly customizable design here is it. Caption hover where even newbie in WordPress will be able to create your first image effect with slide show and a carousel in a few minutes. And at the same time WordPress professional developers can get advanced tools and freedom of creativity. Just download this Image Hover Effect Ultimate plugin and you’ll not look for any other Hover Effect anymore!
 
 
-= Advantages of the Plugin =
+=Advantages of the Plugin=
 
 Image Hover Effects Ultimate – Captions Hover with Visual Composer is an impressive, lightweight, responsive hover effects plugin. We used modern and elegant CSS3 style to design the hover effects style and animations. Best use of this plugin is for image hover/caption hover/portfolio/gallery/image showcase items. In WordPress site using Shortcode and custom post make this image hover plugin more user-friendly and touch enable the feature. Image Hover Effects Ultimate a standard and intuitive WordPress Hover Effect plugin to create image effects, add carousel and a slider which have never been possible before with any free image hover plugins.
 
@@ -45,36 +45,36 @@ Image Hover Effects Ultimate – Captions Hover with Visual Composer is an impre
 
 Image Hover Effects Ultimate– Captions Hover with Visual Composer has every feature what you can expect from a free hover and slider plugin. It has a complete, easy-to-use hover effects editor with different layers with **Visual Composer** built in. Oxilab Developers make this plugin easier to **Visual Composer** Users by adding an awesome panel for **Visual Composer**. Just add Your Element in Visual Composer from **Image Hover Ultimate** Content bar menu. Besides Visual Composer, others page builder is also working With Short Codes.
 
-= Touch Enable Feature =
+=Touch Enable Feature=
 
 Image Hover Effect Ultimate can be enjoyed in any environment. Be it on a mobile, tablet or desktop no matter which device or screen size it is, our plugin will be responsive to that. We support Touch navigation on mobile browsers. Each design of Image Hover Effects Ultimateworks on any Touch Screen device very smoothly. You will find your image hover effects be very responsive on iPhone, Tabs, Android or and Smart Phone. So don’t be hesitated to publish your Hover Effects on each device you want.
 
-= SEO-friendly and best eCommerce solution =
+=SEO-friendly and best eCommerce solution=
 
 Using Image Hover Effect Ultimate WordPress Plugin a WordPress developer can easily create SEO-friendly image hover effect to individual image so that their customers simply reach to exactly the right product/item details right away. You can easily add links to your image hover to popular social media, such as Facebook, Twitter, Tumblr, Instagram, VK, Google Plus, the interest so on, so that your customers can help you to spread the word about your product! It is pretty cool, isn’t it? 
 
 We designed Image Hover Effect Ultimate plugin, including some exceptional features. Our plugin is much more effective when you use this for any eCommerce website. With Image Hover Effect Wordpress plugin, you can easily add an image hover item to each product page, so that your customers can see the full description about the products they’re browsing just by hovering over the image. It’s the most comprehensive solution for every eCommerce site!
 
-= Clone Image Settings =
+=Clone Image Settings=
 
 If you have multiple of images on the website this feature is really useful for you! Clone settings of one specific image effect to apply it to another image. So you can copy the styles of the source image to as many images as you need just by one click. It is a great convenience for them who need to add more images at once. They will no longer need to customize the image one by one. It is very time consuming and boring also. This clone image option you will find on the image hover list. We will discuss it in details later on.
 
-= Live Preview =
+=Live Preview=
 
 With our plugin we always develop Live Preview interface, so that users will find more comfortable and interest editing with our plugin. Image Hover Effects Ultimate– Captions Hover with Visual Composer also designed with a live preview interface. You can see your customization at the live page you editing the image. It will bring a great advantage for the editors.
 
-= Built for Developers =
+=Built for Developers=
 
 Image Hover Effects Ultimate– Captions Hover with Visual Composer was designed to be the most developer-friendly image hover plugin available for WordPress. It was also built on top of a solid extension framework, which means different functionality is separated out into different areas in the codebase. It also means the core plugin is lightweight, but still allowing for the most flexibility. This plugin is built in visual composer. With the visual composer page builder on it developers can find the easy way to work with the popular builder they used to. Visual composer is one of the popular and effective page builder within others. So visual composer's facility will bring our plugin more user-friendly and convenient to the developers.
 
-= Custom CSS =
+=Custom CSS=
 
 WordPress professional developers can get advanced tools and freedom of creativity with our plugin. They can use their custom styling within Image Hover Effects Ultimate– Captions Hover with Visual Composer WordPress plugin. Advanced developers can add their custom CSS in the plugin very easily. There’s a section we’ve left for this task.
 
 
-= Image Hover Key Features =
+=Image Hover Key Features=
 
-= Basic Features =
+=Basic Features=
 > + **Clone Hover Effects** With this plugin you can use the Clone option to copy the styles of the source image to as many images as you need just by one click.
 > + **Auto-resizing for thumbnails and images** Image Hover media manager allows you to make additional customization of the images, like: rotation, flip, crop, manual resize.
 > + **Implemented to avoid AJAX libs conflicts** All images hover effects’ code implemented in native WordPress style as result, our image hover effects don’t have any conflicts and work really stable.
@@ -91,7 +91,7 @@ WordPress professional developers can get advanced tools and freedom of creativi
 > + **Plugin Compatibility Settings** In Image hover effect ultimate settings you can customize the general image hover plugin settings to avoid conflicts with other plugins or WordPress theme.
 > + **Image Hover Cache** Incredible new super cache option makes your page with image hover effect load ten times faster than ever. This function use absolutely new model of the images load. When you enable caching for the more image item, it’s going to be much faster and effective to use our plugin. Your visitors will be really surprised by the speed of the page load.
 
-= Pro Only Features =
+=Pro Only Features=
 > + Customizable 150+ hover effects – Image hover effects Ultimate is working in cooperation with hover effect interface configuration options. You can easily change styles and colors of the hover animation elements. With those default styles you’ll find multiple effects on each.
 > + Fully responsive and Mobile enables – Image hover effects ultimate is very much responsive. This plugin implemented with advanced settings for different device's screen size.
 > + Build in color selector – With this plugin you can easily customize the color of any image, text, background image, or effect style.
@@ -116,7 +116,7 @@ WordPress professional developers can get advanced tools and freedom of creativi
 > + 24/7 Customer Support. 
 > + Support within 12 hours. 
 
-= Responsive & Beautiful =
+=Responsive & Beautiful=
 
 **Image Hover Effects Ultimate– Captions Hover with Visual Composer** is a very responsive image hover plugin what is really important for the website page rank, especially for the e-commerce. Image Hover Effects Ultimate– Captions Hover with Visual Composer work on mobile devices as stable part of your website interface. This plugin’s also fully responsive and mobile devices friendly. Image Hover Effects Ultimatemakes displaying your image hover a beautiful experience, by using amazing style effects and animation ranging from slicing and sliding to fading and folding. There simply is no better way to showcase your amazing work than to make the presentation of it looks just as beautiful as it were never before! With our plugin you can use Google fonts, change the size of the font, color, opacity, background, aligning and much more. Creating all this you will have the original Image Hover with pretty content on it.
 
@@ -137,7 +137,7 @@ Image Hover Effects Ultimate– Captions Hover with Visual Composer comes with 3
 **Hover Background Image** This is a special option we’ve developed at our newer version of Image Hover Effects Ultimate– Captions Hover with Visual Composer plugin. You can customize the background image for the image hover. It can be a different image or color preset. All you want to do with your image hover background here we left every control to you.
 
 
-= Most Powerful Features =
+=Most Powerful Features=
 
 Image Hover Effects Ultimate very professional image hover plugin. It has an amazing transition effects, sequence of the other images: Fade, Cross Fade, Slide, Slideshow, Slice, Blinds, 3D, 3D Horizontal, Horizontal, Vertical, Blocks and Shuffle. Over time, we will add new effects on our plugin by the update to update. Image Hover Effects Ultimategives to image unique look and beautiful design. Animation options allow adding different transition effects for the responsive image hover. Image Hover Effect will give a unique look to your photos, with its descriptions and titles which also has their own animation effects. Image Hover Effects Ultimate– Captions Hover with Visual Composer is very Powerful and Simple Image Hover Effect Creation WordPress Plugin. You can add hover effect to multiple images with unique customization in each, also you can insert some caption hover in your WordPress page. By using WordPress backend, you can create as much as you want and by using a short code, insert it into your posts and pages.
 
@@ -175,7 +175,7 @@ Tags: 3d, responsive, responsive image effects, awesome css3 effects, awesome im
 
 We’ve made it very simple and very easy to use. The installation process of this plugin is very easy. Those who are not even a regular user or even haven’t any prior experience can easily install our product on their WP dashboard. Nevertheless, for your convenience, we left an installation instruction over here: 
 
-> = Option 1 =
+> =Option 1=
 > + Download the plugin image-hover-effects-ultimate.zip from WordPress Plugin Directory.
 > + Unzip the zip file and extract the plugin folder named <strong>image-hover-effects-ultimate.zip
 > + Left that plugin folder into your wp-content/plugins folder.
@@ -183,7 +183,7 @@ We’ve made it very simple and very easy to use. The installation process of th
 > + Now you may see your plug-in listed under inactive plug-in tab.
 > + Click active to turn your wordpress plugin on.
 
-> = Option 2 =
+> =Option 2=
 > + Like the first option you have to download the zip file from download location.
 > + Unzip the zip file and extract the Image Hover Effects Ultimate plugin folder.
 > + Double click on the installable folder in order to get image-hover-effects-ultimate.zip.
@@ -193,7 +193,7 @@ We’ve made it very simple and very easy to use. The installation process of th
 
 Let us know if you need any help, just open a thread into Support Forum. Don’t be hesitated to inform us about any Bugs or Conflict. 
 
-= Product Activation License =
+=Product Activation License=
 
 On the Image Hover Effects Ultimate submenu, you’ll find a new option entitled “Product License”. Here you can Upgrade your free version plugin to Pro version. By submitting and activating the license key you’ll able to upgrade your plugin very easily from this option. Let’s see how to upgrade the plugin from Product License submenu.
 
@@ -228,12 +228,12 @@ After adding a style and upload an image for making hovered item you can generat
 > + Copy & Paste the Shortcode from the plugin.
 > + Click Publish.
 
-= Customizable =
+=Customizable=
 
 Your WordPress website represents you, your brand or your company. Image Hover Effects Ultimate allows you to create your plugin, exactly as you would like. You can customize the selection and settings of color, background, borders and edges, and more. The editing interface of General Effects contains four different customizing sections. There are general, heading, description and button text modification section. Let’s discuss more about the settings of those sections…
 
 
-= General Settings =
+=General Settings=
 > + **Image per Row** Here you can select the image number you want to show in a single row of the page. You can add highest 6 items per row. This will give you the extra convenience to work with multiple images on one page.
 > + **Image Radius** Image Radius allows you to customize the image type. You can get a rounded shape image by increasing the value. With 50% radius value you can get a circle image. And if you need a full square image customize that here.
 > + **Image Width & Height** You can customize the image width and height here.
@@ -249,7 +249,7 @@ Your WordPress website represents you, your brand or your company. Image Hover E
 > + **Inner Shadow Color** Give some color to your image inner shadow to make the shadow visible to the viewers.
 
 
-= Heading Setting =
+=Heading Setting=
 
 > + **Font Size** This option will help you to customize the font size of the content heading. You can customize the heading font size of the image hover with this option.
 > + **Font Color** You can choose a color for the font from the color picker in this option. 
@@ -259,7 +259,7 @@ Your WordPress website represents you, your brand or your company. Image Hover E
 > + **Padding Bottom** By generating the space between the heading content and underline you can decorate the heading much prettier.
 > + **Margin Bottom** This option is for creating the margin to having some space between heading text and description text. Like padding bottom this option is also a free option.
 
-= Description Settings =
+=Description Settings=
 
 > + **Font Size** This option will help you to customize the font size of the content description. You can customize the description font size of the image hover with this option. 
 > + **Font Color** You can choose a color for the description text from the color picker in this option. 
@@ -268,7 +268,7 @@ Your WordPress website represents you, your brand or your company. Image Hover E
 > + **Padding Bottom** By generating the space between the description content and bottom text you can decorate the image hover content section much prettier.
 
 
-= Button Text Settings =
+=Button Text Settings=
 
 > + **Font Size** This option will help you to customize the font size of the content button text. You can customize the button text font size of the image hover with this option. 
 > + **Font Color** You can choose a color for the button text from the color picker in this option. 
@@ -299,7 +299,7 @@ Yes, reacts and displays resizing images, videos, titles and descriptions for mo
 
 [iheu_ultimate_oxi id="1"] as demo for post. You can also add into page as shortcode for page.
 
-= Is Image Hover Effects Support Page Builder
+=Is Image Hover Effects Support Page Builder
 
 Yes, On Page Builder you Use shortcode for page builder. We also add extension for Visual Composer and SiteOrgin.
 
@@ -317,6 +317,10 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Changelog ==
+= 8.1 = 
+*Added more Effects 
+*Solved Animation bugs
+
 = 8.0 = 
 *Customize Responsive Data.
 
@@ -392,6 +396,9 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Upgrade Notice ==
+= 8.1 = 
+Added more Effects and Solved Animation bugs.
+
 = 8.0 =
 Added Responsive Data.
 
