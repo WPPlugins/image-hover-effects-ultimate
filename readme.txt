@@ -3,8 +3,8 @@ Contributors: biplob018
 Donate link: https://www.oxilab.org
 Tags: responsive image effects, awesome css3 effects, awesome image effects,  css3 effects, effects, top image effects for wordpress,  hover effect. 
 Requires at least: 3.0.1
-Stable tag: 8.1
-Tested up to: 4.9.4
+Stable tag: 8.2
+Tested up to: 4.9.6
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -128,7 +128,7 @@ This Image Hover Effect plugin comes with a few demo effects on its demo page, w
 
 Image Hover Effects Ultimate– Captions Hover with Visual Composer comes with 3 different effect style sections. You can insert your image on your website at very simple and flexible way by using our interactive and modern image hover effects ultimate plugins. It’s Fast to Configure and easy to use and has a bunch of setting and options to setup as per as you need. On our plugin main interface, it’s representing the three types of Effects supported by the plugin, where you can always extend the plugin functionality combining Effect type. The mentioned three types are General Effects, Square Effects and Button Effects. Let’s discuss each of these Image Effects types separately.
 
-**General Effects** Here with this effects type, you can add 29 different effects. Those are awesome hover effect with having a lot of customization options. With each effect, it’s containing up to 4 style layouts. You can customize them later, after adding image for getting the effects. Firstly, you can add title, description, icon, button, image animation, content animation with the effects on this “General Effects” type. Secondly, you can customize the type of image showing whether it’ll appear as Square or Circle as with these effects type we left the customization option with a bunch of modifying options. By using radius, you can control the image type and size. With the custom border radius elements, Pro version’s users of Image hover effect ultimate can create circular shapes and it’ll appear more often as design elements in their websites. Overall, you’ll have the full control of your image hover item when using the awesome Image Hover Effects Ultimate– Captions Hover with Visual Composer plugin.
+**General Effects** Here with this effects type, you can add 29 different effects. Those are awesome hover effect with having a lot of customization options. With each effect, it’s containing up to 4 style layouts. You can customize them later, after adding image for getting the effects. Firstly, you can add title, description, icon, button, image animation, content animation with the effects on this “General Effects�? type. Secondly, you can customize the type of image showing whether it’ll appear as Square or Circle as with these effects type we left the customization option with a bunch of modifying options. By using radius, you can control the image type and size. With the custom border radius elements, Pro version’s users of Image hover effect ultimate can create circular shapes and it’ll appear more often as design elements in their websites. Overall, you’ll have the full control of your image hover item when using the awesome Image Hover Effects Ultimate– Captions Hover with Visual Composer plugin.
 
 **Square Effects** Square Effects of image hover was designed for getting the square effects very easily. We let there a bunch of choice for your selection convenience. You can choose your preferred square effect from 21 different square effect types here. Each effect contains different layout that will add more diversity to your image/caption hover item. You can set the effect direction as you want with this effect. Moreover, you can customize the basic same tools that you’ve been probably used on another effect type at once. This is a great convenience as a developer who basically likes variations.
 
@@ -195,7 +195,7 @@ Let us know if you need any help, just open a thread into Support Forum. Don’t
 
 =Product Activation License=
 
-On the Image Hover Effects Ultimate submenu, you’ll find a new option entitled “Product License”. Here you can Upgrade your free version plugin to Pro version. By submitting and activating the license key you’ll able to upgrade your plugin very easily from this option. Let’s see how to upgrade the plugin from Product License submenu.
+On the Image Hover Effects Ultimate submenu, you’ll find a new option entitled “Product License�?. Here you can Upgrade your free version plugin to Pro version. By submitting and activating the license key you’ll able to upgrade your plugin very easily from this option. Let’s see how to upgrade the plugin from Product License submenu.
 
 Go to Product License submenu>> Enter the Product Key>> Click Save Changes button>> Now click on Activate license. That’s all! Now within few minutes you will get update notification to update your plugins. After Update you are able to access Pro features.
 
@@ -203,7 +203,7 @@ Go to Product License submenu>> Enter the Product Key>> Click Save Changes butto
 
 We make Image Hover Effect Ultimate WordPress plugin very user friendly so that users can use it without having any trouble, rather they will find interest in it. Creating hovers item on an image is very simple and intuitive here with Image Hover Effect Ultimate. Also, the admin area of Image hovers effect ultimate contains inline information that describes you the settings and possibilities that the Image hover effect ultimate plugin offers. In this part we’re going to give you some instruction on how to start adding hover item to Image hover effect. So, let’s start:
 
-> + Click the Image Hover Effects Ultimate submenu entry entitled “General Effects”. This will take you to the image hover effect creation and editing page.
+> + Click the Image Hover Effects Ultimate submenu entry entitled “General Effects�?. This will take you to the image hover effect creation and editing page.
 > + Now select a Style from our template list. 
 > + After selecting a style you’ll need to create a name of your selected style. Now click the Save button.
 > + Now click on Add New Items and upload a valid image. 
@@ -213,9 +213,9 @@ At this point you will see the Hover Modification Form with 6 Field
 > + First field: "Your Title" You can enter any title, the important thing to remember is that the item width and height are limited so please enter a short title. This is important to maintain the layout of the image wrapper.
 > + Second field: "Your Description" You can quickly insert the description in the description text area. It is important to enter a short description to maintain the layout of the image wrapper.
 > + Third field: "Enter URL" Chose a button URL in this field. EX: https://www.oxilab.org
-> + Forth Field: “Bottom Text” adds bottom text here.
+> + Forth Field: “Bottom Text�? adds bottom text here.
 > + Fifth Field: "Upload Image" to choose an image, the image can come from any source and be any size, you can also use images uploaded right from the post media Uploader. Just copy the URL of the image after you upload it.
-> + Sixth Field: “Hover Background Image” Here you can add an image for the hover background of the image.
+> + Sixth Field: “Hover Background Image�? Here you can add an image for the hover background of the image.
 
 **Note** Remember that you have to add a valid button URL (EX: http://google.com).
 
@@ -317,9 +317,14 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Changelog ==
+
+= 8.2 = 
+*Solved Some Responsive Data.
+*Add Mobile or Touch Device Behavior  
+
 = 8.1 = 
-*Added more Effects 
-*Solved Animation bugs
+*Add License Option.
+*User Capabilities 
 
 = 8.0 = 
 *Customize Responsive Data.
@@ -396,8 +401,13 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Upgrade Notice ==
+= 8.2 = 
+Solved Some Responsive Data.
+Add Mobile or Touch Device Behavior  
+
 = 8.1 = 
-Added more Effects and Solved Animation bugs.
+Add License Option.
+User Capabilities 
 
 = 8.0 =
 Added Responsive Data.

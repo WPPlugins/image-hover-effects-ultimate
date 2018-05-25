@@ -16,10 +16,7 @@ wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FI
 wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
 wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
 
-
-if (!current_user_can('edit_others_pages')) {
-    wp_die(__('You do not have sufficient permissions to access this page.'));
-}
+image_hover_ultimate_user_capabilities();
 if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
     $nonce = $_REQUEST['_wpnonce'];
     if (!wp_verify_nonce($nonce, 'iheunewdata')) {

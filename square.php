@@ -14,9 +14,8 @@ wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__))
 wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
 wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
 wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-if (!current_user_can('edit_others_pages')) {
-    wp_die(__('You do not have sufficient permissions to access this page.'));
-}
+wp_enqueue_style('Open+Sans', 'https://fonts.googleapis.com/css?family=Open+Sans');
+image_hover_ultimate_user_capabilities();
 if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
     $nonce = $_REQUEST['_wpnonce'];
     if (!wp_verify_nonce($nonce, 'iheunewdata')) {
@@ -112,9 +111,6 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
     }
 }
 ?>
-<link rel='stylesheet' id='iheu-google-font-css'  href='https://fonts.googleapis.com/css?family=Open+Sans%7COpen+Sans%7COpen+Sans&#038;ver=4.8' type='text/css' media='all' />
-
-
 <div class="wrap">
     <?php echo iheu_promote_free(); ?> 
     <div class="iheu-admin-wrapper">

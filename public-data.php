@@ -3,6 +3,10 @@
 function iheu_ultimate_oxi_shortcode_function($data, $userdata) {
     $id = (int) $data;
     global $wpdb;
+    $saved_roe = get_option('image_hover_ultimate_mobile_device_key');
+    if ($saved_roe != 'normal') {
+        wp_enqueue_script('iheu_touch', plugins_url('public/iheu_touch.js', __FILE__));
+    }
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
     $table_list = $wpdb->prefix . 'image_hover_ultimate_list';
     $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d ", $id), ARRAY_A);
@@ -257,5 +261,3 @@ function iheu_ultimate_oxi_shortcode_function($data, $userdata) {
         iheu_ultimate_oxi_shortcode_general30($id, $stylecss, $listdata, $userdata);
     }
 }
-
-

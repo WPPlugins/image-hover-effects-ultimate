@@ -1,9 +1,7 @@
 <?php
 if (!defined('ABSPATH'))
     exit;
-if (!current_user_can('edit_others_pages')) {
-    wp_die(__('You do not have sufficient permissions to access this page.'));
-}
+image_hover_ultimate_user_capabilities();
 $styleid = (int) $_GET['styleid'];
 global $wpdb;
 $table_list = $wpdb->prefix . 'image_hover_ultimate_list';

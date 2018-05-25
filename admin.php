@@ -7,7 +7,7 @@ if (!isset($_GET['styleid'])) {
     include image_hover_ultimate_plugin_url . 'public/style-new.php';
 }
 if (isset($_GET['styleid'])) {
-    $id = $_GET['styleid'];
+    $id = (int)$_GET['styleid'];
     global $wpdb;
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
     $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d ", $id), ARRAY_A);
@@ -22,6 +22,7 @@ function iheu_vendor_js_css($data) {
     wp_enqueue_style('iheu-vendor-bootstrap', plugins_url('css-js/bootstrap.min.css', __FILE__));
     wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
     wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
+    wp_enqueue_style('Open+Sans', 'https://fonts.googleapis.com/css?family=Open+Sans');    
     wp_enqueue_script('jQuery');
     if ($data == 'style') {
         wp_enqueue_script('ctu-vendor-minicolors-js', plugins_url('css-js/jquery.minicolors.min.js', __FILE__));
@@ -39,6 +40,7 @@ function iheu_media_scripts() {
 }
 
 function iheu_admin_style_panel_tab2($styleid) {
+  
     ?>
     <div class="iheu-style-panel-right">
         <div class="iheb-add-new-item-panel">
@@ -118,7 +120,7 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hov
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
                         <div class="form-group">
-                            <label for="ctu-title">Hover Background Image <span class="ctu-pro-only">Pro Only</span></label>
+                            <label for="ctu-title">Hover Background Image</label>
                             <div class="col-xs-12-div">
                                 <div class="col-xs-8-div">
                                     <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
@@ -133,7 +135,7 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hov
                     <div class="modal-footer">
                         <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">
                         <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-                        <?php wp_nonce_field("iheuitemdata") ?>
+    <?php wp_nonce_field("iheuitemdata") ?>
                         <input type="submit" class="btn btn-primary" id="item-submit" name="submit" value="submit">
                     </div>
                 </div>
@@ -543,42 +545,42 @@ function iheu_item_admin_data($data) {
     <option value="image-ultimate-responsive-1"     <?php
     if ($data == 'image-ultimate-responsive-1') {
         echo 'selected';
-    }
+    };
     ?>>Single Item per Row</option>
     <option value="image-ultimate-responsive-2"     <?php
     if ($data == 'image-ultimate-responsive-2') {
         echo 'selected';
-    }
+    };
     ?>>2 Items per Row</option>
     <option value="image-ultimate-responsive-3"     <?php
     if ($data == 'image-ultimate-responsive-3') {
         echo 'selected';
-    }
+    };
     ?>>3 Items per Row</option>
     <option value="image-ultimate-responsive-4"     <?php
     if ($data == 'image-ultimate-responsive-4') {
         echo 'selected';
-    }
+    };
     ?>>4 Items per Row</option>
     <option value="image-ultimate-responsive-5"     <?php
     if ($data == 'image-ultimate-responsive-5') {
         echo 'selected';
-    }
+    };
     ?>>5 Items per Row</option>
     <option value="image-ultimate-responsive-6"     <?php
     if ($data == 'image-ultimate-responsive-6') {
         echo 'selected';
-    }
+    };
     ?>>6 Items per Row</option>
     <option value="image-ultimate-responsive-7"     <?php
     if ($data == 'image-ultimate-responsive-7') {
         echo 'selected';
-    }
+    };
     ?>>7 Items per Row</option>
     <option value="image-ultimate-responsive-8"     <?php
     if ($data == 'image-ultimate-responsive-8') {
         echo 'selected';
-    }
+    };
     ?>>8 Items per Row</option>
 
     <?php

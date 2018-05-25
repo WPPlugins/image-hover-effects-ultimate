@@ -1,16 +1,3 @@
-jQuery('.image-ultimate-hover').on('touchstart', function (e) {
-    "use strict";
-    var link = jQuery(this);
-    if (link.hasClass("iheu-touch")) {
-        return true;
-    } else {
-        link.addClass("iheu-touch");
-        jQuery(".image-ultimate-hover").not(this).removeClass("iheu-touch");
-        e.preventDefault();
-        return false;
-    }
-});
-
 (function ($) {
 
     //custom scroll replacement to allow for interval-based 'polling'
@@ -71,7 +58,7 @@ jQuery('.image-ultimate-hover').on('touchstart', function (e) {
             $(collection).each(function (index, element) {
                 if ($(element).is('[data-av-animation]') && EnteringViewport($(element))) {
                     $(element).addClass('iheu-visible');
-                     $(element).removeClass('iheu-hidden');
+                    $(element).removeClass('iheu-hidden');
                     $(element).addClass($(element).attr('data-av-animation'));
                 }
             });
@@ -91,7 +78,5 @@ jQuery('.image-ultimate-hover').on('touchstart', function (e) {
 
 
 jQuery(document).ready(function () {
-    setTimeout(function () {       
-             jQuery('.image-ultimate-animation-js').AniView();
-       }, 500);
+    jQuery('.image-ultimate-animation-js').AniView();
 });

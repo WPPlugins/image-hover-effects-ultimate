@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 8.1
+  Version: 8.2
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '8.1';
+$image_hover_ultimate_version = '8.2.0';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
 // the name of your product. This should match the download name in EDD exactly
@@ -32,39 +32,51 @@ function iheu_ultimate_oxi_shortcode($atts) {
 add_action('admin_menu', 'image_hover_ultimate_menu');
 
 function image_hover_ultimate_menu() {
-    add_menu_page('Image Hover', 'Image Hover', 'manage_options', 'image-hover-ultimate', 'image_hover_ultimate_home');
-    add_submenu_page('image-hover-ultimate', 'Image Hover Ultimate', 'Image Hover', 'manage_options', 'image-hover-ultimate', 'image_hover_ultimate_home');
-    add_submenu_page('image-hover-ultimate', 'General Effects', 'General Effects', 'manage_options', 'image-hover-ultimate-new', 'image_hover_ultimate_new');
-    add_submenu_page('image-hover-ultimate', 'Square Effects', 'Square Effects', 'manage_options', 'image-hover-ultimate-square', 'image_hover_ultimate_square');
-    add_submenu_page('image-hover-ultimate', 'Button Effects', 'Button Effects', 'manage_options', 'image-hover-ultimate-button', 'image_hover_ultimate_button');
-    add_submenu_page('image-hover-ultimate', 'Product License', 'Product License', 'manage_options', IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE, 'image_hover_ultimate_license_page');
+    $user_role = get_option('image_hover_ultimate_user_role_key');
+    $role_object = get_role($user_role);
+    $first_key = '';
+    if (isset($role_object->capabilities) && is_array($role_object->capabilities)) {
+        reset($role_object->capabilities);
+        $first_key = key($role_object->capabilities);
+    } else {
+        $first_key = 'manage_options';
+    }
+    add_menu_page('Image Hover', 'Image Hover', $first_key, 'image-hover-ultimate', 'image_hover_ultimate_home');
+    add_submenu_page('image-hover-ultimate', 'Image Hover Ultimate', 'Image Hover', $first_key, 'image-hover-ultimate', 'image_hover_ultimate_home');
+    add_submenu_page('image-hover-ultimate', 'General Effects', 'General Effects', $first_key, 'image-hover-ultimate-new', 'image_hover_ultimate_new');
+    add_submenu_page('image-hover-ultimate', 'Square Effects', 'Square Effects', $first_key, 'image-hover-ultimate-square', 'image_hover_ultimate_square');
+    add_submenu_page('image-hover-ultimate', 'Button Effects', 'Button Effects', $first_key, 'image-hover-ultimate-button', 'image_hover_ultimate_button');
+    add_submenu_page('image-hover-ultimate', 'Settings', 'Settings', 'manage_options', IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE, 'image_hover_ultimate_license_page');
+}
+
+function image_hover_ultimate_user_capabilities() {
+    $user_role = get_option('image_hover_ultimate_user_role_key');
+    $role_object = get_role($user_role);
+    $first_key = '';
+    if (isset($role_object->capabilities) && is_array($role_object->capabilities)) {
+        reset($role_object->capabilities);
+        $first_key = key($role_object->capabilities);
+    } else {
+        $first_key = 'manage_options';
+    }
+    if (!current_user_can($first_key)) {
+        wp_die(__('You do not have sufficient permissions to access this page.'));
+    }
 }
 
 function image_hover_ultimate_home() {
-    if (!current_user_can('edit_others_pages')) {
-        wp_die(__('You do not have sufficient permissions to access this page.'));
-    }
     include image_hover_ultimate_plugin_url . 'home.php';
 }
 
 function image_hover_ultimate_new() {
-    if (!current_user_can('edit_others_pages')) {
-        wp_die(__('You do not have sufficient permissions to access this page.'));
-    }
     include image_hover_ultimate_plugin_url . 'admin.php';
 }
 
 function image_hover_ultimate_square() {
-    if (!current_user_can('edit_others_pages')) {
-        wp_die(__('You do not have sufficient permissions to access this page.'));
-    }
     include image_hover_ultimate_plugin_url . 'square.php';
 }
 
 function image_hover_ultimate_button() {
-    if (!current_user_can('edit_others_pages')) {
-        wp_die(__('You do not have sufficient permissions to access this page.'));
-    }
     include image_hover_ultimate_plugin_url . 'button.php';
 }
 
@@ -132,6 +144,7 @@ function Iheu_image_hover_welcome_do_activation_redirect() {
     if (!get_transient('_Iheu_image_hover_welcome_activation_redirect')) {
         return;
     }
+    delete_option('oxi_image_hover_ultimate_notifications');
     delete_transient('_Iheu_image_hover_welcome_activation_redirect');
     if (is_network_admin() || isset($_GET['activate-multi'])) {
         return;
@@ -271,7 +284,7 @@ function image_hover_ultimate_plugin_updater() {
     // retrieve our license key from the DB
     // setup the updater
     $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
-        'version' => '8.1', // current version number
+        'version' => '8.2', // current version number
         'license' => $license_key, // license key (used get_option above to retrieve from DB)
         'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
         'author' => 'Biplob Adhikari', // author of this plugin
@@ -294,6 +307,10 @@ if ($status == 'valid') {
 function image_hover_ultimate_license_page() {
     $license = get_option('image_hover_ultimate_license_key');
     $status = get_option('image_hover_ultimate_license_status');
+    global $wp_roles;
+    $roles = $wp_roles->get_names();
+    $saved_role = get_option('image_hover_ultimate_user_role_key');
+    $saved_roe = get_option('image_hover_ultimate_mobile_device_key');
     ?>
     <div class="wrap">
         <?php if ($status !== false && $status == 'valid') { ?>
@@ -302,24 +319,84 @@ function image_hover_ultimate_license_page() {
             </div>
         <?php }
         ?>
+        <h2><?php _e('User Role'); ?></h2>
+        <p>Select User Role Who Can Save Edit and Delete Image Hover Effects Ultimate Data.</p>
+        <form method="post" action="options.php">
+            <table class="form-table">
+                <?php settings_fields('image_hover_ultimate_user_role'); ?>
+                <tbody>
+                    <tr valign="top">
+                        <th scope="row" valign="top">
+                            <?php _e('Who Can Edit?'); ?>
+                        </th>
+                        <td>
+                            <select class="widefat" name="image_hover_ultimate_user_role_key">
+                                <?php foreach ($roles as $key => $role) { ?>
+                                    <option value="<?php echo $key; ?>" <?php selected($saved_role, $key); ?>><?php echo $role; ?></option>
+                                <?php } ?>
+                            </select>
+                        </td>
+                        <td>                           
+                            <label class="description" for="image_hover_ultimate_user_role"><?php _e('Select the Role who can manage Image Hover Effects Ultimate.'); ?>
+                                <a target="_blank" href="https://codex.wordpress.org/Roles_and_Capabilities#Capability_vs._Role_Table">Help</a></label>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <?php submit_button(); ?>
+        </form>
+        <br>
+        <br>
+        <br>
+        <h2><?php _e('Mobile or Touch Device Behaviour'); ?></h2>
+        <p>Select Mobile or Touch Device behaviour at Image Hover Effects Ultimate Data.</p>
+        <form method="post" action="options.php">
+            <table class="form-table">
+                <?php settings_fields('image_hover_ultimate_mobile_device'); ?>
+                <tbody>
+                    <tr valign="top">
+                        <th scope="row" valign="top">
+                            <?php _e('Select One'); ?>
+                        </th>
+                        <td>
+                            <select class="widefat" name="image_hover_ultimate_mobile_device_key">                               
+                                <option value="touch" <?php if ($saved_roe == 'touch') {
+                            echo 'selected';
+                        } ?>>Effects First and 2nd Tap to link Open</option>
+                                <option value="normal" <?php if ($saved_roe == 'normal') {
+                            echo 'selected';
+                        } ?>>Click and Open Link</option>
+                            </select>
+                        </td>
+                        <td>                           
+                            <label class="description" for="image_hover_ultimate_mobile_device"><?php _e('Select option as Effects first with second tap to open link or works normally as click to open link.'); ?></label>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    <?php submit_button(); ?>
+        </form>
+        <br>
+        <br>
+        <br>
         <h2><?php _e('Product License Activation'); ?></h2>
         <p>Activate your copy to get direct plugin updates and official support.</p>
         <form method="post" action="options.php">
 
-            <?php settings_fields('image_hover_ultimate_license'); ?>
+    <?php settings_fields('image_hover_ultimate_license'); ?>
 
             <table class="form-table">
                 <tbody>
                     <tr valign="top">
                         <th scope="row" valign="top">
-                            <?php _e('License Key'); ?>
+    <?php _e('License Key'); ?>
                         </th>
                         <td>
                             <input id="image_hover_ultimate_license_key" name="image_hover_ultimate_license_key" type="text" class="regular-text" value="<?php esc_attr_e($license); ?>" />
                             <label class="description" for="image_hover_ultimate_license_key"><?php _e('Enter your license key'); ?></label>
                         </td>
                     </tr>
-                    <?php if (!empty($license)) { ?>
+    <?php if (!empty($license)) { ?>
                         <tr valign="top">
                             <th scope="row" valign="top">
                                 <?php _e('Activate License'); ?>
@@ -334,17 +411,31 @@ function image_hover_ultimate_license_page() {
                                     wp_nonce_field('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce');
                                     ?>
                                     <input type="submit" class="button-secondary" name="image_hover_ultimate_license_activate" value="<?php _e('Activate License'); ?>"/>
-                                <?php } ?>
+        <?php } ?>
                             </td>
                         </tr>
-                    <?php } ?>
+    <?php } ?>
                 </tbody>
             </table>
-            <?php submit_button(); ?>
+        <?php submit_button(); ?>
 
         </form>
         <?php
     }
+
+    function image_hover_ultimate_mobile_device_option() {
+        // creates our settings in the options table
+        register_setting('image_hover_ultimate_mobile_device', 'image_hover_ultimate_mobile_device_key');
+    }
+
+    add_action('admin_init', 'image_hover_ultimate_mobile_device_option');
+
+    function image_hover_ultimate_user_role_option() {
+        // creates our settings in the options table
+        register_setting('image_hover_ultimate_user_role', 'image_hover_ultimate_user_role_key');
+    }
+
+    add_action('admin_init', 'image_hover_ultimate_user_role_option');
 
     function image_hover_ultimate_register_option() {
         // creates our settings in the options table
@@ -374,23 +465,6 @@ function image_hover_ultimate_license_page() {
             // run a quick security check
             if (!check_admin_referer('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce'))
                 return; // get out if we didn't click the Activate button
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                
 // retrieve the license from the database
             $license = trim(get_option('image_hover_ultimate_license_key'));
 
@@ -496,23 +570,6 @@ function image_hover_ultimate_license_page() {
             // run a quick security check
             if (!check_admin_referer('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce'))
                 return; // get out if we didn't click the Activate button
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                
 // retrieve the license from the database
             $license = trim(get_option('image_hover_ultimate_license_key'));
 
@@ -697,7 +754,34 @@ function image_hover_ultimate_license_page() {
         <?php
     }
 
+    function image_hover_ultimate_set_no_bug() {
+        $nobug = "";
+        if (isset($_GET['image_hover_ultimate_nobug'])) {
+            $nobug = esc_attr($_GET['image_hover_ultimate_nobug']);
+        }
+        if ('already' == $nobug) {
+            add_option('image_hover_ultimate_no_bug', $nobug);
+        } elseif ('later' == $nobug) {
+            $now = strtotime("now");
+            update_option('image_hover_ultimate_activation_date', $now);
+        }
+    }
+
+    add_action('admin_init', 'image_hover_ultimate_set_no_bug');
+
     function image_hover_ultimate_check_installation_date() {
+        $nobug = "";
+        $nobug = get_option('image_hover_ultimate_no_bug');
+        $past_date = strtotime('-7 days');
+        if ($nobug != 'already') {
+            $install_date = get_option('image_hover_ultimate_activation_date');
+            if (empty($install_date)) {
+                $now = strtotime("now");
+                add_option('image_hover_ultimate_activation_date', $now);
+            } elseif ($past_date >= $install_date) {
+                add_action('admin_notices', 'image_hover_ultimate_display_admin_notice');
+            }
+        }
         $status = get_option('image_hover_ultimate_license_status');
         if ($status !== false && $status == 'valid') {
             add_action('admin_notices', 'image_hover_ultimate_update_admin_notice');
@@ -705,6 +789,26 @@ function image_hover_ultimate_license_page() {
     }
 
     add_action('admin_init', 'image_hover_ultimate_check_installation_date');
+
+    function image_hover_ultimate_display_admin_notice() {
+
+        // Review URL - Change to the URL of your plugin on WordPress.org
+        $reviewurl = 'https://wordpress.org/plugins/image-hover-effects-ultimate/';
+
+        $nobugurl = get_admin_url() . '?image_hover_ultimate_nobug=later';
+        $nobugurl2 = get_admin_url() . '?image_hover_ultimate_nobug=already';
+
+        echo '<div class="updated">';
+        echo '<p></p>';
+
+        printf(__('<p>Hey, You’ve using <strong>Image Hover Effects Ultimate – Captions Hover with Visual Composer </strong> more than 1 week – that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? Just to help us spread the word and boost our motivation.!
+                     </p>
+                    <p><a href=%s target="_blank"><strong>Ok, you deserve it</strong></a></p>
+                    <p><a href=%s><strong>Nope, maybe later</strong></a> </p>
+                    <p><a href=%s><strong>I already did</strong></a> </p>'), $reviewurl, $nobugurl, $nobugurl2);
+        echo '<p></p>';
+        echo "</div>";
+    }
 
     function image_hover_ultimate_update_admin_notice() {
 
