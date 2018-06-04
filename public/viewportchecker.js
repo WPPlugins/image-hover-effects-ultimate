@@ -3,7 +3,7 @@
     //custom scroll replacement to allow for interval-based 'polling'
     //rather than checking on every pixel.
     var uniqueCntr = 0;
-    $.fn.scrolled = function (waitTime, fn) {
+    $.fn.oxiscrolled = function (waitTime, fn) {
         if (typeof waitTime === 'function') {
             fn = waitTime;
             waitTime = 200;
@@ -19,7 +19,7 @@
         });
     };
 
-    $.fn.AniView = function (options) {
+    $.fn.oxiAniView = function (options) {
 
         //some default settings. animateThreshold controls the trigger point
         //for animation and is subtracted from the bottom of the viewport.
@@ -34,7 +34,9 @@
         //cycle through each matched element and wrap it in a block/div
         //and then proceed to fade out the inner contents of each matched element
         $(collection).each(function (index, element) {
-            $(element).addClass('iheu-hidden');
+            if ($(collection).attr('orphita-animation') !== '') {
+                $(element).addClass('orphita-hidden');
+            }
         });
 
         /**
@@ -42,7 +44,7 @@
          *
          * @param HTMLDOMElement element the current element to check
          */
-        function EnteringViewport(element) {
+        function oxiEnteringViewport(element) {
             var elementTop = $(element).offset().top;
             var viewportBottom = $(window).scrollTop() + $(window).height();
             return (elementTop < (viewportBottom - settings.animateThreshold)) ? true : false;
@@ -54,29 +56,29 @@
          *
          * @param collection of elements to check
          */
-        function RenderElementsCurrentlyInViewport(collection) {
+        function oxiRenderElementsCurrentlyInViewport(collection) {
             $(collection).each(function (index, element) {
-                if ($(element).is('[data-av-animation]') && EnteringViewport($(element))) {
-                    $(element).addClass('iheu-visible');
-                    $(element).removeClass('iheu-hidden');
-                    $(element).addClass($(element).attr('data-av-animation'));
+                if ($(element).is('[orphita-animation]') && oxiEnteringViewport($(element))) {
+                    $(element).addClass('orphita-visible');
+                    $(element).removeClass('orphita-hidden');
+                    $(element).addClass($(element).attr('orphita-animation'));
                 }
             });
         }
 
         //on page load, render any elements that are currently/already in view
-        RenderElementsCurrentlyInViewport(collection);
+        oxiRenderElementsCurrentlyInViewport(collection);
 
-        //enable the scrolled event timer to watch for elements coming into the viewport
+        //enable the oxiscrolled event timer to watch for elements coming into the viewport
         //from the bottom. default polling time is 20 ms. This can be changed using
         //'scrollPollInterval' from the user visible options
-        $(window).scrolled(settings.scrollPollInterval, function () {
-            RenderElementsCurrentlyInViewport(collection);
+        $(window).oxiscrolled(settings.scrollPollInterval, function () {
+            oxiRenderElementsCurrentlyInViewport(collection);
         });
     };
 })(jQuery);
 
 
 jQuery(document).ready(function () {
-    jQuery('.image-ultimate-animation-js').AniView();
+    jQuery('.orphita-animation').oxiAniView();
 });

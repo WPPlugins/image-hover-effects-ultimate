@@ -229,6 +229,7 @@
     float: left;
     border: 1px solid #e5e5e5;
     margin-top: 10px;
+    margin-bottom: 10px;
 }
 .iheu-shortcode-heading{
     width: 100%;
@@ -607,12 +608,14 @@
     text-align: center;
     margin-bottom: 20px;
 }
-.col-xs-support-ihewc .ihewc-admin-support-icon .fa{
+.col-xs-support-ihewc .ihewc-admin-support-icon i{
     background: #598AA8;
     padding: 20px;
     border-radius: 40px;
     color: #fff;
     font-size: 28px;
+    width: 70px;
+    height: 70px;
 }
 .col-xs-support-ihewc .ihewc-admin-support-heading{
     font-size: 20px;
@@ -666,4 +669,69 @@
 }
 .oxilab-pro-only{
     color: red;
+}
+
+.orphita-add-new-item-panel{
+    width: 100%;
+    float: left;
+    border: 1px solid #e5e5e5;
+}
+.orphita-add-new-item-heading{
+    width: 100%;
+    float: left;   
+    font-size: 14px;
+    padding: 8px 12px;
+    margin: 0;
+    line-height: 1.4;
+    color: #23282d;
+    background-color: #fff;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e5e5;
+}
+.orphita-add-new-item{
+    width: 100%;
+    float: left;
+    padding: 30px;
+    text-align: center;
+    background-color: #fff;
+    color: #999999;
+    cursor: pointer;
+    transition:  all 0.2s linear;
+}
+.orphita-add-new-item span{
+    width: 100%;
+    float: left;
+    border:  4px dotted;
+    border-color: #999;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 30px  10px;
+}
+.orphita-add-new-item span i{
+    font-size: 100px;
+    display: block;
+    padding-bottom: 10px;
+}
+.orphita-add-new-item:hover{
+    background-color:#999999 ;
+    color: #fff;
+}
+.orphita-add-new-item:hover span{
+    border-color: #fff;
+}
+#orphita-drag-drop li{
+    text-align: left;
+    text-align: center;
+    cursor:  move;
+}
+#orphita-drag-drop li:hover{
+    background-color:  #eee;
+}
+#orphita-drag-drop li img{
+    max-width: 100px !important;
+    display: inline-block;
+}
+#orphita-drag-saving .fa{
+    font-size: 80px;
+    color:  #30c2f3;
 }

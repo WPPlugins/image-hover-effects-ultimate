@@ -6,6 +6,7 @@ $styleid = (int) $_GET['styleid'];
 global $wpdb;
 $table_list = $wpdb->prefix . 'image_hover_ultimate_list';
 $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
+$status = get_option('image_hover_ultimate_license_status');
 $title = '';
 $files = '';
 $link = '';
@@ -28,7 +29,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'submit') {
         $ihbotton = sanitize_text_field($_POST['iheu-bottom']);
         $ihlink = sanitize_text_field($_POST['iheu-link']);
         $ihimage = sanitize_text_field($_POST['iheu-image-upload-url']);
-        $ihhoverimage = '';
+         $ihhoverimage = $status == 'valid' ? sanitize_text_field($_POST['iheu-hover-image-upload-url']) : '';
         if ($_POST['item-id'] == '') {
             $wpdb->query($wpdb->prepare("INSERT INTO $table_list (title, files, buttom_text, link, image, hoverimage, styleid) VALUES ( %s, %s, %s, %s, %s, %s, %d)", array($ihtitle, $ihfiles, $ihbotton, $ihlink, $ihimage, $ihhoverimage, $styleid)));
         }
@@ -69,48 +70,62 @@ if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
     if (!wp_verify_nonce($nonce, 'iheueffectsstyle')) {
         die('You do not have sufficient permissions to access this page.');
     } else {
+        $bgcolor = $status == 'valid' ? sanitize_text_field($_POST['background-color']) : 'rgba(0, 146, 194, 1)';
+        $imageanimation = $status == 'valid' ? sanitize_text_field($_POST['image-animation']) : '';
+        $contentanimation = $status == 'valid' ? sanitize_text_field($_POST['content-animation']) : '';
+        $innershadow = $status == 'valid' ? sanitize_text_field($_POST['inner-shadow']) : '0';
+        $headingfontcolor = $status == 'valid' ? sanitize_hex_color($_POST['heading-font-color']) : '#FFF';
+        $headingfontfamilly = $status == 'valid' ? sanitize_text_field($_POST['heading-font-familly']) : 'Open+Sans';
+        $descfontcolor = $status == 'valid' ? sanitize_hex_color($_POST['desc-font-color']) : '#FFF';
+        $descfontfamilly = $status == 'valid' ? sanitize_text_field($_POST['desc-font-familly']) : 'Open+Sans';
+        $buttonfontcolor = $status == 'valid' ? sanitize_hex_color($_POST['bottom-font-color']) : '#FFF';
+        $buttonfontbackground = $status == 'valid' ? sanitize_text_field($_POST['bottom-font-background']) : 'rgba(126, 0, 158, 1)';
+        $buttonhovercolor = $status == 'valid' ? sanitize_hex_color($_POST['bottom-hover-color']) : '#7e009e';
+        $buttonfontfamily = $status == 'valid' ? sanitize_text_field($_POST['bottom-font-familly']) : 'Open+Sans';
+        $buttonhoverbackground = $status == 'valid' ? sanitize_text_field($_POST['bottom-hover-background']) : 'rgba(255, 255, 255, 1)';
+        $iheucss = $status == 'valid' ? sanitize_text_field($_POST['iheu-css']) : '';
         $data = 'iheu-item |' . sanitize_text_field($_POST['iheu-item']) . '|'
                 . 'image-radius ||'
                 . 'image-width |' . sanitize_text_field($_POST['image-width']) . '|'
                 . 'image-height |' . sanitize_text_field($_POST['image-height']) . '|'
                 . 'image-margin |' . sanitize_text_field($_POST['image-margin']) . '|'
                 . 'image-padding |' . sanitize_text_field($_POST['image-padding']) . '|'
-                . 'background-color |rgba(0, 146, 194, 1)|'
+                . 'background-color |'.$bgcolor.'|'
                 . 'content-alignment |' . sanitize_text_field($_POST['content-alignment']) . '|'
                 . 'open-in-new-tab |' . sanitize_text_field($_POST['open-in-new-tab']) . '|'
-                . 'image-animation ||'
+                . 'image-animation |'.$imageanimation.'|'
                 . 'animation-durations |' . sanitize_text_field($_POST['animation-durations']) . '|'
-                . 'content-animation ||'
-                . 'inner-shadow |0|'
-                . 'inner-shadow-color |' . sanitize_hex_color($_POST['inner-shadow-color']) . '|'
+                . 'content-animation |'.$contentanimation.'|'
+                . 'inner-shadow |'.$innershadow.'|'
+                . 'inner-shadow-color |' . sanitize_text_field($_POST['inner-shadow-color']) . '|'
                 . 'box-shadow ||'
                 . 'box-shadow-color ||'
                 . 'heading-font-size |' . sanitize_text_field($_POST['heading-font-size']) . '|'
-                . 'heading-font-color |#ffffff|'
-                . 'heading-font-familly |Open+Sans|'
+                . 'heading-font-color |'.$headingfontcolor.'|'
+                . 'heading-font-familly |'.$headingfontfamilly.'|'
                 . 'heading-font-weight |' . sanitize_text_field($_POST['heading-font-weight']) . '|'
                 . 'heading-underline |' . sanitize_text_field($_POST['heading-underline']) . '|'
                 . 'heading-padding-bottom ||'
                 . 'heading-margin-bottom |' . sanitize_text_field($_POST['heading-margin-bottom']) . '|'
                 . 'desc-font-size |' . sanitize_text_field($_POST['desc-font-size']) . '|'
-                . 'desc-font-color |#ffffff|'
-                . 'desc-font-familly |Open+Sans|'
+                . 'desc-font-color |'.$descfontcolor.'|'
+                . 'desc-font-familly |'.$descfontfamilly.'|'
                 . 'desc-font-weight |' . sanitize_text_field($_POST['desc-font-weight']) . '|'
                 . 'desc-padding-bottom |' . sanitize_text_field($_POST['desc-padding-bottom']) . '|'
                 . 'bottom-font-size |' . sanitize_text_field($_POST['bottom-font-size']) . '|'
-                . 'bottom-font-color |#ffffff|'
-                . 'bottom-font-background |rgba(126, 0, 158, 1)|'
-                . 'bottom-font-familly |Open+Sans|'
+                . 'bottom-font-color |'.$buttonfontcolor.'|'
+                . 'bottom-font-background |'.$buttonfontbackground.'|'
+                . 'bottom-font-familly |'.$buttonfontfamily.'|'
                 . 'bottom-font-weight |' . sanitize_text_field($_POST['bottom-font-weight']) . '|'
-                . 'bottom-hover-color |#7e009e|'
-                . 'bottom-hover-background |rgba(255, 255, 255, 1)|'
+                . 'bottom-hover-color |'.$buttonhovercolor.'|'
+                . 'bottom-hover-background |'.$buttonhoverbackground.'|'
                 . 'bottom-border-radius |' . sanitize_text_field($_POST['bottom-border-radius']) . '|'
                 . 'bottom-padding-top-bottom |' . sanitize_text_field($_POST['bottom-padding-top-bottom']) . '|'
                 . 'bottom-padding-left-right |' . sanitize_text_field($_POST['bottom-padding-left-right']) . '|'
                 . 'bottom-align |' . sanitize_text_field($_POST['bottom-align']) . '|'
                 . 'bottom-margin-left |' . sanitize_text_field($_POST['bottom-margin-left']) . '|'
                 . 'bottom-margin-right |' . sanitize_text_field($_POST['bottom-margin-right']) . '|'
-                . 'iheu-css ||'
+                . 'iheu-css |'.$iheucss.'|'
                 . 'heading-background-color ||'
                 . 'heading-padding |' . sanitize_text_field($_POST['heading-padding']) . '|'
                 . 'heading-margin-top |' . sanitize_text_field($_POST['heading-margin-top']) . '|'
@@ -124,10 +139,9 @@ $listdata = $wpdb->get_results($wpdb->prepare("SELECT * FROM $table_list WHERE s
 $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d ", $styleid), ARRAY_A);
 $styledata = $styledata['css'];
 $styledata = explode('|', $styledata);
-wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
 ?>
 <div class="wrap">
-<?php echo iheu_promote_free(); ?> 
+    <?php echo iheu_promote_free(); ?> 
     <div class="iheu-admin-wrapper">
         <div class="iheu-admin-row">
             <div class="iheu-style-panel-left">
@@ -159,10 +173,10 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                 <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-6">
                                     <div class="iheu-admin-style-settings-div-left">
                                         <div class="form-group row form-group-sm">
-                                            <label for="iheu-item" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize How mane Item You want to Show in a single Row ">Item Per Row </label>
+                                            <label for="iheu-item" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize How many Item You want to Show in a single Row ">Item Per Row </label>
                                             <div class="col-sm-6 nopadding">
                                                 <select class="form-control" id="iheu-item" name="iheu-item">
-<?php iheu_item_admin_data($styledata[1]); ?>
+                                                    <?php iheu_item_admin_data($styledata[1]); ?>
                                                 </select>
                                             </div>
                                         </div>
@@ -219,14 +233,14 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="background-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your image hover background Color, Based on Color">Background <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="background-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your image hover background Color, Based on Color">Background <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" data-format="rgb" data-opacity="true" id="background-color" name="background-color" value="<?php echo $styledata[13]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
                                             <label for="content-alignment" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize Your content Alignments ">Content Alignments </label>
-<?php iheu_content_alignment_admin_data($styledata[15]); ?>
+                                            <?php iheu_content_alignment_admin_data($styledata[15]); ?>
                                         </div>
                                     </div>
                                     <div class="iheu-admin-style-settings-div-right">
@@ -260,10 +274,10 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="image-animation" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Image Vewing Animaion">Image Animation <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="image-animation" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Image Vewing Animaion">Image Animation <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <select class="form-control" id="image-animation" name="image-animation">                                           
-<?php iheu_image_animation_admin_data($styledata[19]) ?>
+                                                    <?php iheu_image_animation_admin_data($styledata[19]) ?>
                                                 </select>
                                             </div>
                                         </div>
@@ -274,15 +288,15 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="content-animation" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Choose Your Text Animation">Content Animation <span class="ctu-pro-only">Pro</span> </label>
+                                            <label for="content-animation" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Choose Your Text Animation">Content Animation <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?> </label>
                                             <div class="col-sm-6 nopadding">
                                                 <select class="form-control" id="content-animation" name="content-animation">
-<?php iheu_content_animation_admin_panel($styledata[23]) ?>
+                                                    <?php iheu_content_animation_admin_panel($styledata[23]) ?>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="inner-shadow" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Inner Shadow is showing on Image inner, Doesn't want make it 0" >Inner Shadow <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="inner-shadow" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Inner Shadow is showing on Image inner, Doesn't want make it 0" >Inner Shadow <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="number" class="form-control"  min="0" max="100" step="1" id="inner-shadow" name="inner-shadow" value="<?php echo $styledata[25]; ?>">
                                             </div>
@@ -304,13 +318,13 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="heading-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Change The Title font Color">Font Color <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="heading-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Change The Title font Color">Font Color <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" id="heading-font-color" name="heading-font-color" value="<?php echo $styledata[35]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="heading-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Title Preferred font, Based on Google Font"> Font Family <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="heading-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Title Preferred font, Based on Google Font"> Font Family <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input class="cau-admin-font" type="text" name="heading-font-familly" id="heading-font-familly" value="<?php echo $styledata[37]; ?>">
                                             </div>
@@ -320,7 +334,7 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             <label for="heading-font-weight" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize Title Font Style">Font Weight</label>
                                             <div class="col-sm-6 nopadding">
                                                 <select class="form-control" id="heading-font-weight" name="heading-font-weight">
-<?php iheu_font_weight_admin_panel($styledata[39]) ?>
+                                                    <?php iheu_font_weight_admin_panel($styledata[39]) ?>
                                                 </select>
                                             </div>
                                         </div>
@@ -331,7 +345,7 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             <label class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Dow You Want Heading Underline?">Heading  Underline</label>
                                             <div class="col-sm-6">
                                                 <div class="btn-group" data-toggle="buttons">
-<?php iheu_headign_underline_admin_panel($styledata[41]); ?>
+                                                    <?php iheu_headign_underline_admin_panel($styledata[41]); ?>
                                                 </div>
                                             </div>
                                         </div>
@@ -365,13 +379,13 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="desc-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Description Color, Based on Color">Font Color <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="desc-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Description Color, Based on Color">Font Color <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" id="desc-font-color" name="desc-font-color" value="<?php echo $styledata[49]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="desc-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Description Preferred font, Based on Google Font"> Font Family <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="desc-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Description Preferred font, Based on Google Font"> Font Family <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input class="cau-admin-font" type="text" name="desc-font-familly" id="desc-font-familly" value="<?php echo $styledata[51]; ?>">
                                             </div>
@@ -381,7 +395,7 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             <label for="desc-font-weight" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize Description Font Style ">Font Weight </label>
                                             <div class="col-sm-6 nopadding">
                                                 <select class="form-control" id="desc-font-weight" name="desc-font-weight">
-<?php iheu_font_weight_admin_panel($styledata[53]); ?>
+                                                    <?php iheu_font_weight_admin_panel($styledata[53]); ?>
                                                 </select>
                                             </div>
                                         </div>
@@ -405,19 +419,19 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="bottom-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Button Color, Based on Color">Font Color <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="bottom-font-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Button Color, Based on Color">Font Color <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" id="bottom-font-color" name="bottom-font-color" value="<?php echo $styledata[59]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="bottom-font-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Button Background Color, Based on Color">Background Color <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="bottom-font-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Button Background Color, Based on Color">Background Color <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color"  data-format="rgb" data-opacity="true"  id="bottom-font-background" name="bottom-font-background" value="<?php echo $styledata[61]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="bottom-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Button Preferred font, Based on Google Font"> Font Family <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="bottom-font-familly" class="col-sm-6 col-form-label"  data-toggle="tooltip" data-placement="top" title="Choose Your Button Preferred font, Based on Google Font"> Font Family <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input class="cau-admin-font" type="text" name="bottom-font-familly" id="bottom-font-familly" value="<?php echo $styledata[63]; ?>">
                                             </div>
@@ -427,18 +441,18 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                             <label for="bottom-font-weight" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Customize Button Font Style ">Font Weight</label>
                                             <div class="col-sm-6 nopadding">
                                                 <select class="form-control" id="bottom-font-weight" name="bottom-font-weight">
-<?php iheu_font_weight_admin_panel($styledata[65]); ?>
+                                                    <?php iheu_font_weight_admin_panel($styledata[65]); ?>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="bottom-hover-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Button Hover Color, Based on Color">Hover Color <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="bottom-hover-color" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Button Hover Color, Based on Color">Hover Color <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color" id="bottom-hover-color" name="bottom-hover-color" value="<?php echo $styledata[67]; ?>">
                                             </div>
                                         </div>
                                         <div class="form-group row form-group-sm">
-                                            <label for="bottom-hover-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Buttom Hover Background Color, Based on Color">Hover Background <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="bottom-hover-background" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Set Your Buttom Hover Background Color, Based on Color">Hover Background <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <div class="col-sm-6 nopadding">
                                                 <input type="text" class="form-control iheu-vendor-color"  data-format="rgb" data-opacity="true"  id="bottom-hover-background" name="bottom-hover-background" value="<?php echo $styledata[69]; ?>">
                                             </div>
@@ -465,7 +479,7 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                         </div> 
                                         <div class="form-group row form-group-sm">
                                             <label for="bottom-align" class="col-sm-6 col-form-label" data-toggle="tooltip" data-placement="top" title="Change Button Align to make Accurate Position">Button Align</label>
-<?php iheu_button_left_admin_panel($styledata); ?>
+                                            <?php iheu_button_left_admin_panel($styledata); ?>
                                         </div>
                                         <div class="form-group row form-group-sm bottom-margin-left-js">
                                             <label for="bottom-margin-left" class="col-sm-6 control-label" data-toggle="tooltip" data-placement="top" title="Make Distance from left" >Margin Left</label>
@@ -485,13 +499,13 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                                 <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-2">
                                     <div class="iheu-admin-style-settings-div-css">
                                         <div class="form-group">
-                                            <label for="iheu-css">Add Your Custom CSS Code Here <span class="ctu-pro-only">Pro</span></label>
+                                            <label for="iheu-css">Add Your Custom CSS Code Here <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                                             <textarea class="form-control" rows="4" id="iheu-css" name="iheu-css"><?php echo$styledata[83]; ?></textarea>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="ctu-ulitate-style-3-tabs" id="ctu-ulitate-style-3-id-1">
-<?php echo iheu_video_toturial(); ?>
+                                    <?php echo iheu_video_toturial(); ?>
                                 </div>
                             </div> 
 
@@ -499,7 +513,7 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
 
                         <div class="iheu-style-setting-save">
                             <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-<?php wp_nonce_field("iheueffectsstyle") ?>
+                            <?php wp_nonce_field("iheueffectsstyle") ?>
                             <input type="submit" class="btn btn-primary" name="data-submit" value="Save">
                         </div>
                     </form>
@@ -531,14 +545,10 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                         iheu_ultimate_oxi_shortcode_function($styleid, 'admin')
                         ?>
                     </div>
-
                 </div>
-<?php iheu_jquery_file_pass($styleid); ?>
+                <?php iheu_jquery_file_pass($styleid); ?>
             </div>
-
-<?php iheu_admin_style_panel_tab2($styleid); ?>
-
-
+            <?php iheu_admin_style_panel_tab2($styleid, $listdata); ?>
         </div>
     </div>
     <div id="iheb-add-new-item-data" class="modal fade" role="dialog">
@@ -583,7 +593,7 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
                         <div class="form-group">
-                            <label for="ctu-title">Hover Background Image <span class="ctu-pro-only">Pro Only</span></label>
+                            <label for="ctu-title">Hover Background Image <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                             <div class="col-xs-12-div">
                                 <div class="col-xs-8-div">
                                     <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
@@ -598,14 +608,12 @@ wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' 
                     <div class="modal-footer">
                         <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">
                         <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-<?php wp_nonce_field("iheuitemdata") ?>
+                        <?php wp_nonce_field("iheuitemdata") ?>
                         <input type="submit" class="btn btn-primary" id="item-submit" name="submit" value="submit">
                     </div>
                 </div>
             </form>
-
         </div>
     </div>
-
 </div>
 

@@ -4,25 +4,26 @@ if (!defined('ABSPATH'))
 
 if (!isset($_GET['styleid'])) {
     iheu_vendor_js_css('new');
+    wp_enqueue_style('general-style', plugins_url('css-js/general-style.css', __FILE__));
     include image_hover_ultimate_plugin_url . 'public/style-new.php';
 }
 if (isset($_GET['styleid'])) {
-    $id = (int)$_GET['styleid'];
+    $id = $_GET['styleid'];
     global $wpdb;
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
     $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d ", $id), ARRAY_A);
-    include image_hover_ultimate_plugin_url . 'public/' . $styledata['style_name'] . '.php';
+    include image_hover_ultimate_plugin_url . 'public/' . $styledata['style_name'] . '.php';    
     iheu_vendor_js_css('style');
     iheu_media_scripts();
 }
 
 function iheu_vendor_js_css($data) {
+    wp_enqueue_style('Open+Sans', 'https://fonts.googleapis.com/css?family=Open+Sans');
     wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__));
     wp_enqueue_script('iheu-vendor-bootstrap-jss', plugins_url('css-js/bootstrap.min.js', __FILE__));
     wp_enqueue_style('iheu-vendor-bootstrap', plugins_url('css-js/bootstrap.min.css', __FILE__));
-    wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
+    wp_enqueue_style('font-awesome-5-0-13', plugins_url('css-js/font-awesome.min.css', __FILE__));
     wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('Open+Sans', 'https://fonts.googleapis.com/css?family=Open+Sans');    
     wp_enqueue_script('jQuery');
     if ($data == 'style') {
         wp_enqueue_script('ctu-vendor-minicolors-js', plugins_url('css-js/jquery.minicolors.min.js', __FILE__));
@@ -39,8 +40,7 @@ function iheu_media_scripts() {
     wp_enqueue_script('iheu_media_scripts');
 }
 
-function iheu_admin_style_panel_tab2($styleid) {
-  
+function iheu_admin_style_panel_tab2($styleid, $listdata) {
     ?>
     <div class="iheu-style-panel-right">
         <div class="iheb-add-new-item-panel">
@@ -72,11 +72,52 @@ function iheu_admin_style_panel_tab2($styleid) {
                 <p>Go on Visual Composer and get Our element on Content bar as Image Hover Ultimate</p>
             </div>
         </div>
+        <div class="orphita-add-new-item-panel">
+            <div class="orphita-add-new-item-heading">
+                Image Rearrange
+            </div>
+            <div class="orphita-add-new-item" id="orphita-drag-and-drop">
+                <span>
+                    <i class="fa fa-cogs"></i>
+                </span>
+
+            </div>
+        </div>
+        <div id="orphita-drag-and-drop-data" class="modal fade bd-example-modal-sm" role="dialog">
+            <div class="modal-dialog modal-sm">
+                <form id="orphita-drag-submit">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">Rearrange Image</h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="alert text-center" id="orphita-drag-saving">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                            <?php
+                            echo ' <ul class="list-group" id="orphita-drag-drop">';
+                            foreach ($listdata as $value) {
+                                echo '<li class="list-group-item" id ="' . $value['id'] . '"><img src="' . $value['image'] . '"  width="80"></li>';
+                            }
+                            echo '</ul>';
+                            ?>
+                        </div>
+                        <div class="modal-footer">    
+                            <input type="hidden" name="iheu-ajax-nonce" id="iheu-ajax-nonce" value="<?php echo wp_create_nonce("iheu_ajax_data"); ?>"/>
+                            <button type="button" id="orphita-drag-and-drop-data-close" class="btn btn-danger" data-dismiss="modal">Close</button>
+                            <input type="submit" id="orphita-drag-and-drop-data-submit" class="btn btn-primary" value="submit">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>   
     </div>
     <?php
 }
 
 function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hoverimage, $itemid) {
+    $status = get_option('image_hover_ultimate_license_status');
     ?>
     <div id="iheb-add-new-item-data" class="modal fade" role="dialog">
         <div class="modal-dialog">
@@ -120,7 +161,7 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hov
                             <small class="form-text text-muted">Add or Modify Your Image link.</small>
                         </div>
                         <div class="form-group">
-                            <label for="ctu-title">Hover Background Image</label>
+                            <label for="ctu-title">Hover Background Image <?php if ($status != 'valid') {   echo '<span class="ctu-pro-only">Pro Only</span>';  } ?></label>
                             <div class="col-xs-12-div">
                                 <div class="col-xs-8-div">
                                     <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
@@ -135,7 +176,7 @@ function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hov
                     <div class="modal-footer">
                         <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">
                         <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-    <?php wp_nonce_field("iheuitemdata") ?>
+                        <?php wp_nonce_field("iheuitemdata") ?>
                         <input type="submit" class="btn btn-primary" id="item-submit" name="submit" value="submit">
                     </div>
                 </div>

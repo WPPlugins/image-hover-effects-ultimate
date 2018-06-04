@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 8.2
+  Version: 8.3
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '8.2.0';
+$image_hover_ultimate_version = '8.3';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
 // the name of your product. This should match the download name in EDD exactly
@@ -70,15 +70,48 @@ function image_hover_ultimate_home() {
 
 function image_hover_ultimate_new() {
     include image_hover_ultimate_plugin_url . 'admin.php';
+    iheu_hover_drag_drop_ajax();
+    add_action('wp_print_scripts', 'iheu_hover_drag_drop_ajax');
 }
 
 function image_hover_ultimate_square() {
     include image_hover_ultimate_plugin_url . 'square.php';
+    iheu_hover_drag_drop_ajax();
+    add_action('wp_print_scripts', 'iheu_hover_drag_drop_ajax');
 }
 
 function image_hover_ultimate_button() {
     include image_hover_ultimate_plugin_url . 'button.php';
+    iheu_hover_drag_drop_ajax();
+    add_action('wp_print_scripts', 'iheu_hover_drag_drop_ajax');
 }
+
+function iheu_hover_drag_drop_ajax() {
+    wp_enqueue_script('image_hover_ultimate-drap-drop', plugins_url('css-js/image-hover-drag.js', __FILE__));
+    wp_localize_script('image_hover_ultimate-drap-drop', 'iheu_hover_drag_drop_ajax', array('ajaxurl' => admin_url('admin-ajax.php')));
+}
+
+function iheu_hover_admin_ajax_data() {
+    check_ajax_referer('iheu_ajax_data', 'security');
+    $list_order = sanitize_text_field($_POST['list_order']);
+    $list = explode(',', $list_order);
+    global $wpdb;
+    $table_list = $wpdb->prefix . 'image_hover_ultimate_list';
+    foreach ($list as $value) {
+        $data = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_list WHERE id = %d ", $value), ARRAY_A);
+        $wpdb->query($wpdb->prepare("INSERT INTO {$table_list} (styleid, title, files, buttom_text, link, image, hoverimage, data1, data1link, data2, data2link) VALUES (%d, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)", array($data['styleid'], $data['title'], $data['files'], $data['buttom_text'], $data['link'], $data['image'], $data['hoverimage'], $data['data1'], $data['data1link'], $data['data2'], $data['data2link'])));
+        $redirect_id = $wpdb->insert_id;
+        if ($redirect_id == 0) {
+            die();
+        }
+        if ($redirect_id != 0) {
+            $wpdb->query($wpdb->prepare("DELETE FROM $table_list WHERE id = %d", $value));
+        }
+    }
+    die();
+}
+
+add_action('wp_ajax_iheu_hover_admin_ajax_data', 'iheu_hover_admin_ajax_data');
 
 add_action('admin_head', 'add_image_hover_ultimate_icons_styles');
 
@@ -214,12 +247,14 @@ function iheu_image_hover_welcome_screen_remove_menus() {
 }
 
 function iheu_html_special_charecter($data) {
+    $data = html_entity_decode($data);
     $data = str_replace("\'", "'", $data);
     $data = str_replace('\"', '"', $data);
     return $data;
 }
 
 function iheu_font_familly_special_charecter($data) {
+    wp_enqueue_style('' . $data . '', 'https://fonts.googleapis.com/css?family=' . $data . '');
     $data = str_replace('+', ' ', $data);
     $data = explode(':', $data);
     $data = $data[0];
@@ -227,10 +262,7 @@ function iheu_font_familly_special_charecter($data) {
     return $data;
 }
 
-if (!function_exists('is_plugin_active')) {
-    include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
-}
-if (is_plugin_active('js_composer/js_composer.php')) {
+
     add_action('vc_before_init', 'iheu_oxi_VC_extension');
     add_shortcode('iheu_oxi_VC', 'iheu_oxi_VC_shortcode');
 
@@ -269,10 +301,6 @@ if (is_plugin_active('js_composer/js_composer.php')) {
         ));
     }
 
-}
-
-
-
 add_filter('widget_text', 'do_shortcode');
 include image_hover_ultimate_plugin_url . 'widget.php';
 
@@ -284,7 +312,7 @@ function image_hover_ultimate_plugin_updater() {
     // retrieve our license key from the DB
     // setup the updater
     $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
-        'version' => '8.2', // current version number
+        'version' => '8.3', // current version number
         'license' => $license_key, // license key (used get_option above to retrieve from DB)
         'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
         'author' => 'Biplob Adhikari', // author of this plugin
@@ -360,12 +388,16 @@ function image_hover_ultimate_license_page() {
                         </th>
                         <td>
                             <select class="widefat" name="image_hover_ultimate_mobile_device_key">                               
-                                <option value="touch" <?php if ($saved_roe == 'touch') {
-                            echo 'selected';
-                        } ?>>Effects First and 2nd Tap to link Open</option>
-                                <option value="normal" <?php if ($saved_roe == 'normal') {
-                            echo 'selected';
-                        } ?>>Click and Open Link</option>
+                                <option value="touch" <?php
+                                if ($saved_roe == 'touch') {
+                                    echo 'selected';
+                                }
+                                ?>>Effects First and 2nd Tap to link Open</option>
+                                <option value="normal" <?php
+                                if ($saved_roe == 'normal') {
+                                    echo 'selected';
+                                }
+                                ?>>Click and Open Link</option>
                             </select>
                         </td>
                         <td>                           
@@ -374,7 +406,7 @@ function image_hover_ultimate_license_page() {
                     </tr>
                 </tbody>
             </table>
-    <?php submit_button(); ?>
+            <?php submit_button(); ?>
         </form>
         <br>
         <br>
@@ -383,20 +415,20 @@ function image_hover_ultimate_license_page() {
         <p>Activate your copy to get direct plugin updates and official support.</p>
         <form method="post" action="options.php">
 
-    <?php settings_fields('image_hover_ultimate_license'); ?>
+            <?php settings_fields('image_hover_ultimate_license'); ?>
 
             <table class="form-table">
                 <tbody>
                     <tr valign="top">
                         <th scope="row" valign="top">
-    <?php _e('License Key'); ?>
+                            <?php _e('License Key'); ?>
                         </th>
                         <td>
                             <input id="image_hover_ultimate_license_key" name="image_hover_ultimate_license_key" type="text" class="regular-text" value="<?php esc_attr_e($license); ?>" />
                             <label class="description" for="image_hover_ultimate_license_key"><?php _e('Enter your license key'); ?></label>
                         </td>
                     </tr>
-    <?php if (!empty($license)) { ?>
+                    <?php if (!empty($license)) { ?>
                         <tr valign="top">
                             <th scope="row" valign="top">
                                 <?php _e('Activate License'); ?>
@@ -411,13 +443,13 @@ function image_hover_ultimate_license_page() {
                                     wp_nonce_field('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce');
                                     ?>
                                     <input type="submit" class="button-secondary" name="image_hover_ultimate_license_activate" value="<?php _e('Activate License'); ?>"/>
-        <?php } ?>
+                                <?php } ?>
                             </td>
                         </tr>
-    <?php } ?>
+                    <?php } ?>
                 </tbody>
             </table>
-        <?php submit_button(); ?>
+            <?php submit_button(); ?>
 
         </form>
         <?php
@@ -691,7 +723,7 @@ function image_hover_ultimate_license_page() {
                 <a href="https://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/" target="_blank">
                     <div class="col-xs-support-ihewc">
                         <div class="ihewc-admin-support-icon">
-                            <i class="fa fa-file" aria-hidden="true"></i>
+                            <i class="fas fa-ticket-alt" aria-hidden="true"></i>
                         </div>  
                         <div class="ihewc-admin-support-heading">
                             Read Our Docs
@@ -704,7 +736,7 @@ function image_hover_ultimate_license_page() {
                 <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate" target="_blank">
                     <div class="col-xs-support-ihewc">
                         <div class="ihewc-admin-support-icon">
-                            <i class="fa fa-users" aria-hidden="true"></i>
+                            <i class="fas fa-ticket-alt" aria-hidden="true"></i>
                         </div>  
                         <div class="ihewc-admin-support-heading">
                             Support
@@ -717,7 +749,7 @@ function image_hover_ultimate_license_page() {
                 <a href="https://www.youtube.com/watch?v=fUZ1SC0UAtY" target="_blank">
                     <div class="col-xs-support-ihewc">
                         <div class="ihewc-admin-support-icon">
-                            <i class="fa fa-ticket" aria-hidden="true"></i>
+                            <i class="fas fa-ticket-alt" aria-hidden="true"></i>
                         </div>  
                         <div class="ihewc-admin-support-heading">
                             Video Tutorial 
@@ -733,6 +765,7 @@ function image_hover_ultimate_license_page() {
     }
 
     function iheu_promote_free() {
+        $status = get_option('image_hover_ultimate_license_status');
         ?>
         <div class="oxilab-admin-notifications">
             <h3>
@@ -743,7 +776,13 @@ function image_hover_ultimate_license_page() {
             <div class="oxilab-admin-notifications-holder">
                 <div class="oxilab-admin-notifications-alert">
                     <p>Thank you for using Image Hover Effects Ultimate – Captions Hover with Visual Composer. I Just wanted to see if you have any questions or concerns about my plugins. If you do, Please do not hesitate to <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post">file a bug report</a>.</p>
-                    <p> By the way, did you know we also have a <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/">Premium Version</a>? It offers lots of options with automatic update. It also comes with 16/5 personal support.</p>
+                    <?php
+                    if ($status == 'valid') {
+                        echo '';
+                    } else {
+                        echo ' <p> By the way, did you know we also have a <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/">Premium Version</a>? It offers lots of options with automatic update. It also comes with 16/5 personal support.</p>';
+                    }
+                    ?>
                     <p>Thanks Again!</p>
                     <p></p>
                 </div>                        
@@ -782,10 +821,6 @@ function image_hover_ultimate_license_page() {
                 add_action('admin_notices', 'image_hover_ultimate_display_admin_notice');
             }
         }
-        $status = get_option('image_hover_ultimate_license_status');
-        if ($status !== false && $status == 'valid') {
-            add_action('admin_notices', 'image_hover_ultimate_update_admin_notice');
-        }
     }
 
     add_action('admin_init', 'image_hover_ultimate_check_installation_date');
@@ -806,21 +841,6 @@ function image_hover_ultimate_license_page() {
                     <p><a href=%s target="_blank"><strong>Ok, you deserve it</strong></a></p>
                     <p><a href=%s><strong>Nope, maybe later</strong></a> </p>
                     <p><a href=%s><strong>I already did</strong></a> </p>'), $reviewurl, $nobugurl, $nobugurl2);
-        echo '<p></p>';
-        echo "</div>";
-    }
-
-    function image_hover_ultimate_update_admin_notice() {
-
-        // Review URL - Change to the URL of your plugin on WordPress.org      
-        $pluginpage = get_admin_url() . '/plugins.php';
-        $Oxilab = 'https://www.oxilab.org/contact-us/';
-        echo '<div class="updated">';
-        echo '<p></p>';
-
-        printf(__('<p>Hey, Thank you for using <strong>Image Hover Effects Ultimate - Captions Hover with Visual Composer </strong>! There are an Important update for You as our Premium Customer. Kindly Check Into Your <a href=%s><strong>Plugins Menu</strong></a>. If not get kindly wait 3-10 minute and check again hope you will get update notifiction. later any trouble to Update or anythings more kindly Contact via <a href=%s><strong>Oxilab Support</strong></a>.
-                     </p>
-                    <p>Thank You</p>'), $pluginpage, $Oxilab);
         echo '<p></p>';
         echo "</div>";
     }

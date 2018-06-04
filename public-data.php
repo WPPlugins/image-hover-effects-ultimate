@@ -7,6 +7,8 @@ function iheu_ultimate_oxi_shortcode_function($data, $userdata) {
     if ($saved_roe != 'normal') {
         wp_enqueue_script('iheu_touch', plugins_url('public/iheu_touch.js', __FILE__));
     }
+    wp_enqueue_script('oxilab-animation-js', plugins_url('public/viewportchecker.js', __FILE__));
+    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
     $table_list = $wpdb->prefix . 'image_hover_ultimate_list';
     $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d ", $id), ARRAY_A);
@@ -259,5 +261,13 @@ function iheu_ultimate_oxi_shortcode_function($data, $userdata) {
     if ($styledata['style_name'] == 'general-30') {
         include_once image_hover_ultimate_plugin_url . 'general-data.php';
         iheu_ultimate_oxi_shortcode_general30($id, $stylecss, $listdata, $userdata);
+    }
+    if ($styledata['style_name'] == 'general-31') {
+        include_once image_hover_ultimate_plugin_url . 'general-data.php';
+        iheu_ultimate_oxi_shortcode_general31($id, $stylecss, $listdata, $userdata);
+    }
+    if ($styledata['style_name'] == 'general-32') {
+        include_once image_hover_ultimate_plugin_url . 'general-data.php';
+        iheu_ultimate_oxi_shortcode_general32($id, $stylecss, $listdata, $userdata);
     }
 }

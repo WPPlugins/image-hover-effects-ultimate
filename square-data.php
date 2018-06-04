@@ -1,11 +1,7 @@
 <?php
 
 function iheu_ultimate_oxi_shortcode_square21($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+      ?>
     <div class="image-ultimate-container image-ultimate-container-<?php echo $styleid; ?>"> 
         <div class="image-ultimate-row">
             <style>
@@ -186,8 +182,8 @@ function iheu_ultimate_oxi_shortcode_square21($styleid, $styledata, $listdata, $
                 $dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -280,11 +276,7 @@ function iheu_ultimate_oxi_shortcode_square21($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square20($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+  ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -443,8 +435,8 @@ function iheu_ultimate_oxi_shortcode_square20($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -539,11 +531,7 @@ function iheu_ultimate_oxi_shortcode_square20($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square19($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+ ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -705,8 +693,8 @@ function iheu_ultimate_oxi_shortcode_square19($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -800,11 +788,7 @@ function iheu_ultimate_oxi_shortcode_square19($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square18($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+   ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -1017,8 +1001,8 @@ function iheu_ultimate_oxi_shortcode_square18($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -1112,11 +1096,7 @@ function iheu_ultimate_oxi_shortcode_square18($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square17($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+  ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -1310,8 +1290,8 @@ function iheu_ultimate_oxi_shortcode_square17($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -1405,11 +1385,7 @@ function iheu_ultimate_oxi_shortcode_square17($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square16($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+   ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -1576,8 +1552,8 @@ function iheu_ultimate_oxi_shortcode_square16($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -1671,10 +1647,6 @@ function iheu_ultimate_oxi_shortcode_square16($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square1($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
     ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
@@ -1864,8 +1836,8 @@ function iheu_ultimate_oxi_shortcode_square1($styleid, $styledata, $listdata, $u
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -1956,16 +1928,10 @@ function iheu_ultimate_oxi_shortcode_square1($styleid, $styledata, $listdata, $u
 }
 
 function iheu_ultimate_oxi_shortcode_square2($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+  ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
-
             <style>
-
                 .image-ultimate-map-absulate{
                     position: absolute;
                     width: 100%;
@@ -2189,8 +2155,8 @@ function iheu_ultimate_oxi_shortcode_square2($styleid, $styledata, $listdata, $u
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -2282,11 +2248,7 @@ function iheu_ultimate_oxi_shortcode_square2($styleid, $styledata, $listdata, $u
 }
 
 function iheu_ultimate_oxi_shortcode_square3($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+  ?>
     <div class="iheb-preview-data" id="iheb-preview-data">
         <div class="image-ultimate-container"> 
             <div class="image-ultimate-row">
@@ -2585,8 +2547,8 @@ function iheu_ultimate_oxi_shortcode_square3($styleid, $styledata, $listdata, $u
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -2692,11 +2654,7 @@ function iheu_ultimate_oxi_shortcode_square3($styleid, $styledata, $listdata, $u
 }
 
 function iheu_ultimate_oxi_shortcode_square4($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+   ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -2902,8 +2860,8 @@ function iheu_ultimate_oxi_shortcode_square4($styleid, $styledata, $listdata, $u
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -2995,11 +2953,7 @@ function iheu_ultimate_oxi_shortcode_square4($styleid, $styledata, $listdata, $u
 }
 
 function iheu_ultimate_oxi_shortcode_square5($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+   ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -3187,8 +3141,8 @@ $backgoundimage = '';
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -3282,11 +3236,7 @@ $backgoundimage = '';
 }
 
 function iheu_ultimate_oxi_shortcode_square6($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+  ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
 
@@ -3533,8 +3483,8 @@ $backgoundimage = '';
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -3631,11 +3581,7 @@ $backgoundimage = '';
 }
 
 function iheu_ultimate_oxi_shortcode_square7($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+ ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
 
@@ -3884,8 +3830,8 @@ $backgoundimage = '';
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -3981,11 +3927,7 @@ $backgoundimage = '';
 }
 
 function iheu_ultimate_oxi_shortcode_square8($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+  ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
 
@@ -4287,8 +4229,8 @@ $backgoundimage = '';
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -4384,10 +4326,6 @@ $backgoundimage = '';
 }
 
 function iheu_ultimate_oxi_shortcode_square9($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
     ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
@@ -4643,8 +4581,8 @@ $backgoundimage = '';
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -4740,10 +4678,6 @@ $backgoundimage = '';
 }
 
 function iheu_ultimate_oxi_shortcode_square10($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
     ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
@@ -4990,8 +4924,8 @@ function iheu_ultimate_oxi_shortcode_square10($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -5082,11 +5016,7 @@ function iheu_ultimate_oxi_shortcode_square10($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square11($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+  ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
 
@@ -5344,8 +5274,8 @@ $backgoundimage = '';
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -5442,11 +5372,7 @@ $backgoundimage = '';
 }
 
 function iheu_ultimate_oxi_shortcode_square12($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+   ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -5691,8 +5617,8 @@ function iheu_ultimate_oxi_shortcode_square12($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -5784,11 +5710,7 @@ function iheu_ultimate_oxi_shortcode_square12($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square13($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+  ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
             <style>
@@ -6123,8 +6045,8 @@ function iheu_ultimate_oxi_shortcode_square13($styleid, $styledata, $listdata, $
                 $dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -6216,9 +6138,6 @@ function iheu_ultimate_oxi_shortcode_square13($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square14($styleid, $styledata, $listdata, $userdata) {
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
     ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
@@ -6495,8 +6414,8 @@ function iheu_ultimate_oxi_shortcode_square14($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';
@@ -6587,11 +6506,7 @@ function iheu_ultimate_oxi_shortcode_square14($styleid, $styledata, $listdata, $
 }
 
 function iheu_ultimate_oxi_shortcode_square15($styleid, $styledata, $listdata, $userdata) {
-
-    wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-    wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
-    wp_enqueue_style('iheu-google-font', 'https://fonts.googleapis.com/css?family=' . $styledata[37] . '|' . $styledata[51] . '|' . $styledata[63] . '');
-    ?>
+ ?>
     <div class="image-ultimate-container"> 
         <div class="image-ultimate-row">
 
@@ -6894,8 +6809,8 @@ function iheu_ultimate_oxi_shortcode_square15($styleid, $styledata, $listdata, $
                 $iheubuttontext = '';$dataavanimation = '';
                 $dataanimation = '';
                 if (!empty($styledata[19])) {
-                    $dataanimation = 'image-ultimate-animation-js';
-                    $dataavanimation = 'data-av-animation="'.$styledata[19].'"';
+                    $dataanimation = 'orphita-animation';
+                    $dataavanimation = 'orphita-animation="'.$styledata[19].'"';
                 }
                 if (!empty($value['hoverimage'])) {
                     $backgoundimage = 'style="background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;"';

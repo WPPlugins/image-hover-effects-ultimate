@@ -5,7 +5,7 @@ image_hover_ultimate_user_capabilities();
 wp_enqueue_script('iheu-vendor-bootstrap-jss', plugins_url('css-js/bootstrap.min.js', __FILE__));
 wp_enqueue_style('iheu-vendor-bootstrap', plugins_url('css-js/bootstrap.min.css', __FILE__));
 wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__));
-wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
+wp_enqueue_style('font-awesome-5-0-13', plugins_url('css-js/font-awesome.min.css', __FILE__));
 global $wpdb;
 if (!empty($_REQUEST['_wpnonce'])) {
     $nonce = $_REQUEST['_wpnonce'];
@@ -75,8 +75,8 @@ $data = $wpdb->get_results('SELECT * FROM ' . $wpdb->prefix . 'image_hover_ultim
                         <th style="width: 11%">ID</th>
                         <th style="width: 10%">Name</th>
                         <th style="width: 13%">Template</th>
-                        <th style="width: 52%">Shortcode</th>
-                        <th style="width: 15%">Edit Delete</th>
+                        <th style="width: 42%">Shortcode</th>
+                        <th style="width: 25%">Edit Delete</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -90,12 +90,12 @@ $data = $wpdb->get_results('SELECT * FROM ' . $wpdb->prefix . 'image_hover_ultim
                         echo '<td ><span>Shortcode <input type="text" onclick="this.setSelectionRange(0, this.value.length)" value="[iheu_ultimate_oxi id=&quot;' . $id . '&quot;]"></span>'
                         . '<span>Php Code <input type="text" onclick="this.setSelectionRange(0, this.value.length)" value="&lt;?php echo do_shortcode(&#039;[iheu_ultimate_oxi  id=&quot;' . $id . '&quot;]&#039;); ?&gt;"></span></td>';
                         echo '<td >
-                                   <button type="button" class="btn btn-success orphita-style-clone" title="Clone"  style="float:left" data-toggle="modal" data-target="#orphita-style-model" dataid="' . $id . '"><i class="fa fa-clone" aria-hidden="true"></i></button>
-                                    <a href="' . admin_url("admin.php?page=image-hover-ultimate-new&styleid=$id") . '"  title="Edit"  class="btn btn-info" style="float:left; margin-right: 5px; margin-left: 5px;"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
+                                   <button type="button" class="btn btn-success orphita-style-clone" title="Clone"  style="float:left" dataid="' . $id . '">Copy</button>
+                                    <a href="' . admin_url("admin.php?page=image-hover-ultimate-new&styleid=$id") . '"  title="Edit"  class="btn btn-info" style="float:left; margin-right: 5px; margin-left: 5px;">Edit</a>
                                     <form method="post" class="orphita-style-delete">
                                             ' . wp_nonce_field("image_hover_ultimate_home_delete") . '
                                             <input type="hidden" name="id" value="' . $id . '">
-                                            <button class="btn btn-danger" style="float:left"  title="Delete"  type="submit" value="delete" name="delete"><i class="fa fa-trash-o" aria-hidden="true"></i></button>  
+                                            <button class="btn btn-danger" style="float:left"  title="Delete"  type="submit" value="delete" name="delete">Delete</button>  
                                     </form>
                                    
                              </td>';
@@ -113,6 +113,7 @@ $data = $wpdb->get_results('SELECT * FROM ' . $wpdb->prefix . 'image_hover_ultim
         jQuery(".orphita-style-clone").on("click", function () {
             var dataid = jQuery(this).attr("dataid");
             jQuery("#image_hover_ultimate_id").val(dataid);
+            jQuery("#orphita-style-model").modal("show");
         });
         jQuery('.orphita-style-delete').submit(function () {
             var status = confirm("Do you Want to Delete?");
@@ -131,7 +132,7 @@ $data = $wpdb->get_results('SELECT * FROM ' . $wpdb->prefix . 'image_hover_ultim
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Flip Settings</h4>
+                    <h4 class="modal-title">Image Settings</h4>
                 </div>
                 <div class="modal-body">
                     <div class="form-group row form-group-sm">
