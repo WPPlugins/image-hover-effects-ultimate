@@ -1,7 +1,7 @@
 <?php
 
 function iheu_ultimate_oxi_icon_font_selector($data) {
-    wp_enqueue_style('font-awesome-5-0-13', plugins_url('css-js/font-awesome.min.css', __FILE__));
+    wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
     if (strpos($data, 'fa') !== false) {
         if (strpos($data, 'fab') !== false || strpos($data, 'fas') !== false || strpos($data, 'far') !== false || strpos($data, 'fal') !== false) {
             return '<i class="' . $data . '"></i>';
