@@ -1,12 +1,7 @@
 <?php
 if (!defined('ABSPATH'))
     exit;
-$iheuimage1 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/1.jpg';
-$iheuimage2 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/2.jpg';
-$iheuimage3 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/3.jpg';
-$iheuimage4 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/4.jpg';
-$iheuimage5 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/5.jpg';
-$iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg';
+image_hover_ultimate_user_capabilities();
 wp_enqueue_script('jQuery');
 wp_enqueue_style('Open+Sans', 'https://fonts.googleapis.com/css?family=Open+Sans');
 wp_enqueue_script('iheu-vendor-bootstrap-jss', plugins_url('css-js/bootstrap.min.js', __FILE__));
@@ -16,7 +11,13 @@ wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__))
 wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
 wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
 wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
-image_hover_ultimate_user_capabilities();
+$iheuimage1 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/1.jpg';
+$iheuimage2 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/2.jpg';
+$iheuimage3 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/3.jpg';
+$iheuimage4 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/4.jpg';
+$iheuimage5 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/5.jpg';
+$iheuimage6 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/6.jpg';
+
 if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
     if ($_POST['style'] == 'square-1') {
         $name = sanitize_text_field($_POST['style-name']);
@@ -143,12 +144,12 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
 }
 ?>
 <div class="wrap">
-<?php echo iheu_promote_free(); ?>
+    <?php echo iheu_promote_free(); ?>
     <div class="iheu-admin-wrapper">
-         <div class="iheu-admin-row">
-        <h1>Select Style</h1>
-        <p>Select Style from our Template list</p>
-        <div class="iheu-admin-new-row">           
+        <div class="iheu-admin-row">
+            <h1>Select Style</h1>
+            <p>Select Style from our Template list</p>
+            <div class="iheu-admin-new-row">           
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
                         <div class="image-ultimate-container"> 
@@ -199,7 +200,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 1 <span>Single Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 1);?>
+                            <?php echo iheudatainputid('square', 1); ?>
                         </div>
                     </div>
                 </div>
@@ -254,7 +255,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 2 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 2);?>
+                            <?php echo iheudatainputid('square', 2); ?>
                         </div>
                     </div>
                 </div>
@@ -314,7 +315,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Square Effects 3 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 3);?>
+                            <?php echo iheudatainputid('square', 3); ?>
                         </div>
                     </div>                    
                 </div>
@@ -368,7 +369,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 4 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 4);?>
+                            <?php echo iheudatainputid('square', 4); ?>
                         </div>
                     </div>
                 </div>
@@ -422,7 +423,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 5 <span>Single Effect</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 5);?>
+                            <?php echo iheudatainputid('square', 5); ?>
                         </div>
                     </div>
                 </div>
@@ -477,7 +478,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Square Effects 6 <span>2 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 6);?>
+                            <?php echo iheudatainputid('square', 6); ?>
                         </div>
                     </div>
                 </div>
@@ -531,7 +532,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 7 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('square', 7);?>
+                            <?php echo iheudatainputid('square', 7); ?>
                         </div>
                     </div>
                 </div>
@@ -585,7 +586,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Square Effects 8 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 8);?>
+                            <?php echo iheudatainputid('square', 8); ?>
                         </div>
                     </div>
                 </div>
@@ -640,7 +641,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 9 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 9);?>
+                            <?php echo iheudatainputid('square', 9); ?>
                         </div>
                     </div>
                 </div>
@@ -695,7 +696,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 10 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 10);?>
+                            <?php echo iheudatainputid('square', 10); ?>
                         </div>
                     </div>
                 </div>
@@ -752,7 +753,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Square Effects 11 <span>Single Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 11);?>
+                            <?php echo iheudatainputid('square', 11); ?>
                         </div>
                     </div>
                 </div>
@@ -808,7 +809,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 12 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 12);?>
+                            <?php echo iheudatainputid('square', 12); ?>
                         </div>
                     </div>
                 </div>
@@ -865,7 +866,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 13 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 13);?>
+                            <?php echo iheudatainputid('square', 13); ?>
                         </div>
                     </div>
                 </div>
@@ -921,7 +922,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Square Effects 14 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 14);?>
+                            <?php echo iheudatainputid('square', 14); ?>
                         </div>
                     </div>
                 </div>
@@ -977,7 +978,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 15 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 15);?>
+                            <?php echo iheudatainputid('square', 15); ?>
                         </div>
                     </div>
                 </div>
@@ -1013,7 +1014,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 16 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 16);?>
+                            <?php echo iheudatainputid('square', 16); ?>
                         </div>
                     </div>
                 </div>
@@ -1049,7 +1050,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 17 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 17);?>
+                            <?php echo iheudatainputid('square', 17); ?>
                         </div>
                     </div>
                 </div>
@@ -1085,7 +1086,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 18 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 18);?>
+                            <?php echo iheudatainputid('square', 18); ?>
                         </div>
                     </div>
                 </div>
@@ -1121,7 +1122,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 19 <span>Single Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 19);?>
+                            <?php echo iheudatainputid('square', 19); ?>
                         </div>
                     </div>
                 </div>
@@ -1157,7 +1158,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 20 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 20);?>
+                            <?php echo iheudatainputid('square', 20); ?>
                         </div>
                     </div>
                 </div>
@@ -1193,7 +1194,7 @@ if (isset($_POST['submit']) && isset($_POST['submit']) == 'Save') {
                             Style 21 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('square', 21);?>
+                            <?php echo iheudatainputid('square', 21); ?>
                         </div>
                     </div>
 

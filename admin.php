@@ -14,7 +14,6 @@ if (isset($_GET['styleid'])) {
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
     $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d ", $id), ARRAY_A);
     include image_hover_ultimate_plugin_url . 'public/' . $styledata['style_name'] . '.php';
-    
     iheu_media_scripts();
 }
 
@@ -492,21 +491,21 @@ function iheu_button_left_admin_panel($styledata) {
     <div class="col-sm-6 nopadding">
         <select class="form-control" id="bottom-align" name="bottom-align">
             <option value="float: left;"     <?php
-    $bottomalign = $styledata[77];
-    if ($bottomalign == 'float: left;') {
-        echo 'selected';
-    };
-    ?>>Left</option>
+            $bottomalign = $styledata[77];
+            if ($bottomalign == 'float: left;') {
+                echo 'selected';
+            };
+            ?>>Left</option>
             <option value="margin: 0 auto;"     <?php
-        if ($bottomalign == 'margin: 0 auto;') {
-            echo 'selected';
-        };
-    ?>>Center</option>
+            if ($bottomalign == 'margin: 0 auto;') {
+                echo 'selected';
+            };
+            ?>>Center</option>
             <option value="float: right;"     <?php
-        if ($bottomalign == 'float: right;') {
-            echo 'selected';
-        };
-    ?>>Right</option>
+            if ($bottomalign == 'float: right;') {
+                echo 'selected';
+            };
+            ?>>Right</option>
         </select>
     </div>
     <?php
@@ -521,10 +520,10 @@ function iheu_headign_underline_admin_panel($data) {
     }
     ?>">
         <input type="radio" name="heading-underline" id="heading-underline-yes" autocomplete="off"  value="yes" <?php
-    if ($data == 'yes') {
-        echo 'checked';
-    }
-    ?>> Yes
+        if ($data == 'yes') {
+            echo 'checked';
+        }
+        ?>> Yes
     </label>
     <label class="btn btn-info <?php
     if ($data == 'no') {
@@ -532,10 +531,10 @@ function iheu_headign_underline_admin_panel($data) {
     }
     ?>">
         <input type="radio" name="heading-underline" id="heading-underline-no" autocomplete="off" value="no" <?php
-    if ($data == 'no') {
-        echo 'checked';
-    }
-    ?>> No
+        if ($data == 'no') {
+            echo 'checked';
+        }
+        ?>> No
     </label>
 
     <?php
@@ -547,50 +546,50 @@ function iheu_content_alignment_admin_data($data) {
     <div class="col-sm-6 nopadding">
         <select class="form-control" id="content-alignment" name="content-alignment">
             <option <?php
-    if ($data == 'vertical-align: top;text-align: left;') {
-        echo 'selected';
-    }
-    ?> value="vertical-align: top;text-align: left;">Top Left</option>
+            if ($data == 'vertical-align: top;text-align: left;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: top;text-align: left;">Top Left</option>
             <option <?php
-        if ($data == 'vertical-align: top;text-align: center;') {
-            echo 'selected';
-        }
-    ?> value="vertical-align: top;text-align: center;">Top Center</option>
+            if ($data == 'vertical-align: top;text-align: center;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: top;text-align: center;">Top Center</option>
             <option <?php
-        if ($data == 'vertical-align: top;text-align: right;') {
-            echo 'selected';
-        }
-    ?> value="vertical-align: top;text-align: right;">Top Right</option>
+            if ($data == 'vertical-align: top;text-align: right;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: top;text-align: right;">Top Right</option>
             <option <?php
-        if ($data == 'vertical-align: middle;text-align: left;') {
-            echo 'selected';
-        }
-    ?> value="vertical-align: middle;text-align: left;">Middle Left</option>
+            if ($data == 'vertical-align: middle;text-align: left;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: middle;text-align: left;">Middle Left</option>
             <option <?php
-        if ($data == 'vertical-align: middle;text-align: center;') {
-            echo 'selected';
-        }
-    ?> value="vertical-align: middle;text-align: center;">Middle Center</option>
+            if ($data == 'vertical-align: middle;text-align: center;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: middle;text-align: center;">Middle Center</option>
             <option <?php
-        if ($data == 'vertical-align: middle;text-align: right;') {
-            echo 'selected';
-        }
-    ?> value="vertical-align: middle;text-align: right;">Middle Right</option>
+            if ($data == 'vertical-align: middle;text-align: right;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: middle;text-align: right;">Middle Right</option>
             <option <?php
-        if ($data == 'vertical-align: bottom;text-align: left;') {
-            echo 'selected';
-        }
-    ?> value="vertical-align: bottom;text-align: left;">Bottom Left</option>
+            if ($data == 'vertical-align: bottom;text-align: left;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: bottom;text-align: left;">Bottom Left</option>
             <option <?php
-        if ($data == 'vertical-align: bottom;text-align: center;') {
-            echo 'selected';
-        }
-    ?> value="vertical-align: bottom;text-align: center;">Bottom Center</option>
+            if ($data == 'vertical-align: bottom;text-align: center;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: bottom;text-align: center;">Bottom Center</option>
             <option <?php
-        if ($data == 'vertical-align: bottom;text-align: right;') {
-            echo 'selected';
-        }
-    ?> value="vertical-align: bottom;text-align: right;">Bottom Right</option>
+            if ($data == 'vertical-align: bottom;text-align: right;') {
+                echo 'selected';
+            }
+            ?> value="vertical-align: bottom;text-align: right;">Bottom Right</option>
         </select>
     </div>
     <?php
@@ -646,245 +645,245 @@ function iheu_image_animation_admin_data($data) {
     ?>
     <optgroup label="No Animation">
         <option <?php
-    if ($data == '') {
-        echo 'selected';
-    }
-    ?> value="">No Animation</option>
+        if ($data == '') {
+            echo 'selected';
+        }
+        ?> value="">No Animation</option>
     <optgroup label="Attention Seekers">
         <option <?php
-    if ($data == 'bounce') {
-        echo 'selected';
-    }
-    ?> value="bounce">bounce</option>
+        if ($data == 'bounce') {
+            echo 'selected';
+        }
+        ?> value="bounce">bounce</option>
         <option <?php
-    if ($data == 'flash') {
-        echo 'selected';
-    }
-    ?> value="flash">flash</option>
+        if ($data == 'flash') {
+            echo 'selected';
+        }
+        ?> value="flash">flash</option>
         <option <?php
-    if ($data == 'pulse') {
-        echo 'selected';
-    }
-    ?> value="pulse">pulse</option>
+        if ($data == 'pulse') {
+            echo 'selected';
+        }
+        ?> value="pulse">pulse</option>
         <option <?php
-    if ($data == 'rubberBand') {
-        echo 'selected';
-    }
-    ?> value="rubberBand">rubberBand</option>
+        if ($data == 'rubberBand') {
+            echo 'selected';
+        }
+        ?> value="rubberBand">rubberBand</option>
         <option <?php
-    if ($data == 'shake') {
-        echo 'selected';
-    }
-    ?> value="shake">shake</option>
+        if ($data == 'shake') {
+            echo 'selected';
+        }
+        ?> value="shake">shake</option>
         <option <?php
-    if ($data == 'swing') {
-        echo 'selected';
-    }
-    ?> value="swing">swing</option>
+        if ($data == 'swing') {
+            echo 'selected';
+        }
+        ?> value="swing">swing</option>
         <option <?php
-    if ($data == 'tada') {
-        echo 'selected';
-    }
-    ?> value="tada">tada</option>
+        if ($data == 'tada') {
+            echo 'selected';
+        }
+        ?> value="tada">tada</option>
         <option <?php
-    if ($data == 'wobble') {
-        echo 'selected';
-    }
-    ?> value="wobble">wobble</option>
+        if ($data == 'wobble') {
+            echo 'selected';
+        }
+        ?> value="wobble">wobble</option>
         <option <?php
-    if ($data == 'jello') {
-        echo 'selected';
-    }
-    ?> value="jello">jello</option>
+        if ($data == 'jello') {
+            echo 'selected';
+        }
+        ?> value="jello">jello</option>
     </optgroup>
     <optgroup label="Bouncing Entrances">
         <option <?php
-    if ($data == 'bounceIn') {
-        echo 'selected';
-    }
-    ?> value="bounceIn">bounceIn</option>
+        if ($data == 'bounceIn') {
+            echo 'selected';
+        }
+        ?> value="bounceIn">bounceIn</option>
         <option <?php
-    if ($data == 'bounceInDown') {
-        echo 'selected';
-    }
-    ?> value="bounceInDown">bounceInDown</option>
+        if ($data == 'bounceInDown') {
+            echo 'selected';
+        }
+        ?> value="bounceInDown">bounceInDown</option>
         <option <?php
-    if ($data == 'bounceInLeft') {
-        echo 'selected';
-    }
-    ?> value="bounceInLeft">bounceInLeft</option>
+        if ($data == 'bounceInLeft') {
+            echo 'selected';
+        }
+        ?> value="bounceInLeft">bounceInLeft</option>
         <option <?php
-    if ($data == 'bounceInRight') {
-        echo 'selected';
-    }
-    ?> value="bounceInRight">bounceInRight</option>
+        if ($data == 'bounceInRight') {
+            echo 'selected';
+        }
+        ?> value="bounceInRight">bounceInRight</option>
         <option <?php
-    if ($data == 'bounceInUp') {
-        echo 'selected';
-    }
-    ?> value="bounceInUp">bounceInUp</option>
+        if ($data == 'bounceInUp') {
+            echo 'selected';
+        }
+        ?> value="bounceInUp">bounceInUp</option>
     </optgroup>
     <optgroup label="Fading Entrances">
         <option <?php
-    if ($data == 'fadeIn') {
-        echo 'selected';
-    }
-    ?> value="fadeIn">fadeIn</option>
+        if ($data == 'fadeIn') {
+            echo 'selected';
+        }
+        ?> value="fadeIn">fadeIn</option>
         <option <?php
-    if ($data == 'fadeInDown') {
-        echo 'selected';
-    }
-    ?> value="fadeInDown">fadeInDown</option>
+        if ($data == 'fadeInDown') {
+            echo 'selected';
+        }
+        ?> value="fadeInDown">fadeInDown</option>
         <option <?php
-    if ($data == 'fadeInDownBig') {
-        echo 'selected';
-    }
-    ?> value="fadeInDownBig">fadeInDownBig</option>
+        if ($data == 'fadeInDownBig') {
+            echo 'selected';
+        }
+        ?> value="fadeInDownBig">fadeInDownBig</option>
         <option <?php
-    if ($data == 'fadeInLeft') {
-        echo 'selected';
-    }
-    ?> value="fadeInLeft">fadeInLeft</option>
+        if ($data == 'fadeInLeft') {
+            echo 'selected';
+        }
+        ?> value="fadeInLeft">fadeInLeft</option>
         <option <?php
-    if ($data == 'fadeInLeftBig') {
-        echo 'selected';
-    }
-    ?> value="fadeInLeftBig">fadeInLeftBig</option>
+        if ($data == 'fadeInLeftBig') {
+            echo 'selected';
+        }
+        ?> value="fadeInLeftBig">fadeInLeftBig</option>
         <option <?php
-    if ($data == 'fadeInRight') {
-        echo 'selected';
-    }
-    ?> value="fadeInRight">fadeInRight</option>
+        if ($data == 'fadeInRight') {
+            echo 'selected';
+        }
+        ?> value="fadeInRight">fadeInRight</option>
         <option <?php
-    if ($data == 'fadeInRightBig') {
-        echo 'selected';
-    }
-    ?> value="fadeInRightBig">fadeInRightBig</option>
+        if ($data == 'fadeInRightBig') {
+            echo 'selected';
+        }
+        ?> value="fadeInRightBig">fadeInRightBig</option>
         <option <?php
-    if ($data == 'fadeInUp') {
-        echo 'selected';
-    }
-    ?> value="fadeInUp">fadeInUp</option>
+        if ($data == 'fadeInUp') {
+            echo 'selected';
+        }
+        ?> value="fadeInUp">fadeInUp</option>
         <option <?php
-    if ($data == 'fadeInUpBig') {
-        echo 'selected';
-    }
-    ?> value="fadeInUpBig">fadeInUpBig</option>
+        if ($data == 'fadeInUpBig') {
+            echo 'selected';
+        }
+        ?> value="fadeInUpBig">fadeInUpBig</option>
     </optgroup>
     <optgroup label="Flippers">
         <option <?php
-    if ($data == 'flip') {
-        echo 'selected';
-    }
-    ?> value="flip">flip</option>
+        if ($data == 'flip') {
+            echo 'selected';
+        }
+        ?> value="flip">flip</option>
         <option <?php
-    if ($data == 'flipInX') {
-        echo 'selected';
-    }
-    ?> value="flipInX">flipInX</option>
+        if ($data == 'flipInX') {
+            echo 'selected';
+        }
+        ?> value="flipInX">flipInX</option>
         <option <?php
-    if ($data == 'flipInY') {
-        echo 'selected';
-    }
-    ?> value="flipInY">flipInY</option>
+        if ($data == 'flipInY') {
+            echo 'selected';
+        }
+        ?> value="flipInY">flipInY</option>
     </optgroup>
 
     <optgroup label="Lightspeed">
         <option <?php
-    if ($data == 'lightSpeedIn') {
-        echo 'selected';
-    }
-    ?> value="lightSpeedIn">lightSpeedIn</option>
+        if ($data == 'lightSpeedIn') {
+            echo 'selected';
+        }
+        ?> value="lightSpeedIn">lightSpeedIn</option>
     </optgroup>
 
     <optgroup label="Rotating Entrances">
         <option <?php
-    if ($data == 'rotateIn') {
-        echo 'selected';
-    }
-    ?> value="rotateIn">rotateIn</option>
+        if ($data == 'rotateIn') {
+            echo 'selected';
+        }
+        ?> value="rotateIn">rotateIn</option>
         <option <?php
-    if ($data == 'rotateInDownLeft') {
-        echo 'selected';
-    }
-    ?> value="rotateInDownLeft">rotateInDownLeft</option>
+        if ($data == 'rotateInDownLeft') {
+            echo 'selected';
+        }
+        ?> value="rotateInDownLeft">rotateInDownLeft</option>
         <option <?php
-    if ($data == 'rotateInDownRight') {
-        echo 'selected';
-    }
-    ?> value="rotateInDownRight">rotateInDownRight</option>
+        if ($data == 'rotateInDownRight') {
+            echo 'selected';
+        }
+        ?> value="rotateInDownRight">rotateInDownRight</option>
         <option <?php
-    if ($data == 'rotateInUpLeft') {
-        echo 'selected';
-    }
-    ?> value="rotateInUpLeft">rotateInUpLeft</option>
+        if ($data == 'rotateInUpLeft') {
+            echo 'selected';
+        }
+        ?> value="rotateInUpLeft">rotateInUpLeft</option>
         <option <?php
-    if ($data == 'rotateInUpRight') {
-        echo 'selected';
-    }
-    ?> value="rotateInUpRight">rotateInUpRight</option>
+        if ($data == 'rotateInUpRight') {
+            echo 'selected';
+        }
+        ?> value="rotateInUpRight">rotateInUpRight</option>
     </optgroup>
     <optgroup label="Sliding Entrances">
         <option <?php
-    if ($data == 'slideInUp') {
-        echo 'selected';
-    }
-    ?> value="slideInUp">slideInUp</option>
+        if ($data == 'slideInUp') {
+            echo 'selected';
+        }
+        ?> value="slideInUp">slideInUp</option>
         <option <?php
-    if ($data == 'slideInDown') {
-        echo 'selected';
-    }
-    ?> value="slideInDown">slideInDown</option>
+        if ($data == 'slideInDown') {
+            echo 'selected';
+        }
+        ?> value="slideInDown">slideInDown</option>
         <option <?php
-    if ($data == 'slideInLeft') {
-        echo 'selected';
-    }
-    ?> value="slideInLeft">slideInLeft</option>
+        if ($data == 'slideInLeft') {
+            echo 'selected';
+        }
+        ?> value="slideInLeft">slideInLeft</option>
         <option <?php
-    if ($data == 'slideInRight') {
-        echo 'selected';
-    }
-    ?> value="slideInRight">slideInRight</option>
+        if ($data == 'slideInRight') {
+            echo 'selected';
+        }
+        ?> value="slideInRight">slideInRight</option>
     </optgroup>
     <optgroup label="Zoom Entrances">
         <option <?php
-    if ($data == 'zoomIn') {
-        echo 'selected';
-    }
-    ?> value="zoomIn">zoomIn</option>
+        if ($data == 'zoomIn') {
+            echo 'selected';
+        }
+        ?> value="zoomIn">zoomIn</option>
         <option <?php
-    if ($data == 'zoomInDown') {
-        echo 'selected';
-    }
-    ?> value="zoomInDown">zoomInDown</option>
+        if ($data == 'zoomInDown') {
+            echo 'selected';
+        }
+        ?> value="zoomInDown">zoomInDown</option>
         <option <?php
-    if ($data == 'zoomInLeft') {
-        echo 'selected';
-    }
-    ?> value="zoomInLeft">zoomInLeft</option>
+        if ($data == 'zoomInLeft') {
+            echo 'selected';
+        }
+        ?> value="zoomInLeft">zoomInLeft</option>
         <option <?php
-    if ($data == 'zoomInRight') {
-        echo 'selected';
-    }
-    ?> value="zoomInRight">zoomInRight</option>
+        if ($data == 'zoomInRight') {
+            echo 'selected';
+        }
+        ?> value="zoomInRight">zoomInRight</option>
         <option <?php
-    if ($data == 'zoomInRight') {
-        echo 'selected';
-    }
-    ?> value="zoomInRight">zoomInUp</option>
+        if ($data == 'zoomInRight') {
+            echo 'selected';
+        }
+        ?> value="zoomInRight">zoomInUp</option>
     </optgroup>
 
     <optgroup label="Specials">
         <option <?php
-    if ($data == 'hinge') {
-        echo 'selected';
-    }
-    ?> value="hinge">hinge</option>
+        if ($data == 'hinge') {
+            echo 'selected';
+        }
+        ?> value="hinge">hinge</option>
         <option <?php
-    if ($data == 'rollIn') {
-        echo 'selected';
-    }
-    ?> value="rollIn">rollIn</option>
+        if ($data == 'rollIn') {
+            echo 'selected';
+        }
+        ?> value="rollIn">rollIn</option>
     </optgroup>
 
     <?php
@@ -963,69 +962,69 @@ function iheu_content_animation_admin_panel($contentanimation) {
         function iheu_font_weight_admin_panel($fontweight) {
             ?>
     <option value="100"     <?php
-        if ($fontweight == '100') {
-            echo 'selected';
-        };
-            ?>>100</option>
+    if ($fontweight == '100') {
+        echo 'selected';
+    };
+    ?>>100</option>
     <option value="200"     <?php
     if ($fontweight == '200') {
         echo 'selected';
     };
-            ?>>200</option>
+    ?>>200</option>
     <option value="300"     <?php
     if ($fontweight == '300') {
         echo 'selected';
     };
-            ?>>300</option>
+    ?>>300</option>
     <option value="400"     <?php
     if ($fontweight == '400') {
         echo 'selected';
     };
-            ?>>400</option>
+    ?>>400</option>
     <option value="500"     <?php
     if ($fontweight == '500') {
         echo 'selected';
     };
-            ?>>500</option>
+    ?>>500</option>
     <option value="600"     <?php
     if ($fontweight == '600') {
         echo 'selected';
     };
-            ?>>600</option>
+    ?>>600</option>
     <option value="700"     <?php
     if ($fontweight == '700') {
         echo 'selected';
     };
-            ?>>700</option>
+    ?>>700</option>
     <option value="800"     <?php
     if ($fontweight == '800') {
         echo 'selected';
     };
-            ?>>800</option>
+    ?>>800</option>
     <option value="900"     <?php
     if ($fontweight == '900') {
         echo 'selected';
     };
-            ?>>900</option>
+    ?>>900</option>
     <option value="normal" <?php
     if ($fontweight == 'normal') {
         echo 'selected';
     };
-            ?>>Normal</option>
+    ?>>Normal</option>
     <option value="bold"    <?php
     if ($fontweight == 'bold') {
         echo 'selected';
     };
-            ?>>Bold</option>
+    ?>>Bold</option>
     <option value="lighter" <?php
     if ($fontweight == 'lighter') {
         echo 'selected';
     };
-            ?>>Lighter</option>
+    ?>>Lighter</option>
     <option value="initial"   <?php
     if ($fontweight == 'initial') {
         echo 'selected';
     };
-            ?>>Initial</option>
-            <?php
+    ?>>Initial</option>
+    <?php
 }
