@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH'))
     exit;
-responsive_tabs_with_accordions_user_capabilities();
+image_hover_ultimate_user_capabilities();
 wp_add_inline_script('iheu-vendor-bootstrap-jss', 'jQuery(".oxi-btn").click(function(){
                                                 var url = jQuery(this).attr("oxilink"); 
                                                 window.open(url, "_blank");

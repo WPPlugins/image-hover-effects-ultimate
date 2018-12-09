@@ -22,7 +22,9 @@ function iheu_vendor_js_css($data) {
     wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__));
     wp_enqueue_script('iheu-vendor-bootstrap-jss', plugins_url('css-js/bootstrap.min.js', __FILE__));
     wp_enqueue_style('iheu-vendor-bootstrap', plugins_url('css-js/bootstrap.min.css', __FILE__));
-    wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
+    $faversion = get_option('oxi_addons_font_awesome_version');
+    $faversion = explode('||', $faversion);
+    wp_enqueue_style('font-awesome-' . $faversion[0], $faversion[1]);
     wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
     wp_enqueue_script('jQuery');
     if ($data == 'style') {

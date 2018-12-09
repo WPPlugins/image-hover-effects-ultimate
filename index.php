@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 8.5
+  Version: 8.6
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '8.5';
+$image_hover_ultimate_version = '8.6';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
 // the name of your product. This should match the download name in EDD exactly
@@ -118,7 +118,9 @@ function image_hover_ultimate_license_addons() {
     wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__));
     wp_enqueue_script('iheu-vendor-bootstrap-jss', plugins_url('css-js/bootstrap.min.js', __FILE__));
     wp_enqueue_style('iheu-vendor-bootstrap', plugins_url('css-js/bootstrap.min.css', __FILE__));
-    wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
+    $faversion = get_option('oxi_addons_font_awesome_version');
+    $faversion = explode('||', $faversion);
+    wp_enqueue_style('font-awesome-' . $faversion[0], $faversion[1]);
     include image_hover_ultimate_plugin_url . 'css-js/shortcode-addons.php';
 }
 
@@ -167,7 +169,7 @@ register_activation_hook(__FILE__, 'image_hover_ultimate_install');
 function image_hover_ultimate_install() {
     global $wpdb;
     global $image_hover_ultimate_version;
-
+    $fawesome = '5.3.1||https://use.fontawesome.com/releases/v5.3.1/css/all.css';
     $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
     $table_list = $wpdb->prefix . 'image_hover_ultimate_list';
 
@@ -204,6 +206,7 @@ function image_hover_ultimate_install() {
     add_option('image_hover_ultimate_version', $image_hover_ultimate_version);
     $now = strtotime("now");
     add_option('image_hover_ultimate_activation_date', $now);
+    add_option('oxi_addons_font_awesome_version', $fawesome);
     set_transient('_Iheu_image_hover_welcome_activation_redirect', true, 30);
 }
 
@@ -352,7 +355,7 @@ function image_hover_ultimate_plugin_updater() {
     // retrieve our license key from the DB
     // setup the updater
     $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
-        'version' => '8.5', // current version number
+        'version' => '8.6', // current version number
         'license' => $license_key, // license key (used get_option above to retrieve from DB)
         'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
         'author' => 'Biplob Adhikari', // author of this plugin
@@ -379,13 +382,32 @@ function image_hover_ultimate_license_page() {
     $roles = $wp_roles->get_names();
     $saved_role = get_option('image_hover_ultimate_user_role_key');
     $saved_roe = get_option('image_hover_ultimate_mobile_device_key');
+    $fontawvr = get_option('oxi_addons_font_awesome_version');
+    $fontawesomevr = array(
+        array('name' => '5.5.0', 'url' => '5.5.0||https://use.fontawesome.com/releases/v5.3.1/css/all.css'),
+        array('name' => '5.4.1', 'url' => '5.4.1||https://use.fontawesome.com/releases/v5.3.1/css/all.css'),
+        array('name' => '5.3.1', 'url' => '5.3.1||https://use.fontawesome.com/releases/v5.3.1/css/all.css'),
+        array('name' => '5.2.0', 'url' => '5.2.0||https://use.fontawesome.com/releases/v5.2.0/css/all.css'),
+        array('name' => '5.1.1', 'url' => '5.1.1||https://use.fontawesome.com/releases/v5.1.1/css/all.css'),
+        array('name' => '5.1.0', 'url' => '5.1.0||https://use.fontawesome.com/releases/v5.1.0/css/all.css'),
+        array('name' => '5.0.13', 'url' => '5.0.13||https://use.fontawesome.com/releases/v5.0.13/css/all.css'),
+        array('name' => '5.0.12', 'url' => '5.0.12||https://use.fontawesome.com/releases/v5.0.12/css/all.css'),
+        array('name' => '5.0.10', 'url' => '5.0.10||https://use.fontawesome.com/releases/v5.0.10/css/all.css'),
+        array('name' => '5.0.9', 'url' => '5.0.9||https://use.fontawesome.com/releases/v5.0.9/css/all.css'),
+        array('name' => '5.0.8', 'url' => '5.0.8||https://use.fontawesome.com/releases/v5.0.8/css/all.css'),
+        array('name' => '5.0.6', 'url' => '5.0.6||https://use.fontawesome.com/releases/v5.0.6/css/all.css'),
+        array('name' => '5.0.4', 'url' => '5.0.4||https://use.fontawesome.com/releases/v5.0.4/css/all.css'),
+        array('name' => '4.7.0', 'url' => '4.7.0||https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css'),
+    );
     ?>
-    <div class="wrap">       
-        <h2><?php _e('User Role'); ?></h2>
-        <p>Select User Role Who Can Save Edit and Delete Image Hover Effects Ultimate Data.</p>
+    <div class="wrap">  
         <form method="post" action="options.php">
+            <?php settings_fields('oxi-addons-iheu-settings-group'); ?>
+            <?php do_settings_sections('oxi-addons-iheu-settings-group'); ?>
+            <h2><?php _e('User Role'); ?></h2>
+            <p>Select User Role Who Can Save Edit and Delete Image Hover Effects Ultimate Data.</p>
+
             <table class="form-table">
-                <?php settings_fields('image_hover_ultimate_user_role'); ?>
                 <tbody>
                     <tr valign="top">
                         <th scope="row" valign="top">
@@ -406,15 +428,14 @@ function image_hover_ultimate_license_page() {
                 </tbody>
             </table>
             <?php submit_button(); ?>
-        </form>
-        <br>
-        <br>
-        <br>
-        <h2><?php _e('Mobile or Touch Device Behaviour'); ?></h2>
-        <p>Select Mobile or Touch Device behaviour at Image Hover Effects Ultimate Data.</p>
-        <form method="post" action="options.php">
+
+            <br>
+            <br>
+            <br>
+            <h2><?php _e('Mobile or Touch Device Behaviour'); ?></h2>
+            <p>Select Mobile or Touch Device behaviour at Image Hover Effects Ultimate Data.</p>
+
             <table class="form-table">
-                <?php settings_fields('image_hover_ultimate_mobile_device'); ?>
                 <tbody>
                     <tr valign="top">
                         <th scope="row" valign="top">
@@ -441,7 +462,46 @@ function image_hover_ultimate_license_page() {
                 </tbody>
             </table>
             <?php submit_button(); ?>
+
+            <br>
+            <br>
+            <br>
+            <h2><?php _e('Font Awesome Icons'); ?></h2>
+            <p>Set Your Font Awesome Icon Ad your Theme Settings.</p>
+
+            <table class="form-table">
+                <tbody>
+
+                    <tr valign="top">
+                        <td scope="row">Font Awesome Support</td>
+                        <td>
+                            <input type="radio" name="oxi_addons_font_awesome" value="yes" <?php checked('yes', get_option('oxi_addons_font_awesome'), true); ?>>YES
+                            <input type="radio" name="oxi_addons_font_awesome" value="" <?php checked('', get_option('oxi_addons_font_awesome'), true); ?>>No
+                        </td>
+                        <td>
+                            <label class="description" for="oxi_addons_font_awesome"><?php _e('Load Font Awesome CSS at shortcode loading, If your theme already loaded select No for faster loading'); ?></label>
+                        </td>
+                    </tr> 
+                    <tr valign="top">
+                        <td scope="row">Font Awesome Version?</td>
+                        <td>
+                            <select name="oxi_addons_font_awesome_version">
+                                <?php foreach ($fontawesomevr as $value) { ?>
+                                    <option value="<?php echo $value['url']; ?>" <?php selected($fontawvr, $value['url']); ?>><?php echo $value['name']; ?></option>
+                                <?php } ?>
+                            </select>
+                        </td>
+                        <td>
+                            <label class="description" for="oxi_addons_font_awesome_version"><?php _e('Select Your Font Awesome version, Which are using into your sites so Its will not conflict your Icons'); ?></label>
+                        </td>
+                    </tr>  
+
+                </tbody>
+            </table>
+            <?php submit_button(); ?>
         </form>
+
+
         <br>
         <br>
         <br>
@@ -489,19 +549,15 @@ function image_hover_ultimate_license_page() {
         <?php
     }
 
-    function image_hover_ultimate_mobile_device_option() {
-        // creates our settings in the options table
-        register_setting('image_hover_ultimate_mobile_device', 'image_hover_ultimate_mobile_device_key');
+    function oxi_addons_plugin_iheu_settings() {
+        //register our settings
+        register_setting('oxi-addons-iheu-settings-group', 'image_hover_ultimate_mobile_device_key');
+        register_setting('oxi-addons-iheu-settings-group', 'image_hover_ultimate_user_role_key');
+        register_setting('oxi-addons-iheu-settings-group', 'oxi_addons_font_awesome_version');
+        register_setting('oxi-addons-iheu-settings-group', 'oxi_addons_fixed_header_size');
     }
 
-    add_action('admin_init', 'image_hover_ultimate_mobile_device_option');
-
-    function image_hover_ultimate_user_role_option() {
-        // creates our settings in the options table
-        register_setting('image_hover_ultimate_user_role', 'image_hover_ultimate_user_role_key');
-    }
-
-    add_action('admin_init', 'image_hover_ultimate_user_role_option');
+    add_action('admin_init', 'oxi_addons_plugin_iheu_settings');
 
     function image_hover_ultimate_register_option() {
         // creates our settings in the options table

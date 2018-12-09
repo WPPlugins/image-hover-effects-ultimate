@@ -8,7 +8,9 @@ wp_enqueue_script('iheu-vendor-bootstrap-jss', plugins_url('css-js/bootstrap.min
 wp_enqueue_style('iheu-vendor-bootstrap', plugins_url('css-js/bootstrap.min.css', __FILE__));
 wp_enqueue_style('iheu-square-style', plugins_url('css-js/square-style.css', __FILE__));
 wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__));
-wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
+$faversion = get_option('oxi_addons_font_awesome_version');
+$faversion = explode('||', $faversion);
+wp_enqueue_style('font-awesome-' . $faversion[0], $faversion[1]);
 wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
 wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
 $iheuimage1 = WP_PLUGIN_URL . '/image-hover-effects-ultimate/public/image/1.jpg';

@@ -13,7 +13,9 @@ wp_enqueue_script('iheu-vendor-bootstrap-jss', plugins_url('css-js/bootstrap.min
 wp_enqueue_style('iheu-vendor-bootstrap', plugins_url('css-js/bootstrap.min.css', __FILE__));
 wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__));
 wp_enqueue_style('iheu-button-style', plugins_url('css-js/button-style.css', __FILE__));
-wp_enqueue_style('font-awesome', plugins_url('css-js/font-awesome.min.css', __FILE__));
+$faversion = get_option('oxi_addons_font_awesome_version');
+$faversion = explode('||', $faversion);
+wp_enqueue_style('font-awesome-' . $faversion[0], $faversion[1]);
 wp_enqueue_style('iheu-style', plugins_url('public/style.css', __FILE__));
 wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
 
@@ -98,9 +100,9 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
     <?php echo iheu_promote_free(); ?>
     <div class="iheu-admin-wrapper">
         <div class="iheu-admin-row">
-        <h1>Select Style</h1>
-        <p>Select Style from our Template list</p>
-        <div class="iheu-admin-new-row">            
+            <h1>Select Style</h1>
+            <p>Select Style from our Template list</p>
+            <div class="iheu-admin-new-row">            
                 <div class="iheb-admin-style-select-panel margin">
                     <div class="iheb-admin-style-select-panel-upper">
                         <div class="image-ultimate-container"> 
@@ -149,7 +151,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 1 <span>Single Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 1);?>
+                            <?php echo iheudatainputid('button', 1); ?>
                         </div>
                     </div>
                 </div>
@@ -199,7 +201,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 2 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 2);?>
+                            <?php echo iheudatainputid('button', 2); ?>
                         </div>
                     </div>
                 </div>
@@ -252,7 +254,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 3 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 3);?>
+                            <?php echo iheudatainputid('button', 3); ?>
                         </div>
                     </div>
                 </div>
@@ -303,7 +305,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 4 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 4);?>
+                            <?php echo iheudatainputid('button', 4); ?>
                         </div>
                     </div>
                 </div>
@@ -356,7 +358,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 5 <span>3 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 5);?>
+                            <?php echo iheudatainputid('button', 5); ?>
                         </div>
                     </div>
                 </div>
@@ -409,7 +411,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Button Effects 6 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 6);?>
+                            <?php echo iheudatainputid('button', 6); ?>
                         </div>
                     </div>
                 </div>
@@ -462,7 +464,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Button Effects 7 <span>2 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 7);?>
+                            <?php echo iheudatainputid('button', 7); ?>
                         </div>
                     </div>
                 </div>
@@ -515,7 +517,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 8 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 8);?>
+                            <?php echo iheudatainputid('button', 8); ?>
                         </div>
                     </div>
                 </div>
@@ -566,7 +568,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 9 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 9);?>
+                            <?php echo iheudatainputid('button', 9); ?>
                         </div>
                     </div>
                 </div>
@@ -623,7 +625,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Button Effects 10 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 10);?>
+                            <?php echo iheudatainputid('button', 10); ?>
                         </div>
                     </div>
                 </div>
@@ -678,7 +680,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Button Effects 11 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                             <?php echo iheudatainputid('button', 11);?>
+                            <?php echo iheudatainputid('button', 11); ?>
                         </div>
                     </div>
                 </div>
