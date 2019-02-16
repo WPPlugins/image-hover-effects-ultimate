@@ -2,6 +2,7 @@
 if (!defined('ABSPATH'))
     exit;
 image_hover_ultimate_user_capabilities();
+$status = get_option('image_hover_ultimate_license_status');
 wp_add_inline_script('iheu-vendor-bootstrap-jss', 'jQuery(".oxi-btn").click(function(){
                                                 var url = jQuery(this).attr("oxilink"); 
                                                 window.open(url, "_blank");
@@ -42,11 +43,30 @@ wp_add_inline_script('iheu-vendor-bootstrap-jss', 'jQuery(".oxi-btn").click(func
             <div class="oxi-addons-promote-header-info">
                 Ultimate elements library for WordPress Page Builder, Page or Post. 50+ Premium elements with endless customization options.
             </div>
+            <div class="oxilab-admin-wrapper">
+                <div class="oxilab-admin-coupon">
+                    <?php
+                    $now = (strtotime("now"));
+                    $until = (strtotime("16 March 2019"));
+                    if ($status == 'valid') {
+                        if ($now < $until) {
+                            echo 'Exclusive offer: Get 100% discount as you are our Premium customers. Kindly use <strong>SAUPGRADE</strong> at discount code and garb 100% discount at Single Version.<br><br>*Kindly use your purchase email to active discount code.';
+                        }else{
+                             echo 'Exclusive offer: Get 50% discount as you are our Premium customers. Kindly use <strong>SA50DIC</strong> at discount code and garb 50% discount at Single Version.<br><br>*Kindly use your purchase email to active discount code.';
+                        }
+                    }else{
+                        echo 'Exclusive offer: Image hover Effcts Ultimate are completely free with Shortcode Addons';
+                    }
+                    ?>
+                </div>
+            </div>
             <div class="oxi-addons-promote-header-button">
                 <button type="button" class="oxi-btn" oxilink="https://www.oxilab.org/downloads/short-code-addons/">Download</button>
                 <button type="button" class="oxi-btn oxi-btn-2" oxilink="https://www.oxilab.org/shortcode-addons-features/">Elements</button>
             </div>
         </div>
+
+
         <div class="oxi-addons-promote-features">
             <div class="col-lg-4 col-md-6 col-sm-12">
                 <div class="oxi-addons-promote-features-icon">

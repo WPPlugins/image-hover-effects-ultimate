@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 8.6
+  Version: 8.7
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '8.6';
+$image_hover_ultimate_version = '8.7';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
 // the name of your product. This should match the download name in EDD exactly
@@ -53,6 +53,7 @@ function image_hover_ultimate_menu() {
         add_submenu_page('oxi-addons-import', 'General Effects', 'General Effects', $first_key, 'image-hover-ultimate-new', 'image_hover_ultimate_new');
         add_submenu_page('oxi-addons-import', 'Square Effects', 'Square Effects', $first_key, 'image-hover-ultimate-square', 'image_hover_ultimate_square');
         add_submenu_page('oxi-addons-import', 'Button Effects', 'Button Effects', $first_key, 'image-hover-ultimate-button', 'image_hover_ultimate_button');
+        add_submenu_page('image-hover-ultimate', 'Settings', 'Settings', 'manage_options', IMAGE_HOVER_EFFECTS_ULTIMATE_LICENSE_PAGE, 'image_hover_ultimate_license_page');
     } else {
         add_menu_page('Image Hover', 'Image Hover', $first_key, 'image-hover-ultimate', 'image_hover_ultimate_home');
         add_submenu_page('image-hover-ultimate', 'Image Hover Ultimate', 'Image Hover', $first_key, 'image-hover-ultimate', 'image_hover_ultimate_home');
@@ -85,7 +86,7 @@ function image_hover_ultimate_user_capabilities() {
 
 function image_hover_ultimate_home() {
     include image_hover_ultimate_plugin_url . 'home.php';
-    $jquery = 'jQuery(".oxilab-admin-menu li:eq(0) a").addClass("active");';
+    $jquery = 'jQuery(".iheu-admin-side-menu li:eq(0) a").addClass("active");';
     wp_add_inline_script('iheu-vendor-bootstrap-jss', $jquery);
 }
 
@@ -93,7 +94,7 @@ function image_hover_ultimate_new() {
     include image_hover_ultimate_plugin_url . 'admin.php';
     iheu_hover_drag_drop_ajax();
     add_action('wp_print_scripts', 'iheu_hover_drag_drop_ajax');
-    $jquery = 'jQuery(".oxilab-admin-menu li:eq(1) a").addClass("active");';
+    $jquery = 'jQuery(".iheu-admin-side-menu li:eq(1) a").addClass("active");';
     wp_add_inline_script('iheu-vendor-bootstrap-jss', $jquery);
 }
 
@@ -101,7 +102,7 @@ function image_hover_ultimate_square() {
     include image_hover_ultimate_plugin_url . 'square.php';
     iheu_hover_drag_drop_ajax();
     add_action('wp_print_scripts', 'iheu_hover_drag_drop_ajax');
-    $jquery = 'jQuery(".oxilab-admin-menu li:eq(2) a").addClass("active");';
+    $jquery = 'jQuery(".iheu-admin-side-menu li:eq(2) a").addClass("active");';
     wp_add_inline_script('iheu-vendor-bootstrap-jss', $jquery);
 }
 
@@ -109,7 +110,7 @@ function image_hover_ultimate_button() {
     include image_hover_ultimate_plugin_url . 'button.php';
     iheu_hover_drag_drop_ajax();
     add_action('wp_print_scripts', 'iheu_hover_drag_drop_ajax');
-    $jquery = 'jQuery(".oxilab-admin-menu li:eq(3) a").addClass("active");';
+    $jquery = 'jQuery(".iheu-admin-side-menu li:eq(3) a").addClass("active");';
     wp_add_inline_script('iheu-vendor-bootstrap-jss', $jquery);
 }
 
@@ -355,7 +356,7 @@ function image_hover_ultimate_plugin_updater() {
     // retrieve our license key from the DB
     // setup the updater
     $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
-        'version' => '8.6', // current version number
+        'version' => '8.7', // current version number
         'license' => $license_key, // license key (used get_option above to retrieve from DB)
         'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
         'author' => 'Biplob Adhikari', // author of this plugin
@@ -855,27 +856,35 @@ function image_hover_ultimate_license_page() {
     }
 
     function iheu_promote_free() {
+        $second = '<div class="iheu-admin-wrapper ">
+                        <ul class="oxilab-admin-menu iheu-admin-side-menu">  
+                            <li><a href="' . admin_url('admin.php?page=image-hover-ultimate') . '">Image Hover</a></li>
+                            <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-new') . '">General Effects</a></li>
+                            <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-square') . '">Square Effects</a></li>
+                            <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-button') . '">Button Effects</a></li>
+                             <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-license') . '">Settings</a></li>
+                        </ul>
+                    </div> ';
         if (is_plugin_active('shortcode-addons/index.php')) {
             echo '<div class="iheu-admin-wrapper">
-                <ul class="oxilab-admin-menu">  
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate') . '">Home</a></li>
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-new') . '">General Effects</a></li>
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-square') . '">Square Effects</a></li>
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-button') . '">Button Effects</a></li>
-                    <li><a href="' . admin_url('admin.php?page=oxi-addons') . '">Shortcode Addons</a></li>
-                </ul>
-            </div> ';
+                        <ul class="oxilab-admin-menu">  
+                            <li><a class="active" href="' . admin_url('admin.php?page=oxi-addons') . '">Shortcode Addons</a></li>
+                            <li><a href="' . admin_url('admin.php?page=oxi-addons-import') . '">Import Addons</a></li>
+                            <li><a href="' . admin_url('admin.php?page=oxi-addons-import-data') . '">Import Style</a></li>
+                            <li><a href="' . admin_url('admin.php?page=oxi-addons-settings') . '">Addons Settings</a></li>
+                        </ul>
+                    </div> ';
+            echo $second;
         } else {
             echo '<div class="iheu-admin-wrapper">
-                <ul class="oxilab-admin-menu">  
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate') . '">Home</a></li>
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-new') . '">General Effects</a></li>
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-square') . '">Square Effects</a></li>
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-button') . '">Button Effects</a></li>
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-license') . '">Settings</a></li>
-                    <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-addons') . '">Shortcode Addons</a></li>
-                </ul>
-            </div> ';
+                        <ul class="oxilab-admin-menu">  
+                            <li><a class="active" href="https://www.oxilab.org/shortcode-addons-features/">Shortcode Addons</a></li>
+                            <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-addons') . '">Import Addons</a></li>
+                            <li><a href="' . admin_url('admin.php?page=image-hover-ultimate-addons') . '">Import Style</a></li>
+                            <li><a href="https://wordpress.org/plugins/shortcode-addons/">Download Addons </a></li>
+                        </ul>
+                    </div> ';
+            echo $second;
         }
         $status = get_option('image_hover_ultimate_license_status');
         if ($status != 'valid') {

@@ -34,26 +34,37 @@ ul.oxilab-admin-menu{
     background-color: #FFFFFF;
     width: 100%;     
     margin: 0 0;
+    display: flex;
+}
+ul.iheu-admin-side-menu{
+    background-color: #d4d4d4;
 }
 
 ul.oxilab-admin-menu li{ 
-    font-weight: bold; 
-    float: left; 
-    width: 180px; 
+     font-weight: bold; 
+    width: 100%; 
     position: relative;
     background: #FFFFFF;
     margin-bottom: 0px;
 }
+ul.iheu-admin-side-menu li{
+    background-color: #d4d4d4;
+}
 
 ul.oxilab-admin-menu li a { 
-    display: block; 
-    padding: 20px 8px;
-    color: #34495e; 
-    position: relative; 
-    z-index: 100; 
+    display: block;
+    padding: 0 8px;
+    color: #34495e;
+    position: relative;
+    z-index: 100;
     text-align: center;
     text-decoration: none;
     font-weight: 400;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.35s linear;
 }
 
 ul.oxilab-admin-menu li a:hover,
@@ -62,6 +73,13 @@ ul.oxilab-admin-menu li a.active{
     position: relative;
     color: #fff;
 }
+ul.iheu-admin-side-menu li a:hover,
+ul.iheu-admin-side-menu li a.active{ 
+    background: #53268e;
+    position: relative;
+    color: #fff;
+}
+
 .iheb-admin-style-select-panel{
     width:calc(50% - 8px);
     float: left;
@@ -893,6 +911,12 @@ ul.oxilab-admin-menu li a.active{
     margin: 0 auto;
     margin-bottom: 50px;
 }
+.oxilab-admin-coupon{
+    max-width: 800px;
+    padding: 20px 50px;
+    margin: 0 auto;
+    text-align: center;
+}
 .oxi-addons-promote-header-button{
     width: 100%;
     float: left;
@@ -1025,13 +1049,13 @@ button.oxi-btn-2{
     display: inline-block;
 }
 .oxi-addons-promote-accordionstab-heading .fa-caret-down{    
-   display: none;
+    display: none;
 }
 .oxi-addons-promote-accordionstab-heading.active .fa-caret-down{    
-   display: block;
+    display: block;
 }
 .oxi-addons-promote-accordionstab-heading.active .fa-caret-right{    
-   display: none;
+    display: none;
 }
 .oxi-addons-promote-accordionstab-heading.active,
 .oxi-addons-promote-accordionstab-heading:hover{
