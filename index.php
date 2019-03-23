@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 8.7
+  Version: 8.8
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '8.7';
+$image_hover_ultimate_version = '8.8';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
 // the name of your product. This should match the download name in EDD exactly
@@ -210,7 +210,6 @@ function image_hover_ultimate_install() {
     add_option('oxi_addons_font_awesome_version', $fawesome);
     set_transient('_Iheu_image_hover_welcome_activation_redirect', true, 30);
 }
-
 add_action('admin_init', 'Iheu_image_hover_welcome_do_activation_redirect');
 
 function Iheu_image_hover_welcome_do_activation_redirect() {
@@ -356,7 +355,7 @@ function image_hover_ultimate_plugin_updater() {
     // retrieve our license key from the DB
     // setup the updater
     $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
-        'version' => '8.7', // current version number
+        'version' => '8.8', // current version number
         'license' => $license_key, // license key (used get_option above to retrieve from DB)
         'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
         'author' => 'Biplob Adhikari', // author of this plugin
@@ -385,8 +384,14 @@ function image_hover_ultimate_license_page() {
     $saved_roe = get_option('image_hover_ultimate_mobile_device_key');
     $fontawvr = get_option('oxi_addons_font_awesome_version');
     $fontawesomevr = array(
-        array('name' => '5.5.0', 'url' => '5.5.0||https://use.fontawesome.com/releases/v5.3.1/css/all.css'),
-        array('name' => '5.4.1', 'url' => '5.4.1||https://use.fontawesome.com/releases/v5.3.1/css/all.css'),
+        array('name' => '5.7.2', 'url' => '5.7.2||https://use.fontawesome.com/releases/v5.7.2/css/all.css'),
+        array('name' => '5.7.1', 'url' => '5.7.1||https://use.fontawesome.com/releases/v5.7.1/css/all.css'),
+        array('name' => '5.7.0', 'url' => '5.7.0||https://use.fontawesome.com/releases/v5.7.0/css/all.css'),
+        array('name' => '5.6.3', 'url' => '5.6.3||https://use.fontawesome.com/releases/v5.6.3/css/all.css'),
+        array('name' => '5.6.0', 'url' => '5.6.0||https://use.fontawesome.com/releases/v5.6.0/css/all.css'),
+        array('name' => '5.5.0', 'url' => '5.5.0||https://use.fontawesome.com/releases/v5.5.0/css/all.css'),
+        array('name' => '5.4.2', 'url' => '5.4.2||https://use.fontawesome.com/releases/v5.4.2/css/all.css'),
+        array('name' => '5.4.1', 'url' => '5.4.1||https://use.fontawesome.com/releases/v5.4.1/css/all.css'),
         array('name' => '5.3.1', 'url' => '5.3.1||https://use.fontawesome.com/releases/v5.3.1/css/all.css'),
         array('name' => '5.2.0', 'url' => '5.2.0||https://use.fontawesome.com/releases/v5.2.0/css/all.css'),
         array('name' => '5.1.1', 'url' => '5.1.1||https://use.fontawesome.com/releases/v5.1.1/css/all.css'),
@@ -404,7 +409,7 @@ function image_hover_ultimate_license_page() {
     <div class="wrap">  
         <form method="post" action="options.php">
             <?php settings_fields('oxi-addons-iheu-settings-group'); ?>
-            <?php do_settings_sections('oxi-addons-iheu-settings-group'); ?>
+    <?php do_settings_sections('oxi-addons-iheu-settings-group'); ?>
             <h2><?php _e('User Role'); ?></h2>
             <p>Select User Role Who Can Save Edit and Delete Image Hover Effects Ultimate Data.</p>
 
@@ -412,13 +417,13 @@ function image_hover_ultimate_license_page() {
                 <tbody>
                     <tr valign="top">
                         <th scope="row" valign="top">
-                            <?php _e('Who Can Edit?'); ?>
+    <?php _e('Who Can Edit?'); ?>
                         </th>
                         <td>
                             <select class="widefat" name="image_hover_ultimate_user_role_key">
                                 <?php foreach ($roles as $key => $role) { ?>
                                     <option value="<?php echo $key; ?>" <?php selected($saved_role, $key); ?>><?php echo $role; ?></option>
-                                <?php } ?>
+    <?php } ?>
                             </select>
                         </td>
                         <td>                           
@@ -428,7 +433,7 @@ function image_hover_ultimate_license_page() {
                     </tr>
                 </tbody>
             </table>
-            <?php submit_button(); ?>
+    <?php submit_button(); ?>
 
             <br>
             <br>
@@ -440,7 +445,7 @@ function image_hover_ultimate_license_page() {
                 <tbody>
                     <tr valign="top">
                         <th scope="row" valign="top">
-                            <?php _e('Select One'); ?>
+    <?php _e('Select One'); ?>
                         </th>
                         <td>
                             <select class="widefat" name="image_hover_ultimate_mobile_device_key">                               
@@ -462,7 +467,7 @@ function image_hover_ultimate_license_page() {
                     </tr>
                 </tbody>
             </table>
-            <?php submit_button(); ?>
+    <?php submit_button(); ?>
 
             <br>
             <br>
@@ -489,7 +494,7 @@ function image_hover_ultimate_license_page() {
                             <select name="oxi_addons_font_awesome_version">
                                 <?php foreach ($fontawesomevr as $value) { ?>
                                     <option value="<?php echo $value['url']; ?>" <?php selected($fontawvr, $value['url']); ?>><?php echo $value['name']; ?></option>
-                                <?php } ?>
+    <?php } ?>
                             </select>
                         </td>
                         <td>
@@ -499,7 +504,7 @@ function image_hover_ultimate_license_page() {
 
                 </tbody>
             </table>
-            <?php submit_button(); ?>
+    <?php submit_button(); ?>
         </form>
 
 
@@ -510,23 +515,23 @@ function image_hover_ultimate_license_page() {
         <p>Activate your copy to get direct plugin updates and official support.</p>
         <form method="post" action="options.php">
 
-            <?php settings_fields('image_hover_ultimate_license'); ?>
+    <?php settings_fields('image_hover_ultimate_license'); ?>
 
             <table class="form-table">
                 <tbody>
                     <tr valign="top">
                         <th scope="row" valign="top">
-                            <?php _e('License Key'); ?>
+    <?php _e('License Key'); ?>
                         </th>
                         <td>
                             <input id="image_hover_ultimate_license_key" name="image_hover_ultimate_license_key" type="text" class="regular-text" value="<?php esc_attr_e($license); ?>" />
                             <label class="description" for="image_hover_ultimate_license_key"><?php _e('Enter your license key'); ?></label>
                         </td>
                     </tr>
-                    <?php if (!empty($license)) { ?>
+    <?php if (!empty($license)) { ?>
                         <tr valign="top">
                             <th scope="row" valign="top">
-                                <?php _e('Activate License'); ?>
+        <?php _e('Activate License'); ?>
                             </th>
                             <td>
                                 <?php if ($status !== false && $status == 'valid') { ?>
@@ -538,13 +543,13 @@ function image_hover_ultimate_license_page() {
                                     wp_nonce_field('image_hover_ultimate_nonce', 'image_hover_ultimate_nonce');
                                     ?>
                                     <input type="submit" class="button-secondary" name="image_hover_ultimate_license_activate" value="<?php _e('Activate License'); ?>"/>
-                                <?php } ?>
+        <?php } ?>
                             </td>
                         </tr>
-                    <?php } ?>
+    <?php } ?>
                 </tbody>
             </table>
-            <?php submit_button(); ?>
+    <?php submit_button(); ?>
 
         </form>
         <?php
@@ -931,8 +936,14 @@ function image_hover_ultimate_license_page() {
                 <p></p>
                 <div class="oxilab-admin-notifications-holder">
                     <div class="oxilab-admin-notifications-alert">
-                        <p>Thank you for using Image Hover Effects Ultimate – Captions Hover with Visual Composer. I Just wanted to see if you have any questions or concerns about my plugins. If you do, Please do not hesitate to <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post">file a bug report</a>.</p>
+                        <p>Thank you for using Image Hover Effects Ultimate – Captions Hover with Visual Composer. I Just wanted to see if you have any questions or concerns about my plugins. If you do, Please do not hesitate to <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post">file a bug report</a>.
                      ';
+        if (is_plugin_active('shortcode-addons/index.php')) {
+            echo '</p>';
+        } else {
+            echo 'You can also try <a target="_blank" href="https://wordpress.org/plugins/shortcode-addons/">Shortcode Addons</a>, All in one package for Wordpress sites.</p>';
+        }
+
         if ($status != 'valid') {
             echo '<p>By the way, did you know we also have a <a href="https://www.oxilab.org/downloads/image-hover-ultimate-pro/">Premium Version</a>? It offers lots of options with automatic update. It also comes with 16/5 personal support.</p>';
         }

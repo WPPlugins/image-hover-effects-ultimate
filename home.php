@@ -19,7 +19,7 @@ if (!empty($_POST['submit']) && is_numeric($_POST['style'])) {
     } else {
         global $wpdb;
         $id = (int) $_POST['style'];
-        $dname = sanitize_text_field($_POST['style-rename']) ;
+        $dname = sanitize_text_field($_POST['style-rename']);
         $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
         $wpdb->update("$table_name", array("name" => $dname), array('id' => $id), array('%s'), array('%d'));
     }
@@ -64,7 +64,9 @@ if (!empty($_POST['export']) && is_numeric($_POST['id'])) {
             $importdata .= '|||OxiAddonsImportFiles|||';
         }
 
-        $jQuery = ' jQuery("#oxi-addons-style-export-data").modal("show"); 
+        $jQuery = 'setTimeout(function () {
+                        jQuery("#oxi-addons-style-export-data").modal("show"); 
+                    }, 500);
                     jQuery(".OxiAddImportDatacontent").on("click", function () {
                         jQuery("#OxiAddImportDatacontent").select();
                         document.execCommand("copy"); 
@@ -72,14 +74,24 @@ if (!empty($_POST['export']) && is_numeric($_POST['id'])) {
                         jQuery("#oxi-addons-style-export-data").modal("hide"); 
                     })';
         wp_add_inline_script('iheu-vendor-bootstrap-jss', $jQuery);
+        if (is_plugin_active('shortcode-addons/index.php')) {
+                $addonsimport ='<div class="alert alert-success">
+                                    Thank you, Import your data at <strong>Import Style</strong> menu.Paste your data and Saved it.
+                              </div>';
+        } else {
+            $addonsimport = '<div class="alert alert-danger">
+                                Kindly install <a href="https://wordpress.org/plugins/shortcode-addons/" target="_blank"><strong>Shortcode addons</strong></a> for import Image hover data. At free version also works to import Style Data. You can also import style from demo layouts at Shortcode Addons Import Style..
+                            </div>';
+        }
         echo '<div class="modal fade" id="oxi-addons-style-export-data" >
                     <div class="modal-dialog">
                         <div class="modal-content">
-                            <div class="modal-header">                    
-                                <h4 class="modal-title">Export Data</h4>
+                            <div class="modal-header">       
                                 <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                <h4 class="modal-title">Export Data</h4>
                             </div>
                             <div class="modal-body">
+                            ' . $addonsimport . '
                              <textarea style="width:100%; min-height:250px" id="OxiAddImportDatacontent" class="oxi-addons-export-data-code">' . $importdata . '</textarea>
                             </div>
                             <div class="modal-footer">
@@ -168,10 +180,10 @@ $data = $wpdb->get_results('SELECT * FROM ' . $wpdb->prefix . 'image_hover_ultim
     jQuery(document).ready(function () {
         jQuery(".OxiAddRename").on("click", function () {
             var id = jQuery(this).attr("value");
-            var data = jQuery("#"+id +"-name").attr("value");
-           jQuery("#style").val(id);
-           jQuery("#style-rename").val(data);
-           jQuery("#iheu-rename-data").modal("show"); 
+            var data = jQuery("#" + id + "-name").attr("value");
+            jQuery("#style").val(id);
+            jQuery("#style-rename").val(data);
+            jQuery("#iheu-rename-data").modal("show");
         });
         jQuery('.orphita-style-delete').submit(function () {
             var status = confirm("Do you Want to Delete?");
