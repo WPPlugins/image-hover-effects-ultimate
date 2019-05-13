@@ -1,14 +1,10 @@
 .image-ultimate-container{
     width: 100%;
     position: relative;
-    display: inline-block;
-    text-align: center;
-    margin: 0 auto;
-    padding: 10px 0;
+    display: flex;
 }
 .image-ultimate-row{
     width: 100%;
-    float:left;
 }
 .image-ultimate-hover a, .image-ultimate-hover a:hover,
 .image-ultimate-hover a:focus, .image-ultimate-hover a:active{

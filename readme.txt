@@ -1,10 +1,10 @@
-=== Image Hover Effects Ultimate - Captions Hover with Visual Composer ===
+=== Image Hover Effects Ultimate - Captions Hover with Visual Composer Extension ===
 Contributors: biplob018
 Donate link: https://www.oxilab.org
 Tags: responsive image effects, awesome css3 effects, awesome image effects,  css3 effects, effects, top image effects for wordpress,  hover effect. 
 Requires at least: 3.0.1
-Stable tag: 8.8
-Tested up to: 5.1.1
+Stable tag: 8.9
+Tested up to: 5.2
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -317,6 +317,9 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Changelog ==
+= 8.9 = 
+*Fixed with Gutenberg
+
 = 8.8 = 
 *Fixed Bugs
 *Added Font Awesome upto 7.1
@@ -421,6 +424,9 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Upgrade Notice ==
+= 8.9 = 
+Fixed with Gutenberg
+
 = 8.8 = 
 Fixed Bugs
 Added Font Awesome upto 7.1

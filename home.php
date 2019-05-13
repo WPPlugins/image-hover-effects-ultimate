@@ -13,6 +13,17 @@ if (!empty($_REQUEST['_wpnonce'])) {
     $nonce = $_REQUEST['_wpnonce'];
 }
 
+
+if (!empty($_POST['delete']) && is_numeric($_POST['id'])) {
+    if (!wp_verify_nonce($nonce, 'image_hover_ultimate_home_delete')) {
+        die('You do not have sufficient permissions to access this page.');
+    } else {
+        global $wpdb;
+        $id = (int) $_POST['id'];
+        $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
+        $wpdb->query($wpdb->prepare("DELETE FROM $table_name WHERE id = %d", $id));
+    }
+}
 if (!empty($_POST['submit']) && is_numeric($_POST['style'])) {
     if (!wp_verify_nonce($nonce, 'iheustyledata')) {
         die('You do not have sufficient permissions to access this page.');
@@ -24,17 +35,6 @@ if (!empty($_POST['submit']) && is_numeric($_POST['style'])) {
         $wpdb->update("$table_name", array("name" => $dname), array('id' => $id), array('%s'), array('%d'));
     }
 }
-if (!empty($_POST['delete']) && is_numeric($_POST['id'])) {
-    if (!wp_verify_nonce($nonce, 'image_hover_ultimate_home_delete')) {
-        die('You do not have sufficient permissions to access this page.');
-    } else {
-        global $wpdb;
-        $id = (int) $_POST['id'];
-        $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
-        $wpdb->query($wpdb->prepare("DELETE FROM $table_name WHERE id = %d", $id));
-    }
-}
-
 if (!empty($_POST['export']) && is_numeric($_POST['id'])) {
     if (!wp_verify_nonce($nonce, 'image_hover_ultimate_home_export')) {
         die('You do not have sufficient permissions to access this page.');
@@ -80,7 +80,7 @@ if (!empty($_POST['export']) && is_numeric($_POST['id'])) {
                               </div>';
         } else {
             $addonsimport = '<div class="alert alert-danger">
-                                Kindly install <a href="https://wordpress.org/plugins/shortcode-addons/" target="_blank"><strong>Shortcode addons</strong></a> for import Image hover data. At free version also works to import Style Data. You can also import style from demo layouts at Shortcode Addons Import Style..
+                                Kindly inatall <a href="https://wordpress.org/plugins/shortcode-addons/" target="_blank"><strong>Shortcode addons</strong></a> for import Image hover data. At free version also works to import Style Data. You can also import style from demo layouts at Shortcode Addons Import Style..
                             </div>';
         }
         echo '<div class="modal fade" id="oxi-addons-style-export-data" >

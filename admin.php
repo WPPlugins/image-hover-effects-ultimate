@@ -891,78 +891,8 @@ function iheu_image_animation_admin_data($data) {
     <?php
 }
 
-function iheu_content_animation_admin_panel($contentanimation) {
+function iheu_font_weight_admin_panel($fontweight) {
     ?>
-    <option value="iheu-no-animation" <?php
-    if ($contentanimation == 'iheu-no-animation') {
-        echo 'selected';
-    }
-    ?>>No Animation</option>
-    <option value="iheu-fade-up" <?php
-    if ($contentanimation == 'iheu-fade-up') {
-        echo 'selected';
-    }
-    ?>>Fade Up</option>
-    <option value="iheu-fade-down" <?php
-    if ($contentanimation == 'iheu-fade-down') {
-        echo 'selected';
-    }
-    ?>>Fade Down</option>
-    <option value="iheu-fade-left" <?php
-    if ($contentanimation == 'iheu-fade-left') {
-        echo 'selected';
-    }
-    ?>>Fade Left</option>
-    <option value="iheu-fade-right" <?php
-    if ($contentanimation == 'iheu-fade-right') {
-        echo 'selected';
-    }
-    ?>>Fade Right</option>
-    <option value="iheu-fade-up-big" <?php
-    if ($contentanimation == 'iheu-fade-up-big') {
-        echo 'selected';
-    }
-    ?>>Fade Up Big</option>
-    <option value="iheu-fade-down-big" <?php
-    if ($contentanimation == 'iheu-fade-down-big') {
-        echo 'selected';
-    }
-    ?>>Fade Down Big</option>
-    <option value="iheu-fade-left-big" <?php
-    if ($contentanimation == 'iheu-fade-left-big') {
-        echo 'selected';
-    }
-    ?>>Fade Left Big</option>
-    <option value="iheu-fade-right-big" <?php
-    if ($contentanimation == 'iheu-fade-right-big') {
-        echo 'selected';
-    }
-    ?>>Fade Right Big</option>
-    <option value="iheu-zoom-in" <?php
-    if ($contentanimation == 'iheu-zoom-in') {
-        echo 'selected';
-    }
-    ?>>Zoom In</option>
-    <option value="iheu-zoom-out" <?php
-    if ($contentanimation == 'iheu-zoom-out') {
-        echo 'selected';
-    }
-    ?>>Zoom Out</option>
-    <option value="iheu-flip-x" <?php
-    if ($contentanimation == 'iheu-flip-x') {
-        echo 'selected';
-    }
-    ?>>Flip X</option>
-    <option value="iheu-flip-y" <?php
-    if ($contentanimation == 'iheu-flip-y') {
-        echo 'selected';
-    }
-    ?>>Flip Y</option>
-            <?php
-        }
-
-        function iheu_font_weight_admin_panel($fontweight) {
-            ?>
     <option value="100"     <?php
     if ($fontweight == '100') {
         echo 'selected';
@@ -1028,5 +958,75 @@ function iheu_content_animation_admin_panel($contentanimation) {
         echo 'selected';
     };
     ?>>Initial</option>
+            <?php
+        }
+
+        function iheu_content_animation_admin_panel($contentanimation) {
+            ?>
+    <option value="iheu-no-animation" <?php
+    if ($contentanimation == 'iheu-no-animation') {
+        echo 'selected';
+    }
+    ?>>No Animation</option>
+    <option value="iheu-fade-up" <?php
+    if ($contentanimation == 'iheu-fade-up') {
+        echo 'selected';
+    }
+    ?>>Fade Up</option>
+    <option value="iheu-fade-down" <?php
+    if ($contentanimation == 'iheu-fade-down') {
+        echo 'selected';
+    }
+    ?>>Fade Down</option>
+    <option value="iheu-fade-left" <?php
+    if ($contentanimation == 'iheu-fade-left') {
+        echo 'selected';
+    }
+    ?>>Fade Left</option>
+    <option value="iheu-fade-right" <?php
+    if ($contentanimation == 'iheu-fade-right') {
+        echo 'selected';
+    }
+    ?>>Fade Right</option>
+    <option value="iheu-fade-up-big" <?php
+    if ($contentanimation == 'iheu-fade-up-big') {
+        echo 'selected';
+    }
+    ?>>Fade Up Big</option>
+    <option value="iheu-fade-down-big" <?php
+    if ($contentanimation == 'iheu-fade-down-big') {
+        echo 'selected';
+    }
+    ?>>Fade Down Big</option>
+    <option value="iheu-fade-left-big" <?php
+    if ($contentanimation == 'iheu-fade-left-big') {
+        echo 'selected';
+    }
+    ?>>Fade Left Big</option>
+    <option value="iheu-fade-right-big" <?php
+    if ($contentanimation == 'iheu-fade-right-big') {
+        echo 'selected';
+    }
+    ?>>Fade Right Big</option>
+    <option value="iheu-zoom-in" <?php
+    if ($contentanimation == 'iheu-zoom-in') {
+        echo 'selected';
+    }
+    ?>>Zoom In</option>
+    <option value="iheu-zoom-out" <?php
+    if ($contentanimation == 'iheu-zoom-out') {
+        echo 'selected';
+    }
+    ?>>Zoom Out</option>
+    <option value="iheu-flip-x" <?php
+    if ($contentanimation == 'iheu-flip-x') {
+        echo 'selected';
+    }
+    ?>>Flip X</option>
+    <option value="iheu-flip-y" <?php
+    if ($contentanimation == 'iheu-flip-y') {
+        echo 'selected';
+    }
+    ?>>Flip Y</option>
     <?php
 }
