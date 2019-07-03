@@ -17,6 +17,12 @@ if (isset($_GET['styleid'])) {
     iheu_media_scripts();
 }
 
+function iheu_media_scripts() {
+    wp_enqueue_media();
+    wp_register_script('iheu_media_scripts', plugins_url('css-js/media-lib-uploader-js.js', __FILE__));
+    wp_enqueue_script('iheu_media_scripts');
+}
+
 function iheu_vendor_js_css($data) {
     wp_enqueue_style('Open+Sans', 'https://fonts.googleapis.com/css?family=Open+Sans');
     wp_enqueue_style('iheu-vendor-style', plugins_url('css-js/style.css', __FILE__));
@@ -41,10 +47,74 @@ function iheu_vendor_js_css($data) {
     wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
 }
 
-function iheu_media_scripts() {
-    wp_enqueue_media();
-    wp_register_script('iheu_media_scripts', plugins_url('css-js/media-lib-uploader-js.js', __FILE__));
-    wp_enqueue_script('iheu_media_scripts');
+function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hoverimage, $itemid) {
+    ?>
+    <div id="iheb-add-new-item-data" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <form method="POST">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Add or Modify Form of Image Hover</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="ctu-title">Title</label>
+                            <input type="text "class="form-control" id="iheu-title" name="iheu-title" value="<?php echo iheu_html_special_charecter($title); ?>">
+                            <small class="form-text text-muted">Add Your Image Hover Title.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="ctu-details">Description:</label>
+                            <textarea class="form-control" rows="4" id="iheu-desc" name="iheu-desc"><?php echo iheu_html_special_charecter($files); ?></textarea>
+                            <small class="form-text text-muted">Add Your Description Unless make it blank.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="iheu-link">Link</label>
+                            <input type="text "class="form-control" id="iheu-link" name="iheu-link" value="<?php echo $link; ?>">
+                            <small class="form-text text-muted">Add Your Desire Link or Url Unless make it blank</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="iheu-bottom">Bottom Text</label>
+                            <input type="text "class="form-control" id="iheu-bottom" name="iheu-bottom" value="<?php echo iheu_html_special_charecter($bottom); ?>">
+                            <small class="form-text text-muted">Add Bottom text If you Need Unless make it blank</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="ctu-title">Image Url</label>
+                            <div class="col-xs-12-div">
+                                <div class="col-xs-8-div">
+                                    <input type="text "class="form-control" id="iheu-image-upload-url" name="iheu-image-upload-url" value="<?php echo $image; ?>">
+                                </div>
+                                <div class="col-xs-4-div">
+                                    <button type="button" id="iheu-image-upload-button" name="iheu-image-upload-button" class="btn btn-default">Upload Image</button>
+                                </div>
+                            </div>
+                            <small class="form-text text-muted">Add or Modify Your Image link.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="ctu-title" class="iheu-hover-image-upload-url">Hover Background Image</label>
+                            <div class="col-xs-12-div">
+                                <div class="col-xs-8-div">
+                                    <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
+                                </div>
+                                <div class="col-xs-4-div">
+                                    <button type="button" id="iheu-hover-image-upload-button" name="iheu-hover-image-upload-button" class="btn btn-default">Upload Image</button>
+                                </div>
+                            </div>
+                            <small class="form-text text-muted">This Image will shown as Background image on Hover Image.</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                        <?php wp_nonce_field("iheuitemdata") ?>
+                        <input type="submit" class="btn btn-primary" id="item-submit" name="submit" value="submit">
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+    <?php
 }
 
 function iheu_admin_style_panel_tab2($styleid, $listdata) {
@@ -129,76 +199,6 @@ function iheu_admin_style_panel_tab2($styleid, $listdata) {
                 </form>
             </div>
         </div>   
-    </div>
-    <?php
-}
-
-function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hoverimage, $itemid) {
-    ?>
-    <div id="iheb-add-new-item-data" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-            <form method="POST">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h4 class="modal-title">Add or Modify Form of Image Hover</h4>
-                    </div>
-                    <div class="modal-body">
-                        <div class="form-group">
-                            <label for="ctu-title">Title</label>
-                            <input type="text "class="form-control" id="iheu-title" name="iheu-title" value="<?php echo iheu_html_special_charecter($title); ?>">
-                            <small class="form-text text-muted">Add Your Image Hover Title.</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="ctu-details">Description:</label>
-                            <textarea class="form-control" rows="4" id="iheu-desc" name="iheu-desc"><?php echo iheu_html_special_charecter($files); ?></textarea>
-                            <small class="form-text text-muted">Add Your Description Unless make it blank.</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="iheu-link">Link</label>
-                            <input type="text "class="form-control" id="iheu-link" name="iheu-link" value="<?php echo $link; ?>">
-                            <small class="form-text text-muted">Add Your Desire Link or Url Unless make it blank</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="iheu-bottom">Bottom Text</label>
-                            <input type="text "class="form-control" id="iheu-bottom" name="iheu-bottom" value="<?php echo iheu_html_special_charecter($bottom); ?>">
-                            <small class="form-text text-muted">Add Bottom text If you Need Unless make it blank</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="ctu-title">Image Url</label>
-                            <div class="col-xs-12-div">
-                                <div class="col-xs-8-div">
-                                    <input type="text "class="form-control" id="iheu-image-upload-url" name="iheu-image-upload-url" value="<?php echo $image; ?>">
-                                </div>
-                                <div class="col-xs-4-div">
-                                    <button type="button" id="iheu-image-upload-button" name="iheu-image-upload-button" class="btn btn-default">Upload Image</button>
-                                </div>
-                            </div>
-                            <small class="form-text text-muted">Add or Modify Your Image link.</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="ctu-title" class="iheu-hover-image-upload-url">Hover Background Image</label>
-                            <div class="col-xs-12-div">
-                                <div class="col-xs-8-div">
-                                    <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
-                                </div>
-                                <div class="col-xs-4-div">
-                                    <button type="button" id="iheu-hover-image-upload-button" name="iheu-hover-image-upload-button" class="btn btn-default">Upload Image</button>
-                                </div>
-                            </div>
-                            <small class="form-text text-muted">This Image will shown as Background image on Hover Image.</small>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">
-                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-                        <?php wp_nonce_field("iheuitemdata") ?>
-                        <input type="submit" class="btn btn-primary" id="item-submit" name="submit" value="submit">
-                    </div>
-                </div>
-            </form>
-
-        </div>
     </div>
     <?php
 }

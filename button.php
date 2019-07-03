@@ -26,53 +26,43 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |44|button-height-width |40|button-margin-right |7|';
-    }
-    if ($_POST['style'] == 'button-2') {
+    } else if ($_POST['style'] == 'button-2') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |40|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-3') {
+    } else if ($_POST['style'] == 'button-3') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-4') {
+    } else if ($_POST['style'] == 'button-4') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-5') {
+    } else if ($_POST['style'] == 'button-5') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-6') {
+    } else if ($_POST['style'] == 'button-6') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-7') {
+    } else if ($_POST['style'] == 'button-7') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-8') {
+    } else if ($_POST['style'] == 'button-8') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-9') {
+    } else if ($_POST['style'] == 'button-9') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-10') {
+    } else if ($_POST['style'] == 'button-10') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
-    }
-    if ($_POST['style'] == 'button-11') {
+    } else if ($_POST['style'] == 'button-11') {
         $name = sanitize_text_field($_POST['style-name']);
         $style_name = sanitize_text_field($_POST['style']);
         $css = 'iheu-item |image-ultimate-responsive-1|image-radius |50|image-width |250|image-height |250|image-margin |20|image-padding |30|background-color |rgba(0, 146, 194, 0.5)|content-alignment ||open-in-new-tab ||image-animation |pulse|animation-durations |1|content-animation ||inner-shadow |0|inner-shadow-color |rgba(0, 146, 194, 0.3)|box-shadow ||box-shadow-color ||heading-font-size ||heading-font-color ||heading-font-familly ||heading-font-weight ||heading-underline ||heading-padding-bottom ||heading-margin-bottom ||desc-font-size ||desc-font-color ||desc-font-familly ||desc-font-weight ||desc-padding-bottom ||bottom-font-size ||bottom-font-color ||bottom-font-background ||bottom-font-familly ||bottom-font-weight ||bottom-hover-color ||bottom-hover-background ||bottom-border-radius ||bottom-padding-top-bottom ||bottom-padding-left-right ||bottom-align ||bottom-margin-left ||bottom-margin-right ||iheu-css ||button-font-size |18|button-font-color |#7e009e|button-font-background |rgba(255, 255, 255, 1)|button-hover-color |#ffffff|button-hover-background |rgba(126, 0, 158, 1)|button-border-radius |46|button-height-width |40|button-margin-right |7|iheu-directions |left_to_right|';
@@ -97,7 +87,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
 }
 ?>
 <div class="wrap">
-    <?php echo iheu_promote_free(); ?>
+<?php echo iheu_promote_free(); ?>
     <div class="iheu-admin-wrapper">
         <div class="iheu-admin-row">
             <h1>Select Style</h1>
@@ -151,7 +141,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 1 <span>Single Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 1); ?>
+<?php echo iheudatainputid('button', 1); ?>
                         </div>
                     </div>
                 </div>
@@ -201,7 +191,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 2 <span>4 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 2); ?>
+<?php echo iheudatainputid('button', 2); ?>
                         </div>
                     </div>
                 </div>
@@ -254,7 +244,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 3 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 3); ?>
+<?php echo iheudatainputid('button', 3); ?>
                         </div>
                     </div>
                 </div>
@@ -305,7 +295,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 4 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 4); ?>
+<?php echo iheudatainputid('button', 4); ?>
                         </div>
                     </div>
                 </div>
@@ -358,7 +348,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 5 <span>3 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 5); ?>
+<?php echo iheudatainputid('button', 5); ?>
                         </div>
                     </div>
                 </div>
@@ -411,7 +401,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Button Effects 6 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 6); ?>
+<?php echo iheudatainputid('button', 6); ?>
                         </div>
                     </div>
                 </div>
@@ -464,7 +454,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Button Effects 7 <span>2 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 7); ?>
+<?php echo iheudatainputid('button', 7); ?>
                         </div>
                     </div>
                 </div>
@@ -517,7 +507,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 8 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 8); ?>
+<?php echo iheudatainputid('button', 8); ?>
                         </div>
                     </div>
                 </div>
@@ -568,7 +558,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Style 9 <span>2 Effects</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 9); ?>
+<?php echo iheudatainputid('button', 9); ?>
                         </div>
                     </div>
                 </div>
@@ -625,7 +615,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Button Effects 10 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 10); ?>
+<?php echo iheudatainputid('button', 10); ?>
                         </div>
                     </div>
                 </div>
@@ -680,7 +670,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                             Button Effects 11 <span>4 Layout</span>
                         </div>
                         <div class="iheb-admin-style-select-panel-bottom-right">
-                            <?php echo iheudatainputid('button', 11); ?>
+<?php echo iheudatainputid('button', 11); ?>
                         </div>
                     </div>
                 </div>
@@ -706,7 +696,7 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'Save') {
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <?php wp_nonce_field("iheustyledata") ?>
+<?php wp_nonce_field("iheustyledata") ?>
                     <input type="hidden" name="style" id="style" value="">
                     <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
                     <input type="submit" class="btn btn-primary" name="submit" value="Save">
