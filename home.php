@@ -12,6 +12,17 @@ global $wpdb;
 if (!empty($_REQUEST['_wpnonce'])) {
     $nonce = $_REQUEST['_wpnonce'];
 }
+
+if (!empty($_POST['delete']) && is_numeric($_POST['id'])) {
+    if (!wp_verify_nonce($nonce, 'image_hover_ultimate_home_delete')) {
+        die('You do not have sufficient permissions to access this page.');
+    } else {
+        global $wpdb;
+        $id = (int) $_POST['id'];
+        $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
+        $wpdb->query($wpdb->prepare("DELETE FROM $table_name WHERE id = %d", $id));
+    }
+}
 if (!empty($_POST['export']) && is_numeric($_POST['id'])) {
     if (!wp_verify_nonce($nonce, 'image_hover_ultimate_home_export')) {
         die('You do not have sufficient permissions to access this page.');
@@ -81,16 +92,6 @@ if (!empty($_POST['export']) && is_numeric($_POST['id'])) {
     }
 }
 
-if (!empty($_POST['delete']) && is_numeric($_POST['id'])) {
-    if (!wp_verify_nonce($nonce, 'image_hover_ultimate_home_delete')) {
-        die('You do not have sufficient permissions to access this page.');
-    } else {
-        global $wpdb;
-        $id = (int) $_POST['id'];
-        $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
-        $wpdb->query($wpdb->prepare("DELETE FROM $table_name WHERE id = %d", $id));
-    }
-}
 if (!empty($_POST['submit']) && is_numeric($_POST['style'])) {
     if (!wp_verify_nonce($nonce, 'iheustyledata')) {
         die('You do not have sufficient permissions to access this page.');

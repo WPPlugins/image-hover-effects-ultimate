@@ -2,21 +2,6 @@
 if (!defined('ABSPATH'))
     exit;
 
-if (!isset($_GET['styleid'])) {
-    iheu_vendor_js_css('new');
-    wp_enqueue_style('general-style', plugins_url('css-js/general-style.css', __FILE__));
-    include image_hover_ultimate_plugin_url . 'public/style-new.php';
-}
-if (isset($_GET['styleid'])) {
-    iheu_vendor_js_css('style');
-    $id = $_GET['styleid'];
-    global $wpdb;
-    $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
-    $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d ", $id), ARRAY_A);
-    include image_hover_ultimate_plugin_url . 'public/' . $styledata['style_name'] . '.php';
-    iheu_media_scripts();
-}
-
 function iheu_media_scripts() {
     wp_enqueue_media();
     wp_register_script('iheu_media_scripts', plugins_url('css-js/media-lib-uploader-js.js', __FILE__));
@@ -47,74 +32,19 @@ function iheu_vendor_js_css($data) {
     wp_enqueue_script('iheu-viewportchecker', plugins_url('public/viewportchecker.js', __FILE__));
 }
 
-function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hoverimage, $itemid) {
-    ?>
-    <div id="iheb-add-new-item-data" class="modal fade" role="dialog">
-        <div class="modal-dialog">
-            <form method="POST">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h4 class="modal-title">Add or Modify Form of Image Hover</h4>
-                    </div>
-                    <div class="modal-body">
-                        <div class="form-group">
-                            <label for="ctu-title">Title</label>
-                            <input type="text "class="form-control" id="iheu-title" name="iheu-title" value="<?php echo iheu_html_special_charecter($title); ?>">
-                            <small class="form-text text-muted">Add Your Image Hover Title.</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="ctu-details">Description:</label>
-                            <textarea class="form-control" rows="4" id="iheu-desc" name="iheu-desc"><?php echo iheu_html_special_charecter($files); ?></textarea>
-                            <small class="form-text text-muted">Add Your Description Unless make it blank.</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="iheu-link">Link</label>
-                            <input type="text "class="form-control" id="iheu-link" name="iheu-link" value="<?php echo $link; ?>">
-                            <small class="form-text text-muted">Add Your Desire Link or Url Unless make it blank</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="iheu-bottom">Bottom Text</label>
-                            <input type="text "class="form-control" id="iheu-bottom" name="iheu-bottom" value="<?php echo iheu_html_special_charecter($bottom); ?>">
-                            <small class="form-text text-muted">Add Bottom text If you Need Unless make it blank</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="ctu-title">Image Url</label>
-                            <div class="col-xs-12-div">
-                                <div class="col-xs-8-div">
-                                    <input type="text "class="form-control" id="iheu-image-upload-url" name="iheu-image-upload-url" value="<?php echo $image; ?>">
-                                </div>
-                                <div class="col-xs-4-div">
-                                    <button type="button" id="iheu-image-upload-button" name="iheu-image-upload-button" class="btn btn-default">Upload Image</button>
-                                </div>
-                            </div>
-                            <small class="form-text text-muted">Add or Modify Your Image link.</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="ctu-title" class="iheu-hover-image-upload-url">Hover Background Image</label>
-                            <div class="col-xs-12-div">
-                                <div class="col-xs-8-div">
-                                    <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
-                                </div>
-                                <div class="col-xs-4-div">
-                                    <button type="button" id="iheu-hover-image-upload-button" name="iheu-hover-image-upload-button" class="btn btn-default">Upload Image</button>
-                                </div>
-                            </div>
-                            <small class="form-text text-muted">This Image will shown as Background image on Hover Image.</small>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">
-                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-                        <?php wp_nonce_field("iheuitemdata") ?>
-                        <input type="submit" class="btn btn-primary" id="item-submit" name="submit" value="submit">
-                    </div>
-                </div>
-            </form>
-
-        </div>
-    </div>
-    <?php
+if (!isset($_GET['styleid'])) {
+    iheu_vendor_js_css('new');
+    wp_enqueue_style('general-style', plugins_url('css-js/general-style.css', __FILE__));
+    include image_hover_ultimate_plugin_url . 'public/style-new.php';
+}
+if (isset($_GET['styleid'])) {
+    iheu_vendor_js_css('style');
+    $id = $_GET['styleid'];
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'image_hover_ultimate_style';
+    $styledata = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE id = %d ", $id), ARRAY_A);
+    include image_hover_ultimate_plugin_url . 'public/' . $styledata['style_name'] . '.php';
+    iheu_media_scripts();
 }
 
 function iheu_admin_style_panel_tab2($styleid, $listdata) {
@@ -182,13 +112,13 @@ function iheu_admin_style_panel_tab2($styleid, $listdata) {
                             <div class="alert text-center" id="orphita-drag-saving">
                                 <i class="fa fa-spinner fa-spin"></i>
                             </div>
-                            <?php
-                            echo ' <ul class="list-group" id="orphita-drag-drop">';
-                            foreach ($listdata as $value) {
-                                echo '<li class="list-group-item" id ="' . $value['id'] . '"><img src="' . $value['image'] . '"  width="80"></li>';
-                            }
-                            echo '</ul>';
-                            ?>
+    <?php
+    echo ' <ul class="list-group" id="orphita-drag-drop">';
+    foreach ($listdata as $value) {
+        echo '<li class="list-group-item" id ="' . $value['id'] . '"><img src="' . $value['image'] . '"  width="80"></li>';
+    }
+    echo '</ul>';
+    ?>
                         </div>
                         <div class="modal-footer">    
                             <input type="hidden" name="iheu-ajax-nonce" id="iheu-ajax-nonce" value="<?php echo wp_create_nonce("iheu_ajax_data"); ?>"/>
@@ -488,26 +418,96 @@ function iheu_jquery_file_pass($styleid) {
     <?php
 }
 
+function iheu_admin_style_item_data($title, $files, $link, $bottom, $image, $hoverimage, $itemid) {
+    ?>
+    <div id="iheb-add-new-item-data" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <form method="POST">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Add or Modify Form of Image Hover</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="ctu-title">Title</label>
+                            <input type="text "class="form-control" id="iheu-title" name="iheu-title" value="<?php echo iheu_html_special_charecter($title); ?>">
+                            <small class="form-text text-muted">Add Your Image Hover Title.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="ctu-details">Description:</label>
+                            <textarea class="form-control" rows="4" id="iheu-desc" name="iheu-desc"><?php echo iheu_html_special_charecter($files); ?></textarea>
+                            <small class="form-text text-muted">Add Your Description Unless make it blank.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="iheu-link">Link</label>
+                            <input type="text "class="form-control" id="iheu-link" name="iheu-link" value="<?php echo $link; ?>">
+                            <small class="form-text text-muted">Add Your Desire Link or Url Unless make it blank</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="iheu-bottom">Bottom Text</label>
+                            <input type="text "class="form-control" id="iheu-bottom" name="iheu-bottom" value="<?php echo iheu_html_special_charecter($bottom); ?>">
+                            <small class="form-text text-muted">Add Bottom text If you Need Unless make it blank</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="ctu-title">Image Url</label>
+                            <div class="col-xs-12-div">
+                                <div class="col-xs-8-div">
+                                    <input type="text "class="form-control" id="iheu-image-upload-url" name="iheu-image-upload-url" value="<?php echo $image; ?>">
+                                </div>
+                                <div class="col-xs-4-div">
+                                    <button type="button" id="iheu-image-upload-button" name="iheu-image-upload-button" class="btn btn-default">Upload Image</button>
+                                </div>
+                            </div>
+                            <small class="form-text text-muted">Add or Modify Your Image link.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="ctu-title" class="iheu-hover-image-upload-url">Hover Background Image</label>
+                            <div class="col-xs-12-div">
+                                <div class="col-xs-8-div">
+                                    <input type="text "class="form-control" id="iheu-hover-image-upload-url" name="iheu-hover-image-upload-url" value="<?php echo $hoverimage; ?>">
+                                </div>
+                                <div class="col-xs-4-div">
+                                    <button type="button" id="iheu-hover-image-upload-button" name="iheu-hover-image-upload-button" class="btn btn-default">Upload Image</button>
+                                </div>
+                            </div>
+                            <small class="form-text text-muted">This Image will shown as Background image on Hover Image.</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="hidden" id="item-id" name="item-id" value="<?php echo $itemid ?>">
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                        <?php wp_nonce_field("iheuitemdata") ?>
+                        <input type="submit" class="btn btn-primary" id="item-submit" name="submit" value="submit">
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+    <?php
+}
+
 function iheu_button_left_admin_panel($styledata) {
     ?>
     <div class="col-sm-6 nopadding">
         <select class="form-control" id="bottom-align" name="bottom-align">
             <option value="float: left;"     <?php
-            $bottomalign = $styledata[77];
-            if ($bottomalign == 'float: left;') {
-                echo 'selected';
-            };
-            ?>>Left</option>
+    $bottomalign = $styledata[77];
+    if ($bottomalign == 'float: left;') {
+        echo 'selected';
+    };
+    ?>>Left</option>
             <option value="margin: 0 auto;"     <?php
-            if ($bottomalign == 'margin: 0 auto;') {
-                echo 'selected';
-            };
-            ?>>Center</option>
+        if ($bottomalign == 'margin: 0 auto;') {
+            echo 'selected';
+        };
+    ?>>Center</option>
             <option value="float: right;"     <?php
-            if ($bottomalign == 'float: right;') {
-                echo 'selected';
-            };
-            ?>>Right</option>
+        if ($bottomalign == 'float: right;') {
+            echo 'selected';
+        };
+    ?>>Right</option>
         </select>
     </div>
     <?php
@@ -522,10 +522,10 @@ function iheu_headign_underline_admin_panel($data) {
     }
     ?>">
         <input type="radio" name="heading-underline" id="heading-underline-yes" autocomplete="off"  value="yes" <?php
-        if ($data == 'yes') {
-            echo 'checked';
-        }
-        ?>> Yes
+    if ($data == 'yes') {
+        echo 'checked';
+    }
+    ?>> Yes
     </label>
     <label class="btn btn-info <?php
     if ($data == 'no') {
@@ -533,10 +533,10 @@ function iheu_headign_underline_admin_panel($data) {
     }
     ?>">
         <input type="radio" name="heading-underline" id="heading-underline-no" autocomplete="off" value="no" <?php
-        if ($data == 'no') {
-            echo 'checked';
-        }
-        ?>> No
+    if ($data == 'no') {
+        echo 'checked';
+    }
+    ?>> No
     </label>
 
     <?php
@@ -548,50 +548,50 @@ function iheu_content_alignment_admin_data($data) {
     <div class="col-sm-6 nopadding">
         <select class="form-control" id="content-alignment" name="content-alignment">
             <option <?php
-            if ($data == 'vertical-align: top;text-align: left;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: top;text-align: left;">Top Left</option>
+    if ($data == 'vertical-align: top;text-align: left;') {
+        echo 'selected';
+    }
+    ?> value="vertical-align: top;text-align: left;">Top Left</option>
             <option <?php
-            if ($data == 'vertical-align: top;text-align: center;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: top;text-align: center;">Top Center</option>
+        if ($data == 'vertical-align: top;text-align: center;') {
+            echo 'selected';
+        }
+    ?> value="vertical-align: top;text-align: center;">Top Center</option>
             <option <?php
-            if ($data == 'vertical-align: top;text-align: right;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: top;text-align: right;">Top Right</option>
+        if ($data == 'vertical-align: top;text-align: right;') {
+            echo 'selected';
+        }
+    ?> value="vertical-align: top;text-align: right;">Top Right</option>
             <option <?php
-            if ($data == 'vertical-align: middle;text-align: left;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: middle;text-align: left;">Middle Left</option>
+        if ($data == 'vertical-align: middle;text-align: left;') {
+            echo 'selected';
+        }
+    ?> value="vertical-align: middle;text-align: left;">Middle Left</option>
             <option <?php
-            if ($data == 'vertical-align: middle;text-align: center;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: middle;text-align: center;">Middle Center</option>
+        if ($data == 'vertical-align: middle;text-align: center;') {
+            echo 'selected';
+        }
+    ?> value="vertical-align: middle;text-align: center;">Middle Center</option>
             <option <?php
-            if ($data == 'vertical-align: middle;text-align: right;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: middle;text-align: right;">Middle Right</option>
+        if ($data == 'vertical-align: middle;text-align: right;') {
+            echo 'selected';
+        }
+    ?> value="vertical-align: middle;text-align: right;">Middle Right</option>
             <option <?php
-            if ($data == 'vertical-align: bottom;text-align: left;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: bottom;text-align: left;">Bottom Left</option>
+        if ($data == 'vertical-align: bottom;text-align: left;') {
+            echo 'selected';
+        }
+    ?> value="vertical-align: bottom;text-align: left;">Bottom Left</option>
             <option <?php
-            if ($data == 'vertical-align: bottom;text-align: center;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: bottom;text-align: center;">Bottom Center</option>
+        if ($data == 'vertical-align: bottom;text-align: center;') {
+            echo 'selected';
+        }
+    ?> value="vertical-align: bottom;text-align: center;">Bottom Center</option>
             <option <?php
-            if ($data == 'vertical-align: bottom;text-align: right;') {
-                echo 'selected';
-            }
-            ?> value="vertical-align: bottom;text-align: right;">Bottom Right</option>
+        if ($data == 'vertical-align: bottom;text-align: right;') {
+            echo 'selected';
+        }
+    ?> value="vertical-align: bottom;text-align: right;">Bottom Right</option>
         </select>
     </div>
     <?php
@@ -647,245 +647,245 @@ function iheu_image_animation_admin_data($data) {
     ?>
     <optgroup label="No Animation">
         <option <?php
-        if ($data == '') {
-            echo 'selected';
-        }
-        ?> value="">No Animation</option>
+    if ($data == '') {
+        echo 'selected';
+    }
+    ?> value="">No Animation</option>
     <optgroup label="Attention Seekers">
         <option <?php
-        if ($data == 'bounce') {
-            echo 'selected';
-        }
-        ?> value="bounce">bounce</option>
+    if ($data == 'bounce') {
+        echo 'selected';
+    }
+    ?> value="bounce">bounce</option>
         <option <?php
-        if ($data == 'flash') {
-            echo 'selected';
-        }
-        ?> value="flash">flash</option>
+    if ($data == 'flash') {
+        echo 'selected';
+    }
+    ?> value="flash">flash</option>
         <option <?php
-        if ($data == 'pulse') {
-            echo 'selected';
-        }
-        ?> value="pulse">pulse</option>
+    if ($data == 'pulse') {
+        echo 'selected';
+    }
+    ?> value="pulse">pulse</option>
         <option <?php
-        if ($data == 'rubberBand') {
-            echo 'selected';
-        }
-        ?> value="rubberBand">rubberBand</option>
+    if ($data == 'rubberBand') {
+        echo 'selected';
+    }
+    ?> value="rubberBand">rubberBand</option>
         <option <?php
-        if ($data == 'shake') {
-            echo 'selected';
-        }
-        ?> value="shake">shake</option>
+    if ($data == 'shake') {
+        echo 'selected';
+    }
+    ?> value="shake">shake</option>
         <option <?php
-        if ($data == 'swing') {
-            echo 'selected';
-        }
-        ?> value="swing">swing</option>
+    if ($data == 'swing') {
+        echo 'selected';
+    }
+    ?> value="swing">swing</option>
         <option <?php
-        if ($data == 'tada') {
-            echo 'selected';
-        }
-        ?> value="tada">tada</option>
+    if ($data == 'tada') {
+        echo 'selected';
+    }
+    ?> value="tada">tada</option>
         <option <?php
-        if ($data == 'wobble') {
-            echo 'selected';
-        }
-        ?> value="wobble">wobble</option>
+    if ($data == 'wobble') {
+        echo 'selected';
+    }
+    ?> value="wobble">wobble</option>
         <option <?php
-        if ($data == 'jello') {
-            echo 'selected';
-        }
-        ?> value="jello">jello</option>
+    if ($data == 'jello') {
+        echo 'selected';
+    }
+    ?> value="jello">jello</option>
     </optgroup>
     <optgroup label="Bouncing Entrances">
         <option <?php
-        if ($data == 'bounceIn') {
-            echo 'selected';
-        }
-        ?> value="bounceIn">bounceIn</option>
+    if ($data == 'bounceIn') {
+        echo 'selected';
+    }
+    ?> value="bounceIn">bounceIn</option>
         <option <?php
-        if ($data == 'bounceInDown') {
-            echo 'selected';
-        }
-        ?> value="bounceInDown">bounceInDown</option>
+    if ($data == 'bounceInDown') {
+        echo 'selected';
+    }
+    ?> value="bounceInDown">bounceInDown</option>
         <option <?php
-        if ($data == 'bounceInLeft') {
-            echo 'selected';
-        }
-        ?> value="bounceInLeft">bounceInLeft</option>
+    if ($data == 'bounceInLeft') {
+        echo 'selected';
+    }
+    ?> value="bounceInLeft">bounceInLeft</option>
         <option <?php
-        if ($data == 'bounceInRight') {
-            echo 'selected';
-        }
-        ?> value="bounceInRight">bounceInRight</option>
+    if ($data == 'bounceInRight') {
+        echo 'selected';
+    }
+    ?> value="bounceInRight">bounceInRight</option>
         <option <?php
-        if ($data == 'bounceInUp') {
-            echo 'selected';
-        }
-        ?> value="bounceInUp">bounceInUp</option>
+    if ($data == 'bounceInUp') {
+        echo 'selected';
+    }
+    ?> value="bounceInUp">bounceInUp</option>
     </optgroup>
     <optgroup label="Fading Entrances">
         <option <?php
-        if ($data == 'fadeIn') {
-            echo 'selected';
-        }
-        ?> value="fadeIn">fadeIn</option>
+    if ($data == 'fadeIn') {
+        echo 'selected';
+    }
+    ?> value="fadeIn">fadeIn</option>
         <option <?php
-        if ($data == 'fadeInDown') {
-            echo 'selected';
-        }
-        ?> value="fadeInDown">fadeInDown</option>
+    if ($data == 'fadeInDown') {
+        echo 'selected';
+    }
+    ?> value="fadeInDown">fadeInDown</option>
         <option <?php
-        if ($data == 'fadeInDownBig') {
-            echo 'selected';
-        }
-        ?> value="fadeInDownBig">fadeInDownBig</option>
+    if ($data == 'fadeInDownBig') {
+        echo 'selected';
+    }
+    ?> value="fadeInDownBig">fadeInDownBig</option>
         <option <?php
-        if ($data == 'fadeInLeft') {
-            echo 'selected';
-        }
-        ?> value="fadeInLeft">fadeInLeft</option>
+    if ($data == 'fadeInLeft') {
+        echo 'selected';
+    }
+    ?> value="fadeInLeft">fadeInLeft</option>
         <option <?php
-        if ($data == 'fadeInLeftBig') {
-            echo 'selected';
-        }
-        ?> value="fadeInLeftBig">fadeInLeftBig</option>
+    if ($data == 'fadeInLeftBig') {
+        echo 'selected';
+    }
+    ?> value="fadeInLeftBig">fadeInLeftBig</option>
         <option <?php
-        if ($data == 'fadeInRight') {
-            echo 'selected';
-        }
-        ?> value="fadeInRight">fadeInRight</option>
+    if ($data == 'fadeInRight') {
+        echo 'selected';
+    }
+    ?> value="fadeInRight">fadeInRight</option>
         <option <?php
-        if ($data == 'fadeInRightBig') {
-            echo 'selected';
-        }
-        ?> value="fadeInRightBig">fadeInRightBig</option>
+    if ($data == 'fadeInRightBig') {
+        echo 'selected';
+    }
+    ?> value="fadeInRightBig">fadeInRightBig</option>
         <option <?php
-        if ($data == 'fadeInUp') {
-            echo 'selected';
-        }
-        ?> value="fadeInUp">fadeInUp</option>
+    if ($data == 'fadeInUp') {
+        echo 'selected';
+    }
+    ?> value="fadeInUp">fadeInUp</option>
         <option <?php
-        if ($data == 'fadeInUpBig') {
-            echo 'selected';
-        }
-        ?> value="fadeInUpBig">fadeInUpBig</option>
+    if ($data == 'fadeInUpBig') {
+        echo 'selected';
+    }
+    ?> value="fadeInUpBig">fadeInUpBig</option>
     </optgroup>
     <optgroup label="Flippers">
         <option <?php
-        if ($data == 'flip') {
-            echo 'selected';
-        }
-        ?> value="flip">flip</option>
+    if ($data == 'flip') {
+        echo 'selected';
+    }
+    ?> value="flip">flip</option>
         <option <?php
-        if ($data == 'flipInX') {
-            echo 'selected';
-        }
-        ?> value="flipInX">flipInX</option>
+    if ($data == 'flipInX') {
+        echo 'selected';
+    }
+    ?> value="flipInX">flipInX</option>
         <option <?php
-        if ($data == 'flipInY') {
-            echo 'selected';
-        }
-        ?> value="flipInY">flipInY</option>
+    if ($data == 'flipInY') {
+        echo 'selected';
+    }
+    ?> value="flipInY">flipInY</option>
     </optgroup>
 
     <optgroup label="Lightspeed">
         <option <?php
-        if ($data == 'lightSpeedIn') {
-            echo 'selected';
-        }
-        ?> value="lightSpeedIn">lightSpeedIn</option>
+    if ($data == 'lightSpeedIn') {
+        echo 'selected';
+    }
+    ?> value="lightSpeedIn">lightSpeedIn</option>
     </optgroup>
 
     <optgroup label="Rotating Entrances">
         <option <?php
-        if ($data == 'rotateIn') {
-            echo 'selected';
-        }
-        ?> value="rotateIn">rotateIn</option>
+    if ($data == 'rotateIn') {
+        echo 'selected';
+    }
+    ?> value="rotateIn">rotateIn</option>
         <option <?php
-        if ($data == 'rotateInDownLeft') {
-            echo 'selected';
-        }
-        ?> value="rotateInDownLeft">rotateInDownLeft</option>
+    if ($data == 'rotateInDownLeft') {
+        echo 'selected';
+    }
+    ?> value="rotateInDownLeft">rotateInDownLeft</option>
         <option <?php
-        if ($data == 'rotateInDownRight') {
-            echo 'selected';
-        }
-        ?> value="rotateInDownRight">rotateInDownRight</option>
+    if ($data == 'rotateInDownRight') {
+        echo 'selected';
+    }
+    ?> value="rotateInDownRight">rotateInDownRight</option>
         <option <?php
-        if ($data == 'rotateInUpLeft') {
-            echo 'selected';
-        }
-        ?> value="rotateInUpLeft">rotateInUpLeft</option>
+    if ($data == 'rotateInUpLeft') {
+        echo 'selected';
+    }
+    ?> value="rotateInUpLeft">rotateInUpLeft</option>
         <option <?php
-        if ($data == 'rotateInUpRight') {
-            echo 'selected';
-        }
-        ?> value="rotateInUpRight">rotateInUpRight</option>
+    if ($data == 'rotateInUpRight') {
+        echo 'selected';
+    }
+    ?> value="rotateInUpRight">rotateInUpRight</option>
     </optgroup>
     <optgroup label="Sliding Entrances">
         <option <?php
-        if ($data == 'slideInUp') {
-            echo 'selected';
-        }
-        ?> value="slideInUp">slideInUp</option>
+    if ($data == 'slideInUp') {
+        echo 'selected';
+    }
+    ?> value="slideInUp">slideInUp</option>
         <option <?php
-        if ($data == 'slideInDown') {
-            echo 'selected';
-        }
-        ?> value="slideInDown">slideInDown</option>
+    if ($data == 'slideInDown') {
+        echo 'selected';
+    }
+    ?> value="slideInDown">slideInDown</option>
         <option <?php
-        if ($data == 'slideInLeft') {
-            echo 'selected';
-        }
-        ?> value="slideInLeft">slideInLeft</option>
+    if ($data == 'slideInLeft') {
+        echo 'selected';
+    }
+    ?> value="slideInLeft">slideInLeft</option>
         <option <?php
-        if ($data == 'slideInRight') {
-            echo 'selected';
-        }
-        ?> value="slideInRight">slideInRight</option>
+    if ($data == 'slideInRight') {
+        echo 'selected';
+    }
+    ?> value="slideInRight">slideInRight</option>
     </optgroup>
     <optgroup label="Zoom Entrances">
         <option <?php
-        if ($data == 'zoomIn') {
-            echo 'selected';
-        }
-        ?> value="zoomIn">zoomIn</option>
+    if ($data == 'zoomIn') {
+        echo 'selected';
+    }
+    ?> value="zoomIn">zoomIn</option>
         <option <?php
-        if ($data == 'zoomInDown') {
-            echo 'selected';
-        }
-        ?> value="zoomInDown">zoomInDown</option>
+    if ($data == 'zoomInDown') {
+        echo 'selected';
+    }
+    ?> value="zoomInDown">zoomInDown</option>
         <option <?php
-        if ($data == 'zoomInLeft') {
-            echo 'selected';
-        }
-        ?> value="zoomInLeft">zoomInLeft</option>
+    if ($data == 'zoomInLeft') {
+        echo 'selected';
+    }
+    ?> value="zoomInLeft">zoomInLeft</option>
         <option <?php
-        if ($data == 'zoomInRight') {
-            echo 'selected';
-        }
-        ?> value="zoomInRight">zoomInRight</option>
+    if ($data == 'zoomInRight') {
+        echo 'selected';
+    }
+    ?> value="zoomInRight">zoomInRight</option>
         <option <?php
-        if ($data == 'zoomInRight') {
-            echo 'selected';
-        }
-        ?> value="zoomInRight">zoomInUp</option>
+    if ($data == 'zoomInRight') {
+        echo 'selected';
+    }
+    ?> value="zoomInRight">zoomInUp</option>
     </optgroup>
 
     <optgroup label="Specials">
         <option <?php
-        if ($data == 'hinge') {
-            echo 'selected';
-        }
-        ?> value="hinge">hinge</option>
+    if ($data == 'hinge') {
+        echo 'selected';
+    }
+    ?> value="hinge">hinge</option>
         <option <?php
-        if ($data == 'rollIn') {
-            echo 'selected';
-        }
-        ?> value="rollIn">rollIn</option>
+    if ($data == 'rollIn') {
+        echo 'selected';
+    }
+    ?> value="rollIn">rollIn</option>
     </optgroup>
 
     <?php
@@ -964,69 +964,69 @@ function iheu_font_weight_admin_panel($fontweight) {
         function iheu_content_animation_admin_panel($contentanimation) {
             ?>
     <option value="iheu-no-animation" <?php
-    if ($contentanimation == 'iheu-no-animation') {
-        echo 'selected';
-    }
-    ?>>No Animation</option>
+        if ($contentanimation == 'iheu-no-animation') {
+            echo 'selected';
+        }
+            ?>>No Animation</option>
     <option value="iheu-fade-up" <?php
     if ($contentanimation == 'iheu-fade-up') {
         echo 'selected';
     }
-    ?>>Fade Up</option>
+            ?>>Fade Up</option>
     <option value="iheu-fade-down" <?php
     if ($contentanimation == 'iheu-fade-down') {
         echo 'selected';
     }
-    ?>>Fade Down</option>
+            ?>>Fade Down</option>
     <option value="iheu-fade-left" <?php
     if ($contentanimation == 'iheu-fade-left') {
         echo 'selected';
     }
-    ?>>Fade Left</option>
+            ?>>Fade Left</option>
     <option value="iheu-fade-right" <?php
     if ($contentanimation == 'iheu-fade-right') {
         echo 'selected';
     }
-    ?>>Fade Right</option>
+            ?>>Fade Right</option>
     <option value="iheu-fade-up-big" <?php
     if ($contentanimation == 'iheu-fade-up-big') {
         echo 'selected';
     }
-    ?>>Fade Up Big</option>
+            ?>>Fade Up Big</option>
     <option value="iheu-fade-down-big" <?php
     if ($contentanimation == 'iheu-fade-down-big') {
         echo 'selected';
     }
-    ?>>Fade Down Big</option>
+            ?>>Fade Down Big</option>
     <option value="iheu-fade-left-big" <?php
     if ($contentanimation == 'iheu-fade-left-big') {
         echo 'selected';
     }
-    ?>>Fade Left Big</option>
+            ?>>Fade Left Big</option>
     <option value="iheu-fade-right-big" <?php
     if ($contentanimation == 'iheu-fade-right-big') {
         echo 'selected';
     }
-    ?>>Fade Right Big</option>
+            ?>>Fade Right Big</option>
     <option value="iheu-zoom-in" <?php
     if ($contentanimation == 'iheu-zoom-in') {
         echo 'selected';
     }
-    ?>>Zoom In</option>
+            ?>>Zoom In</option>
     <option value="iheu-zoom-out" <?php
     if ($contentanimation == 'iheu-zoom-out') {
         echo 'selected';
     }
-    ?>>Zoom Out</option>
+            ?>>Zoom Out</option>
     <option value="iheu-flip-x" <?php
     if ($contentanimation == 'iheu-flip-x') {
         echo 'selected';
     }
-    ?>>Flip X</option>
+            ?>>Flip X</option>
     <option value="iheu-flip-y" <?php
     if ($contentanimation == 'iheu-flip-y') {
         echo 'selected';
     }
-    ?>>Flip Y</option>
-    <?php
+            ?>>Flip Y</option>
+            <?php
 }

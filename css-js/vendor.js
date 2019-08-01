@@ -1,3 +1,6 @@
+jQuery('#image-hover-ultimate-drag-id').on('click', function () {
+    jQuery("#image-hover-ultimate-drag-and-drop-data").modal("show");
+});
 jQuery(document).ready(function () {
     jQuery('.iheu-vendor-color').each(function () {
         jQuery(this).minicolors({
@@ -40,9 +43,13 @@ jQuery(document).ready(function () {
     jQuery('[data-toggle="tooltip"]').tooltip();
 
 });
-jQuery('#image-hover-ultimate-drag-id').on('click', function () {
-    jQuery("#image-hover-ultimate-drag-and-drop-data").modal("show");
-});
+setTimeout(function () {
+    jQuery('#orphita-drag-drop').sortable({
+        axis: 'y',
+        opacity: 0.7
+    });
+}, 500);
+
 jQuery('#orphita-drag-and-drop').on('click', function () {
     jQuery("#orphita-drag-and-drop-data").modal("show");
     jQuery("#orphita-drag-saving").slideUp();
@@ -52,9 +59,3 @@ jQuery('#orphita-drag-and-drop').on('click', function () {
 
 });
 
-setTimeout(function () {
-    jQuery('#orphita-drag-drop').sortable({
-        axis: 'y',
-        opacity: 0.7
-    });
-}, 500);

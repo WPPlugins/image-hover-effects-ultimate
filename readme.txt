@@ -3,7 +3,7 @@ Contributors: biplob018
 Donate link: https://www.oxilab.org
 Tags: responsive image effects, awesome css3 effects, awesome image effects,  css3 effects, effects, top image effects for wordpress,  hover effect. 
 Requires at least: 3.0.1
-Stable tag: 9.0
+Stable tag: 9.1
 Tested up to: 5.2.2
 Requires PHP: 5.4
 License: GPLv2 or later
@@ -317,6 +317,9 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Changelog ==
+= 9.1 = 
+*Fixed Bugs with page builders
+
 = 9.0 = 
 *Fixed Bugs with Update Admin
 
@@ -427,6 +430,9 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Upgrade Notice ==
+= 9.1 = 
+Fixed bugs with Page builders
+
 = 9.0 = 
 Update Admin
 

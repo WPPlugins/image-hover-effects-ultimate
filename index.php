@@ -5,12 +5,12 @@
   Description: Image Hover Effects Ultimate is an impressive, lightweight, responsive Image hover effects. Use modern and elegant CSS hover effects and animations.
   Author: Biplob Adhikari
   Author URI: http://www.oxilab.org/
-  Version: 9.0
+  Version: 9.1
  */
 if (!defined('ABSPATH'))
     exit;
 
-$image_hover_ultimate_version = '9.0';
+$image_hover_ultimate_version = '9.1';
 define('image_hover_ultimate_plugin_url', plugin_dir_path(__FILE__));
 define('IMAGE_HOVER_EFFECTS_ULTIMATE_HOME', 'https://www.oxilab.org'); // you should use your own CONSTANT name, and be sure to replace it throughout this file
 // the name of your product. This should match the download name in EDD exactly
@@ -344,7 +344,7 @@ function image_hover_ultimate_plugin_updater() {
     // retrieve our license key from the DB
     // setup the updater
     $image_hover_ultimate_updater = new IMAGE_HOVER_EFFECTS_ULTIMATE_Plugin_Updater(IMAGE_HOVER_EFFECTS_ULTIMATE_HOME, __FILE__, array(
-        'version' => '9.0', // current version number
+        'version' => '9.1', // current version number
         'license' => $license_key, // license key (used get_option above to retrieve from DB)
         'item_name' => IMAGE_HOVER_EFFECTS_ULTIMATE, // name of this plugin
         'author' => 'Biplob Adhikari', // author of this plugin
@@ -906,6 +906,54 @@ function image_hover_ultimate_license_page() {
     <?php
 }
 
+function iheu_video_toturial() {
+    ?>
+        <div class="ihewc-admin-style-settings-div-css">
+            <div class="col-xs-12">                                           
+                <a href="https://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/" target="_blank">
+                    <div class="col-xs-support-ihewc">
+                        <div class="ihewc-admin-support-icon">
+                            <i class="fas fa-file" aria-hidden="true"></i>
+                        </div>  
+                        <div class="ihewc-admin-support-heading">
+                            Read Our Docs
+                        </div> 
+                        <div class="ihewc-admin-support-info">
+                            Learn how to set up and using Image Hover Ultimate
+                        </div> 
+                    </div>
+                </a>
+                <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate" target="_blank">
+                    <div class="col-xs-support-ihewc">
+                        <div class="ihewc-admin-support-icon">
+                            <i class="fas fa-users" aria-hidden="true"></i>
+                        </div>  
+                        <div class="ihewc-admin-support-heading">
+                            Support
+                        </div> 
+                        <div class="ihewc-admin-support-info">
+                            Powered by WordPress.org, Issues resolved by Plugins Author.
+                        </div> 
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=fUZ1SC0UAtY" target="_blank">
+                    <div class="col-xs-support-ihewc">
+                        <div class="ihewc-admin-support-icon">
+                            <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                        </div>  
+                        <div class="ihewc-admin-support-heading">
+                            Video Tutorial 
+                        </div> 
+                        <div class="ihewc-admin-support-info">
+                            Watch our Using Video Toturial in Youtube.
+                        </div> 
+                    </div>
+                </a>
+            </div>
+        </div> 
+        <?php
+    }
+    
 $oxi_addons_install = get_option('oxi_addons_install');
 if (empty($oxi_addons_install)) {
 
@@ -962,52 +1010,3 @@ if (empty($oxi_addons_install)) {
     }
 
 }
-
-function iheu_video_toturial() {
-    ?>
-        <div class="ihewc-admin-style-settings-div-css">
-            <div class="col-xs-12">                                           
-                <a href="https://www.oxilab.org/docs/image-hover-effects-ultimate/getting-started/installing-for-first-time/" target="_blank">
-                    <div class="col-xs-support-ihewc">
-                        <div class="ihewc-admin-support-icon">
-                            <i class="fas fa-file" aria-hidden="true"></i>
-                        </div>  
-                        <div class="ihewc-admin-support-heading">
-                            Read Our Docs
-                        </div> 
-                        <div class="ihewc-admin-support-info">
-                            Learn how to set up and using Image Hover Ultimate
-                        </div> 
-                    </div>
-                </a>
-                <a href="https://wordpress.org/support/plugin/image-hover-effects-ultimate" target="_blank">
-                    <div class="col-xs-support-ihewc">
-                        <div class="ihewc-admin-support-icon">
-                            <i class="fas fa-users" aria-hidden="true"></i>
-                        </div>  
-                        <div class="ihewc-admin-support-heading">
-                            Support
-                        </div> 
-                        <div class="ihewc-admin-support-info">
-                            Powered by WordPress.org, Issues resolved by Plugins Author.
-                        </div> 
-                    </div>
-                </a>
-                <a href="https://www.youtube.com/watch?v=fUZ1SC0UAtY" target="_blank">
-                    <div class="col-xs-support-ihewc">
-                        <div class="ihewc-admin-support-icon">
-                            <i class="fas fa-ticket-alt" aria-hidden="true"></i>
-                        </div>  
-                        <div class="ihewc-admin-support-heading">
-                            Video Tutorial 
-                        </div> 
-                        <div class="ihewc-admin-support-info">
-                            Watch our Using Video Toturial in Youtube.
-                        </div> 
-                    </div>
-                </a>
-            </div>
-        </div> 
-        <?php
-    }
-    
