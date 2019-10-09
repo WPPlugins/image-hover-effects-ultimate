@@ -3,8 +3,8 @@ Contributors: biplob018
 Donate link: https://www.oxilab.org
 Tags: responsive image effects, awesome css3 effects, awesome image effects,  css3 effects, effects, top image effects for wordpress,  hover effect. 
 Requires at least: 3.0.1
-Stable tag: 9.1
-Tested up to: 5.2.2
+Stable tag: 9.2
+Tested up to: 5.2.3
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -168,8 +168,6 @@ The number of the **image hover effects** for each image is not limited. Various
 
 Image Hover Effects Ultimate contains 150+ hover effect styles. You can find more variations in the effects. If you aren’t sure which one is perfect for you using then you can take a look at our live demo section. Here you can see all Effects style live demo. You can find that demo at our official website or at the live plugin interface. You also can pick directly from those effects. We’ve designed our plugin very user-friendly and handy to use this kind of features.
 
-Tags: 3d, responsive, responsive image effects, awesome css3 effects, awesome image effects, image style, modern style, CSS Animation, css effects, css3, responsive plugin, css3 effects, effects, effects css3, responsive images, css3 powered effects, effects hover, hover, hover css effects, hover effects, mouse over top hover effects wordpress, animated image wp, 3d style effects, top image effects for wordpress, top image caption for wordpress, wordpress image hover plugin, image styles wordpress, best photo caption, best hover effects, best image caption wordpress, wordpress animation, css3 image caption, hover effect, css3 hover effects, css3 transition, animation, button, circle, css3, creative, css, effect, gallery, grid, hover, image, material, minimal, 3d, animated, animation, clean, css, css3, effects, hover, gallery, grid, hover, square, thumbnail, transition, caption, css3, hover, image, Caption Wordpress Plugin, latest css3 effects, Css Caption Plugin, pure css3 effects, awesome image effects, responsive hover effects, gallery, photogallery, photos, text effect, thumbnails, wordpress hover, ihover wordpress plugin, image hover, wp image caption, css3 transition, content hover, captions, image captions, pure css3 effects, css3 hover item, css3 effects for wordpress, 2016 top image caption. 
-
 
 == Installation ==
 
@@ -317,6 +315,9 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Changelog ==
+= 9.2 = 
+*Fixed Bugs 
+
 = 9.1 = 
 *Fixed Bugs with page builders
 
@@ -430,6 +431,9 @@ Its too easy Chose your style from Effects List and click at Clone.
 
 
 == Upgrade Notice ==
+= 9.2 = 
+Fixed bugs
+
 = 9.1 = 
 Fixed bugs with Page builders
 

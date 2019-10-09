@@ -1,6 +1,5 @@
 <?php
 
-
 function iheu_ultimate_oxi_shortcode_general1($styleid, $styledata, $listdata, $userdata) {
     ?>
     <div class="image-ultimate-container"> 
@@ -396,7 +395,7 @@ function iheu_ultimate_oxi_shortcode_general2($styleid, $styledata, $listdata, $
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -452,7 +451,7 @@ function iheu_ultimate_oxi_shortcode_general2($styleid, $styledata, $listdata, $
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>.left_to_right .iheu-info {
                     -webkit-transform: translateX(-100%);
                     -moz-transform: translateX(-100%);
@@ -777,7 +776,7 @@ function iheu_ultimate_oxi_shortcode_general3($styleid, $styledata, $listdata, $
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -833,7 +832,7 @@ function iheu_ultimate_oxi_shortcode_general3($styleid, $styledata, $listdata, $
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
 
                 .image-ultimate-hover-<?php echo $styleid; ?>.left_to_right .iheu-img {
@@ -1077,6 +1076,7 @@ function iheu_ultimate_oxi_shortcode_general3($styleid, $styledata, $listdata, $
     </div>
     <?php
 }
+
 function iheu_ultimate_oxi_shortcode_general4($styleid, $styledata, $listdata, $userdata) {
     ?>
     <div class="image-ultimate-container"> 
@@ -1658,7 +1658,7 @@ function iheu_ultimate_oxi_shortcode_general5($styleid, $styledata, $listdata, $
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -1714,7 +1714,7 @@ function iheu_ultimate_oxi_shortcode_general5($styleid, $styledata, $listdata, $
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
                 .image-ultimate-hover-<?php echo $styleid; ?>.left_to_right:hover .iheu-info-2,
                 .image-ultimate-hover-<?php echo $styleid; ?>.left_to_right.iheu-touch .iheu-info-2{
@@ -1971,7 +1971,7 @@ function iheu_ultimate_oxi_shortcode_general6($styleid, $styledata, $listdata, $
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -2027,7 +2027,7 @@ function iheu_ultimate_oxi_shortcode_general6($styleid, $styledata, $listdata, $
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-info{
                     pointer-events: auto;
@@ -2333,7 +2333,7 @@ function iheu_ultimate_oxi_shortcode_general7($styleid, $styledata, $listdata, $
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -2389,7 +2389,7 @@ function iheu_ultimate_oxi_shortcode_general7($styleid, $styledata, $listdata, $
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-info{
                     visibility: visible;
@@ -2711,7 +2711,7 @@ function iheu_ultimate_oxi_shortcode_general8($styleid, $styledata, $listdata, $
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -2767,7 +2767,7 @@ function iheu_ultimate_oxi_shortcode_general8($styleid, $styledata, $listdata, $
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img-2,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img-2{
@@ -3149,7 +3149,7 @@ function iheu_ultimate_oxi_shortcode_general9($styleid, $styledata, $listdata, $
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -3205,7 +3205,7 @@ function iheu_ultimate_oxi_shortcode_general9($styleid, $styledata, $listdata, $
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img{
                     opacity: 0;
@@ -3516,7 +3516,7 @@ function iheu_ultimate_oxi_shortcode_general10($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -3572,7 +3572,7 @@ function iheu_ultimate_oxi_shortcode_general10($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-info{
@@ -3819,7 +3819,7 @@ function iheu_ultimate_oxi_shortcode_general11($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -3875,7 +3875,7 @@ function iheu_ultimate_oxi_shortcode_general11($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img{
                     opacity: 0;
@@ -4225,7 +4225,7 @@ function iheu_ultimate_oxi_shortcode_general12($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -4281,7 +4281,7 @@ function iheu_ultimate_oxi_shortcode_general12($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img{
                     opacity: 0;
@@ -4639,7 +4639,7 @@ function iheu_ultimate_oxi_shortcode_general13($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -4695,7 +4695,7 @@ function iheu_ultimate_oxi_shortcode_general13($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-info{
                     opacity: 1;
@@ -4907,7 +4907,7 @@ function iheu_ultimate_oxi_shortcode_general14($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -4963,7 +4963,7 @@ function iheu_ultimate_oxi_shortcode_general14($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img{
@@ -5357,7 +5357,7 @@ function iheu_ultimate_oxi_shortcode_general15($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -5413,7 +5413,7 @@ function iheu_ultimate_oxi_shortcode_general15($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img{
                     opacity: 0;
@@ -5641,7 +5641,7 @@ function iheu_ultimate_oxi_shortcode_general16($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -5697,7 +5697,7 @@ function iheu_ultimate_oxi_shortcode_general16($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img{
                     pointer-events: none;
@@ -5965,7 +5965,7 @@ function iheu_ultimate_oxi_shortcode_general17($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -6021,7 +6021,7 @@ function iheu_ultimate_oxi_shortcode_general17($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-info{
                     opacity: 1;
@@ -6258,7 +6258,7 @@ function iheu_ultimate_oxi_shortcode_general18($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -6314,7 +6314,7 @@ function iheu_ultimate_oxi_shortcode_general18($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img{
@@ -6620,7 +6620,7 @@ function iheu_ultimate_oxi_shortcode_general19($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -6676,7 +6676,7 @@ function iheu_ultimate_oxi_shortcode_general19($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-img{
@@ -6941,7 +6941,7 @@ function iheu_ultimate_oxi_shortcode_general20($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -6997,7 +6997,7 @@ function iheu_ultimate_oxi_shortcode_general20($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
                 .image-ultimate-hover-<?php echo $styleid; ?>.left_to_right:hover .iheu-info,
                 .image-ultimate-hover-<?php echo $styleid; ?>.left_to_right.iheu-touch .iheu-info{
@@ -7292,7 +7292,7 @@ function iheu_ultimate_oxi_shortcode_general21($styleid, $styledata, $listdata, 
 
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -7348,7 +7348,7 @@ function iheu_ultimate_oxi_shortcode_general21($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -7660,7 +7660,7 @@ function iheu_ultimate_oxi_shortcode_general22($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -7716,7 +7716,7 @@ function iheu_ultimate_oxi_shortcode_general22($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -7990,7 +7990,7 @@ function iheu_ultimate_oxi_shortcode_general23($styleid, $styledata, $listdata, 
 
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -8046,7 +8046,7 @@ function iheu_ultimate_oxi_shortcode_general23($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -8295,7 +8295,7 @@ function iheu_ultimate_oxi_shortcode_general24($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -8351,7 +8351,7 @@ function iheu_ultimate_oxi_shortcode_general24($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -8575,7 +8575,7 @@ function iheu_ultimate_oxi_shortcode_general25($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -8631,7 +8631,7 @@ function iheu_ultimate_oxi_shortcode_general25($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -8854,7 +8854,7 @@ function iheu_ultimate_oxi_shortcode_general26($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -8910,7 +8910,7 @@ function iheu_ultimate_oxi_shortcode_general26($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -9285,7 +9285,7 @@ function iheu_ultimate_oxi_shortcode_general27($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -9341,7 +9341,7 @@ function iheu_ultimate_oxi_shortcode_general27($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -9598,7 +9598,7 @@ function iheu_ultimate_oxi_shortcode_general28($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -9654,7 +9654,7 @@ function iheu_ultimate_oxi_shortcode_general28($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -9936,7 +9936,7 @@ function iheu_ultimate_oxi_shortcode_general29($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -9992,7 +9992,7 @@ function iheu_ultimate_oxi_shortcode_general29($styleid, $styledata, $listdata, 
                     background: <?php echo $styledata[69]; ?>;
                     color: <?php echo $styledata[67]; ?>;
                 }
-            <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
 
             </style>
 
@@ -10084,326 +10084,6 @@ function iheu_ultimate_oxi_shortcode_general29($styleid, $styledata, $listdata, 
                                             <div class="image-ultimate-map-' . $styleid . '">
                                                 <div class="image-ultimate-map-absulate">
                                                     <div class="image-ultimate-hover image-ultimate-hover-' . $styleid . ' ' . $styledata[85] . '">
-                                                            ' . $valuedata . '
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            ' . $admindata . '
-                                         </div>';
-            }
-            ?>
-        </div>
-    </div>
-    <?php
-}
-
-function iheu_ultimate_oxi_shortcode_general30($styleid, $styledata, $listdata, $userdata) {
-    ?>
-    <div class="image-ultimate-container"> 
-        <div class="image-ultimate-row">
-            <style>
-                .image-ultimate-map-absulate{
-                    position: absolute;
-                    width: 100%;
-                    height: 100%;
-                    top: 0;
-                }
-                .image-ultimate-map-absulate img{
-                    width: 100%;
-                    height: 100%;
-                }
-
-                .image-ultimate-map-absulate a{
-                    text-decoration: none !important;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?>{
-                    position: relative;
-                    width: 100%;
-                    height: 100%;
-                    -webkit-transition: all 0.35s ease-in-out;
-                    -moz-transition: all 0.35s ease-in-out;
-                    transition: all 0.35s ease-in-out;
-                    overflow: hidden;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img {
-                    position: absolute;
-                    top: 0;
-                    bottom: 0;
-                    left: 0;
-                    right: 0;
-                    width: 100%;
-                    height: 100%;
-                }
-
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info {
-                    position: absolute;
-                    top: 0;
-                    bottom: 0;
-                    left: 0;
-                    right: 0;
-                    width: 100%;
-                    height: 100%;
-                    text-align: center;
-                    -webkit-backface-visibility: hidden;
-                    backface-visibility: hidden;
-                    display: table; 
-                    z-index: 1;
-                }
-                .image-ultimate-hover-animation-<?php echo $styleid; ?> {
-                    animation-duration: <?php echo $styledata[21]; ?>s;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?>, 
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img,
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img:before, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img:before,
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img img, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img img,
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-info{
-                    border-radius: <?php echo $styledata[3]; ?>%;
-                    -moz-border-radius:  <?php echo $styledata[3]; ?>%;
-                    -webkit-border-radius:  <?php echo $styledata[3]; ?>%;
-                    transition: 0.5s;
-                }
-                .image-ultimate-hover-padding-<?php echo $styleid; ?>{
-                    padding: <?php echo $styledata[9]; ?>px;
-                }
-                .image-ultimate-map-<?php echo $styleid; ?> {
-                    max-width: <?php echo $styledata[5]; ?>px;
-                    width: 100%;
-                    margin: 0 auto;
-                    position: relative;
-                }
-                .image-ultimate-map-<?php echo $styleid; ?>:after {
-                    padding-bottom: <?php echo $styledata[7] / $styledata[5] * 100; ?>%;
-                    content: "";
-                    display: block;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img:before {
-                    position: absolute;
-                    display: block;
-                    content: '';
-                    width: 100%;
-                    height: 100%;
-                    box-shadow: inset 0 0 0 <?php echo $styledata[25]; ?>px <?php echo $styledata[27]; ?>;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img {
-                    width: 100%;
-                    float: left;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
-                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-img{
-                    transform: scale(1.05);
-                    -webkit-transform: scale(1.05);
-                    -mos-transform: scale(1.05);
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info {                   
-                    -webkit-transition: all 0.8s ease-in-out;
-                    -moz-transition: all 0.8s ease-in-out;
-                    transition: all 0.8s ease-in-out;
-                    background:transparent;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-data h3,
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-data p,
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-data .iheu-button{
-                    -webkit-transition: all 0.25s ease 0.25s;
-                    -o-transition: all 0.25s ease 0.25s;
-                    -moz-transition: all 0.25s ease 0.25s;
-                    transition: all 0.25s ease 0.25s;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
-                    display: table-cell;
-    <?php echo $styledata[15]; ?>
-                    padding: <?php echo $styledata[11]; ?>px; 
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data2{
-                    width: 100%;
-                    float: left;
-                    opacity:0;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
-                    font-size: <?php echo $styledata[33]; ?>px;
-                    font-weight: <?php echo $styledata[39]; ?>;
-                    padding-bottom: <?php echo $styledata[43]; ?>px;
-                    margin-bottom: <?php echo $styledata[45]; ?>px;
-                    margin-top: 0;
-                    opacity:1;
-                    line-height: 120%;
-                    font-family: <?php echo iheu_font_familly_special_charecter($styledata[37]); ?>;
-                    display: inline-block;
-                    color: <?php echo $styledata[35]; ?>;
-
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info p {
-                    font-size: <?php echo $styledata[47]; ?>px;
-                    font-weight: <?php echo $styledata[53]; ?>;
-                    margin-bottom: <?php echo $styledata[55]; ?>px;
-                    margin-top: 0;
-                    line-height: 120%;
-                    width: 100%;
-                    float: left;
-                    font-family: <?php echo iheu_font_familly_special_charecter($styledata[51]); ?>;
-                    color: <?php echo $styledata[49]; ?>;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{
-                    padding: <?php echo $styledata[73]; ?>px <?php echo $styledata[75]; ?>px;
-                    -webkit-border-radius: <?php echo $styledata[71]; ?>px;
-                    -moz-border-radius: <?php echo $styledata[71]; ?>px;
-                    border-radius: <?php echo $styledata[71]; ?>px;
-                    font-weight: <?php echo $styledata[65]; ?>;
-                    font-size: <?php echo $styledata[57]; ?>px;
-                    font-family: <?php echo iheu_font_familly_special_charecter($styledata[63]); ?>;
-                    background: <?php echo $styledata[61]; ?>;
-                    color: <?php echo $styledata[59]; ?>;
-                    text-decoration: none;
-                    display:table;
-                    <?php echo $styledata[77]; ?>
-                    <?php
-                    if ($styledata[77] == 'float: left ;') {
-                        echo 'margin-left : ' . $styledata[79] . 'px';
-                    }
-                    if ($styledata[77] == 'float: right;') {
-                        echo 'margin-right : ' . $styledata[81] . 'px';
-                    }
-                    ?>
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button:hover{
-                    background: <?php echo $styledata[69]; ?>;
-                    color: <?php echo $styledata[67]; ?>;
-                }
-    <?php echo $styledata[85]; ?>
-                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
-                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-info{
-                    opacity: 1;
-                    -webkit-backface-visibility: visible;
-                    backface-visibility: visible;
-                    background: <?php echo $styledata[13]; ?>; 
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info .iheu-data2,
-                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-info .iheu-data2{                   
-                    opacity:1;
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info .iheu-data,
-                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-info .iheu-data{                   
-                    transform: translateY(0px);
-                    -webkit-transform: translateY(0px);
-                    -mos-transform: translateY(0px)
-                }
-                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info h3,
-                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-info h3{
-                    color: <?php echo $styledata[83]; ?>;
-                    <?php
-                    if ($styledata[41] == 'yes') {
-                        echo ' border-bottom: 1px solid currentColor;';
-                    }
-                    ?>
-                }
-            </style>
-            <script type="text/javascript">
-                jQuery(document).ready(function () {
-                    function effects30height<?php echo $styleid; ?>() {
-                        var effects30height = jQuery(".image-ultimate-hover-<?php echo $styleid; ?> .iheu-data2").outerHeight();
-                        jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{transform: translateY(" + effects30height / 2 + "px);;} </style>").appendTo(".image-ultimate-hover-<?php echo $styleid; ?>");
-                        jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{transform: -mos-translateY(" + effects30height / 2 + "px);;} </style>").appendTo(".image-ultimate-hover-<?php echo $styleid; ?>");
-                        jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{transform: -webkit-translateY(" + effects30height / 2 + "px);;} </style>").appendTo(".image-ultimate-hover-<?php echo $styleid; ?>");
-
-                    }
-                    effects30height<?php echo $styleid; ?>();
-                });
-            </script>
-            <?php
-            foreach ($listdata as $value) {
-                $backgoundimage = '';
-                $opennewtab = '';
-                $iheuh3 = '';
-                $iheup = '';
-                $iheubuttontext = '';
-                $dataavanimation = '';
-                $dataanimation = '';
-                if (!empty($value['hoverimage'])) {
-                    echo '<style>';
-                    echo '.image-ultimate-hover-' . $styleid . '-' . $value['id'] . ':hover .iheu-info,
-                          .image-ultimate-hover-' . $styleid . '-' . $value['id'] . '.oxi-touch .iheu-info{
-                               background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;
-                           }';
-                    echo '</style>';
-                }
-                if ($styledata[17] == '_blank') {
-                    $opennewtab = 'target="_blank"';
-                }
-                if (!empty($value['title'])) {
-                    $iheuh3 = '<h3> ' . iheu_html_special_charecter($value['title']) . ' </h3>';
-                }
-                if (!empty($value['files'])) {
-                    $iheup = '<p class="' . $styledata[23] . '"> ' . iheu_html_special_charecter($value['files']) . ' </p>';
-                }
-                if (!empty($value['buttom_text'])) {
-                    $iheubuttontext = '<a ' . $opennewtab . ' href="' . $value['link'] . '" class="' . $styledata[23] . ' iheu-button"> ' . iheu_html_special_charecter($value['buttom_text']) . ' </a>';
-                }
-
-                if (empty($value['link'])) {
-                    $valuedata = '<div class="iheu-img">
-                                                          <img src="' . $value['image'] . '">
-                                                    </div>
-                                                    <div class="iheu-info" ' . $backgoundimage . '>
-                                                        <div class="iheu-data">
-                                                            ' . $iheuh3 . '
-                                                            <div class="iheu-data2">
-                                                                ' . $iheup . '
-                                                            </div>
-                                                        </div>
-                                                    </div>';
-                }
-                if (!empty($value['link']) && empty($value['buttom_text'])) {
-                    $valuedata = '<a ' . $opennewtab . ' href="' . $value['link'] . '"> 
-                                                        <div class="iheu-img">
-                                                             <img src="' . $value['image'] . '">
-                                                        </div>
-                                                        <div class="iheu-info" ' . $backgoundimage . '>
-                                                            <div class="iheu-data">
-                                                                ' . $iheuh3 . '
-                                                                <div class="iheu-data2">
-                                                                    ' . $iheup . '
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                     </a>';
-                }
-                if (!empty($value['link']) && !empty($value['buttom_text'])) {
-                    $valuedata = '<div class="iheu-img">
-                                                         <img src="' . $value['image'] . '">
-                                                     </div>
-                                                     <div class="iheu-info" ' . $backgoundimage . '>
-                                                            <div class="iheu-data">
-                                                                ' . $iheuh3 . '
-                                                                <div class="iheu-data2">
-                                                                    ' . $iheup . '
-                                                                    ' . $iheubuttontext . '
-                                                                </div>
-                                                            </div>
-                                                     </div>';
-                }
-                $adminheading = '';
-                $admindata = '';
-                if ($userdata == 'admin') {
-                    $adminheading = 'iheu-editing';
-                    $admindata = '<div class="iheu-admin-absulote">
-                                    <div class="iheu-style-absulate-edit">
-                                        <form method="post"> ' . wp_nonce_field("iheueditdata") . '
-                                            <input type="hidden" name="item-id" value="' . $value['id'] . '">
-                                            <button class="btn btn-primary" type="submit" value="edit" name="edit">Edit</button>
-                                        </form>
-                                    </div>
-                                    <div class="iheu-style-absulate-delete">
-                                        <form method="post">  ' . wp_nonce_field("iheudeletedata") . '
-                                            <input type="hidden" name="item-id" value="' . $value['id'] . '">
-                                            <button class="btn btn-danger " type="submit" value="delete" name="delete">Delete</button>
-                                        </form>
-                                    </div>
-                                </div>';
-                }
-
-                echo '<div class="' . $styledata[1] . '  image-ultimate-hover-animation-' . $styleid . ' image-ultimate-hover-padding-' . $styleid . ' ' . $adminheading . ' orphita-animation"  orphita-animation="' . $styledata[19] . '">
-                                            <div class="image-ultimate-map-' . $styleid . '">
-                                                <div class="image-ultimate-map-absulate">
-                                                    <div class="oxilab-touchstart oxilab-touchstart image-ultimate-hover image-ultimate-hover-' . $styleid . ' image-ultimate-hover-' . $styleid . '-' . $value['id'] . '">
                                                             ' . $valuedata . '
                                                     </div>
                                                 </div>
@@ -10526,7 +10206,7 @@ function iheu_ultimate_oxi_shortcode_general31($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -10558,7 +10238,7 @@ function iheu_ultimate_oxi_shortcode_general31($styleid, $styledata, $listdata, 
                     font-family: <?php echo iheu_font_familly_special_charecter($styledata[51]); ?>;
                     color: <?php echo $styledata[49]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-info{
                     opacity: 0;
@@ -10762,7 +10442,7 @@ function iheu_ultimate_oxi_shortcode_general32($styleid, $styledata, $listdata, 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
                     display: table-cell;
-    <?php echo $styledata[15]; ?>
+                    <?php echo $styledata[15]; ?>
                     padding: <?php echo $styledata[11]; ?>px; 
                 }
                 .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
@@ -10820,7 +10500,7 @@ function iheu_ultimate_oxi_shortcode_general32($styleid, $styledata, $listdata, 
                     color: <?php echo $styledata[67]; ?>;
                     border:2px solid <?php echo $styledata[69]; ?>;
                 }
-    <?php echo $styledata[83]; ?>
+                <?php echo $styledata[83]; ?>
                 .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
                 .image-ultimate-hover-<?php echo $styleid; ?>.iheu-touch .iheu-info{
                     opacity: 1;
@@ -10929,3 +10609,324 @@ function iheu_ultimate_oxi_shortcode_general32($styleid, $styledata, $listdata, 
     </div>
     <?php
 }
+
+function iheu_ultimate_oxi_shortcode_general30($styleid, $styledata, $listdata, $userdata) {
+    ?>
+    <div class="image-ultimate-container"> 
+        <div class="image-ultimate-row">
+            <style>
+                .image-ultimate-map-absulate{
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    top: 0;
+                }
+                .image-ultimate-map-absulate img{
+                    width: 100%;
+                    height: 100%;
+                }
+
+                .image-ultimate-map-absulate a{
+                    text-decoration: none !important;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?>{
+                    position: relative;
+                    width: 100%;
+                    height: 100%;
+                    -webkit-transition: all 0.35s ease-in-out;
+                    -moz-transition: all 0.35s ease-in-out;
+                    transition: all 0.35s ease-in-out;
+                    overflow: hidden;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img {
+                    position: absolute;
+                    top: 0;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    width: 100%;
+                    height: 100%;
+                }
+
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info {
+                    position: absolute;
+                    top: 0;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    width: 100%;
+                    height: 100%;
+                    text-align: center;
+                    -webkit-backface-visibility: hidden;
+                    backface-visibility: hidden;
+                    display: table; 
+                    z-index: 1;
+                }
+                .image-ultimate-hover-animation-<?php echo $styleid; ?> {
+                    animation-duration: <?php echo $styledata[21]; ?>s;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?>, 
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img,
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img:before, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img:before,
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img img, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-img img,
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info, .image-ultimate-hover-<?php echo $styleid; ?> a .iheu-info{
+                    border-radius: <?php echo $styledata[3]; ?>%;
+                    -moz-border-radius:  <?php echo $styledata[3]; ?>%;
+                    -webkit-border-radius:  <?php echo $styledata[3]; ?>%;
+                    transition: 0.5s;
+                }
+                .image-ultimate-hover-padding-<?php echo $styleid; ?>{
+                    padding: <?php echo $styledata[9]; ?>px;
+                }
+                .image-ultimate-map-<?php echo $styleid; ?> {
+                    max-width: <?php echo $styledata[5]; ?>px;
+                    width: 100%;
+                    margin: 0 auto;
+                    position: relative;
+                }
+                .image-ultimate-map-<?php echo $styleid; ?>:after {
+                    padding-bottom: <?php echo $styledata[7] / $styledata[5] * 100; ?>%;
+                    content: "";
+                    display: block;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img:before {
+                    position: absolute;
+                    display: block;
+                    content: '';
+                    width: 100%;
+                    height: 100%;
+                    box-shadow: inset 0 0 0 <?php echo $styledata[25]; ?>px <?php echo $styledata[27]; ?>;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-img {
+                    width: 100%;
+                    float: left;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-img,
+                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-img{
+                    transform: scale(1.05);
+                    -webkit-transform: scale(1.05);
+                    -mos-transform: scale(1.05);
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info {                   
+                    -webkit-transition: all 0.8s ease-in-out;
+                    -moz-transition: all 0.8s ease-in-out;
+                    transition: all 0.8s ease-in-out;
+                    background:transparent;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-data h3,
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-data p,
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-data .iheu-button{
+                    -webkit-transition: all 0.25s ease 0.25s;
+                    -o-transition: all 0.25s ease 0.25s;
+                    -moz-transition: all 0.25s ease 0.25s;
+                    transition: all 0.25s ease 0.25s;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{
+                    display: table-cell;
+                    <?php echo $styledata[15]; ?>
+                    padding: <?php echo $styledata[11]; ?>px; 
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data2{
+                    width: 100%;
+                    float: left;
+                    opacity:0;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info h3 {
+                    font-size: <?php echo $styledata[33]; ?>px;
+                    font-weight: <?php echo $styledata[39]; ?>;
+                    padding-bottom: <?php echo $styledata[43]; ?>px;
+                    margin-bottom: <?php echo $styledata[45]; ?>px;
+                    margin-top: 0;
+                    opacity:1;
+                    line-height: 120%;
+                    font-family: <?php echo iheu_font_familly_special_charecter($styledata[37]); ?>;
+                    display: inline-block;
+                    color: <?php echo $styledata[35]; ?>;
+
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info p {
+                    font-size: <?php echo $styledata[47]; ?>px;
+                    font-weight: <?php echo $styledata[53]; ?>;
+                    margin-bottom: <?php echo $styledata[55]; ?>px;
+                    margin-top: 0;
+                    line-height: 120%;
+                    width: 100%;
+                    float: left;
+                    font-family: <?php echo iheu_font_familly_special_charecter($styledata[51]); ?>;
+                    color: <?php echo $styledata[49]; ?>;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button{
+                    padding: <?php echo $styledata[73]; ?>px <?php echo $styledata[75]; ?>px;
+                    -webkit-border-radius: <?php echo $styledata[71]; ?>px;
+                    -moz-border-radius: <?php echo $styledata[71]; ?>px;
+                    border-radius: <?php echo $styledata[71]; ?>px;
+                    font-weight: <?php echo $styledata[65]; ?>;
+                    font-size: <?php echo $styledata[57]; ?>px;
+                    font-family: <?php echo iheu_font_familly_special_charecter($styledata[63]); ?>;
+                    background: <?php echo $styledata[61]; ?>;
+                    color: <?php echo $styledata[59]; ?>;
+                    text-decoration: none;
+                    display:table;
+                    <?php echo $styledata[77]; ?>
+                    <?php
+                    if ($styledata[77] == 'float: left ;') {
+                        echo 'margin-left : ' . $styledata[79] . 'px';
+                    }
+                    if ($styledata[77] == 'float: right;') {
+                        echo 'margin-right : ' . $styledata[81] . 'px';
+                    }
+                    ?>
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?> a.iheu-button:hover{
+                    background: <?php echo $styledata[69]; ?>;
+                    color: <?php echo $styledata[67]; ?>;
+                }
+                <?php echo $styledata[85]; ?>
+                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info,
+                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-info{
+                    opacity: 1;
+                    -webkit-backface-visibility: visible;
+                    backface-visibility: visible;
+                    background: <?php echo $styledata[13]; ?>; 
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info .iheu-data2,
+                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-info .iheu-data2{                   
+                    opacity:1;
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info .iheu-data,
+                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-info .iheu-data{                   
+                    transform: translateY(0px);
+                    -webkit-transform: translateY(0px);
+                    -mos-transform: translateY(0px)
+                }
+                .image-ultimate-hover-<?php echo $styleid; ?>:hover .iheu-info h3,
+                .image-ultimate-hover-<?php echo $styleid; ?>.oxi-touch .iheu-info h3{
+                    color: <?php echo $styledata[83]; ?>;
+                    <?php
+                    if ($styledata[41] == 'yes') {
+                        echo ' border-bottom: 1px solid currentColor;';
+                    }
+                    ?>
+                }
+            </style>
+            <script type="text/javascript">
+                jQuery(document).ready(function () {
+                    function effects30height<?php echo $styleid; ?>() {
+                        var effects30height = jQuery(".image-ultimate-hover-<?php echo $styleid; ?> .iheu-data2").outerHeight();
+                        jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{transform: translateY(" + effects30height / 2 + "px);;} </style>").appendTo(".image-ultimate-hover-<?php echo $styleid; ?>");
+                        jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{transform: -mos-translateY(" + effects30height / 2 + "px);;} </style>").appendTo(".image-ultimate-hover-<?php echo $styleid; ?>");
+                        jQuery("<style type='text/css'> .image-ultimate-hover-<?php echo $styleid; ?> .iheu-info .iheu-data{transform: -webkit-translateY(" + effects30height / 2 + "px);;} </style>").appendTo(".image-ultimate-hover-<?php echo $styleid; ?>");
+
+                    }
+                    effects30height<?php echo $styleid; ?>();
+                });
+            </script>
+            <?php
+            foreach ($listdata as $value) {
+                $backgoundimage = '';
+                $opennewtab = '';
+                $iheuh3 = '';
+                $iheup = '';
+                $iheubuttontext = '';
+                $dataavanimation = '';
+                $dataanimation = '';
+                if (!empty($value['hoverimage'])) {
+                    echo '<style>';
+                    echo '.image-ultimate-hover-' . $styleid . '-' . $value['id'] . ':hover .iheu-info,
+                          .image-ultimate-hover-' . $styleid . '-' . $value['id'] . '.oxi-touch .iheu-info{
+                               background: linear-gradient( ' . $styledata[13] . ', ' . $styledata[13] . '), url(' . $value['hoverimage'] . ');-moz-background-size: 100% 100%;-o-background-size: 100% 100%; background-size: 100% 100%;
+                           }';
+                    echo '</style>';
+                }
+                if ($styledata[17] == '_blank') {
+                    $opennewtab = 'target="_blank"';
+                }
+                if (!empty($value['title'])) {
+                    $iheuh3 = '<h3> ' . iheu_html_special_charecter($value['title']) . ' </h3>';
+                }
+                if (!empty($value['files'])) {
+                    $iheup = '<p class="' . $styledata[23] . '"> ' . iheu_html_special_charecter($value['files']) . ' </p>';
+                }
+                if (!empty($value['buttom_text'])) {
+                    $iheubuttontext = '<a ' . $opennewtab . ' href="' . $value['link'] . '" class="' . $styledata[23] . ' iheu-button"> ' . iheu_html_special_charecter($value['buttom_text']) . ' </a>';
+                }
+
+                if (empty($value['link'])) {
+                    $valuedata = '<div class="iheu-img">
+                                                          <img src="' . $value['image'] . '">
+                                                    </div>
+                                                    <div class="iheu-info" ' . $backgoundimage . '>
+                                                        <div class="iheu-data">
+                                                            ' . $iheuh3 . '
+                                                            <div class="iheu-data2">
+                                                                ' . $iheup . '
+                                                            </div>
+                                                        </div>
+                                                    </div>';
+                }
+                if (!empty($value['link']) && empty($value['buttom_text'])) {
+                    $valuedata = '<a ' . $opennewtab . ' href="' . $value['link'] . '"> 
+                                                        <div class="iheu-img">
+                                                             <img src="' . $value['image'] . '">
+                                                        </div>
+                                                        <div class="iheu-info" ' . $backgoundimage . '>
+                                                            <div class="iheu-data">
+                                                                ' . $iheuh3 . '
+                                                                <div class="iheu-data2">
+                                                                    ' . $iheup . '
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                     </a>';
+                }
+                if (!empty($value['link']) && !empty($value['buttom_text'])) {
+                    $valuedata = '<div class="iheu-img">
+                                                         <img src="' . $value['image'] . '">
+                                                     </div>
+                                                     <div class="iheu-info" ' . $backgoundimage . '>
+                                                            <div class="iheu-data">
+                                                                ' . $iheuh3 . '
+                                                                <div class="iheu-data2">
+                                                                    ' . $iheup . '
+                                                                    ' . $iheubuttontext . '
+                                                                </div>
+                                                            </div>
+                                                     </div>';
+                }
+                $adminheading = '';
+                $admindata = '';
+                if ($userdata == 'admin') {
+                    $adminheading = 'iheu-editing';
+                    $admindata = '<div class="iheu-admin-absulote">
+                                    <div class="iheu-style-absulate-edit">
+                                        <form method="post"> ' . wp_nonce_field("iheueditdata") . '
+                                            <input type="hidden" name="item-id" value="' . $value['id'] . '">
+                                            <button class="btn btn-primary" type="submit" value="edit" name="edit">Edit</button>
+                                        </form>
+                                    </div>
+                                    <div class="iheu-style-absulate-delete">
+                                        <form method="post">  ' . wp_nonce_field("iheudeletedata") . '
+                                            <input type="hidden" name="item-id" value="' . $value['id'] . '">
+                                            <button class="btn btn-danger " type="submit" value="delete" name="delete">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>';
+                }
+
+                echo '<div class="' . $styledata[1] . '  image-ultimate-hover-animation-' . $styleid . ' image-ultimate-hover-padding-' . $styleid . ' ' . $adminheading . ' orphita-animation"  orphita-animation="' . $styledata[19] . '">
+                                            <div class="image-ultimate-map-' . $styleid . '">
+                                                <div class="image-ultimate-map-absulate">
+                                                    <div class="oxilab-touchstart oxilab-touchstart image-ultimate-hover image-ultimate-hover-' . $styleid . ' image-ultimate-hover-' . $styleid . '-' . $value['id'] . '">
+                                                            ' . $valuedata . '
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            ' . $admindata . '
+                                         </div>';
+            }
+            ?>
+        </div>
+    </div>
+    <?php
+}
+

@@ -38,6 +38,23 @@ if (!empty($_POST['submit']) && $_POST['submit'] == 'submit') {
     }
 }
 
+if (!empty($_POST['edit']) && is_numeric($_POST['item-id'])) {
+    $nonce = $_REQUEST['_wpnonce'];
+    if (!wp_verify_nonce($nonce, 'iheueditdata')) {
+        die('You do not have sufficient permissions to access this page.');
+    } else {
+        $item_id = (int) $_POST['item-id'];
+        $data = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_list WHERE id = %d ", $item_id), ARRAY_A);
+        $icon1 = $data['data1'];
+        $link1 = $data['data1link'];
+        $icon2 = $data['data2'];
+        $link2 = $data['data2link'];
+        $image = $data['image'];
+        $itemid = $data['id'];
+        echo '<script type="text/javascript"> jQuery(document).ready(function () {setTimeout(function() { jQuery("#iheb-add-new-item-data").modal("show")  }, 500); });</script>';
+    }
+}
+
 if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
     $nonce = $_REQUEST['_wpnonce'];
     if (!wp_verify_nonce($nonce, 'iheueffectsstyle')) {
@@ -97,22 +114,6 @@ if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
 
         $data = sanitize_text_field($data);
         $wpdb->query($wpdb->prepare("UPDATE $table_name SET css = %s WHERE id = %d", $data, $styleid));
-    }
-}
-if (!empty($_POST['edit']) && is_numeric($_POST['item-id'])) {
-    $nonce = $_REQUEST['_wpnonce'];
-    if (!wp_verify_nonce($nonce, 'iheueditdata')) {
-        die('You do not have sufficient permissions to access this page.');
-    } else {
-        $item_id = (int) $_POST['item-id'];
-        $data = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_list WHERE id = %d ", $item_id), ARRAY_A);
-        $icon1 = $data['data1'];
-        $link1 = $data['data1link'];
-        $icon2 = $data['data2'];
-        $link2 = $data['data2link'];
-        $image = $data['image'];
-        $itemid = $data['id'];
-        echo '<script type="text/javascript"> jQuery(document).ready(function () {setTimeout(function() { jQuery("#iheb-add-new-item-data").modal("show")  }, 500); });</script>';
     }
 }
 if (!empty($_POST['delete']) && is_numeric($_POST['item-id'])) {

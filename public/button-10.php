@@ -99,6 +99,16 @@ if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
         $wpdb->query($wpdb->prepare("UPDATE $table_name SET css = %s WHERE id = %d", $data, $styleid));
     }
 }
+if (!empty($_POST['delete']) && is_numeric($_POST['item-id'])) {
+    $nonce = $_REQUEST['_wpnonce'];
+    if (!wp_verify_nonce($nonce, 'iheudeletedata')) {
+        die('You do not have sufficient permissions to access this page.');
+    } else {
+        $item_id = (int) $_POST['item-id'];
+        $wpdb->query($wpdb->prepare("DELETE FROM {$table_list} WHERE id = %d ", $item_id));
+    }
+}
+
 if (!empty($_POST['edit']) && is_numeric($_POST['item-id'])) {
     $nonce = $_REQUEST['_wpnonce'];
     if (!wp_verify_nonce($nonce, 'iheueditdata')) {
@@ -113,15 +123,6 @@ if (!empty($_POST['edit']) && is_numeric($_POST['item-id'])) {
         $image = $data['image'];
         $itemid = $data['id'];
         echo '<script type="text/javascript"> jQuery(document).ready(function () {setTimeout(function() { jQuery("#iheb-add-new-item-data").modal("show")  }, 500); });</script>';
-    }
-}
-if (!empty($_POST['delete']) && is_numeric($_POST['item-id'])) {
-    $nonce = $_REQUEST['_wpnonce'];
-    if (!wp_verify_nonce($nonce, 'iheudeletedata')) {
-        die('You do not have sufficient permissions to access this page.');
-    } else {
-        $item_id = (int) $_POST['item-id'];
-        $wpdb->query($wpdb->prepare("DELETE FROM {$table_list} WHERE id = %d ", $item_id));
     }
 }
 $listdata = $wpdb->get_results($wpdb->prepare("SELECT * FROM $table_list WHERE styleid = %d ORDER by id ASC ", $styleid), ARRAY_A);

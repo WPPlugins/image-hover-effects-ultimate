@@ -143,7 +143,7 @@ function iheu_ultimate_oxi_shortcode_function($data, $userdata) {
     } elseif ($styledata['style_name'] == 'general-32') {
         include_once image_hover_ultimate_plugin_url . 'general-data.php';
         iheu_ultimate_oxi_shortcode_general32($id, $stylecss, $listdata, $userdata);
-    }elseif ($styledata['style_name'] == 'square-1') {
+    } elseif ($styledata['style_name'] == 'square-1') {
         include_once image_hover_ultimate_plugin_url . 'square-data.php';
         iheu_ultimate_oxi_shortcode_square1($id, $stylecss, $listdata, $userdata);
     } elseif ($styledata['style_name'] == 'square-2') {
@@ -197,14 +197,14 @@ function iheu_ultimate_oxi_shortcode_function($data, $userdata) {
     } elseif ($styledata['style_name'] == 'square-18') {
         include_once image_hover_ultimate_plugin_url . 'square-data.php';
         iheu_ultimate_oxi_shortcode_square18($id, $stylecss, $listdata, $userdata);
-    } elseif ($styledata['style_name'] == 'square-19') {
-        include_once image_hover_ultimate_plugin_url . 'square-data.php';
-        iheu_ultimate_oxi_shortcode_square19($id, $stylecss, $listdata, $userdata);
     } elseif ($styledata['style_name'] == 'square-20') {
         include_once image_hover_ultimate_plugin_url . 'square-data.php';
         iheu_ultimate_oxi_shortcode_square20($id, $stylecss, $listdata, $userdata);
     } elseif ($styledata['style_name'] == 'square-21') {
         include_once image_hover_ultimate_plugin_url . 'square-data.php';
         iheu_ultimate_oxi_shortcode_square21($id, $stylecss, $listdata, $userdata);
+    } elseif ($styledata['style_name'] == 'square-19') {
+        include_once image_hover_ultimate_plugin_url . 'square-data.php';
+        iheu_ultimate_oxi_shortcode_square19($id, $stylecss, $listdata, $userdata);
     }
 }

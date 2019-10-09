@@ -17,52 +17,6 @@ $backgoundimage = '';
 $valuedata1 = '';
 $valuedata2 = '';
 
-if (!empty($_POST['submit']) && $_POST['submit'] == 'submit') {
-    $nonce = $_REQUEST['_wpnonce'];
-    if (!wp_verify_nonce($nonce, 'iheuitemdata')) {
-        die('You do not have sufficient permissions to access this page.');
-    } else {
-        $ihicon1 = sanitize_text_field($_POST['iheu-icon-1']);
-        $ihicon1link = sanitize_text_field($_POST['iheu-icon-1-link']);
-        $ihicon2 = sanitize_text_field($_POST['iheu-icon-2']);
-        $ihicon2link = sanitize_text_field($_POST['iheu-icon-2-link']);
-        $ihimage = sanitize_text_field($_POST['iheu-image-upload-url']);
-        $ihhoverimage = sanitize_text_field($_POST['iheu-hover-image-upload-url']);
-        if ($_POST['item-id'] == '') {
-            $wpdb->query($wpdb->prepare("INSERT INTO {$table_list} (data1, data1link, data2, data2link, image, hoverimage, styleid) VALUES ( %s, %s, %s, %s, %s, %s, %d)", array($ihicon1, $ihicon1link, $ihicon2, $ihicon2link, $ihimage, $ihhoverimage, $styleid)));
-        }
-        if ($_POST['item-id'] != '' && is_numeric($_POST['item-id'])) {
-            $item_id = (int) $_POST['item-id'];
-            $wpdb->update("$table_list", array("data1" => $ihicon1, "data1link" => $ihicon1link, "data2" => $ihicon2, "data2link" => $ihicon2link, "image" => $ihimage, "hoverimage" => $ihhoverimage), array('id' => $item_id), array('%s', '%s', '%s', '%s', '%s', '%s'), array('%d'));
-        }
-    }
-}
-if (!empty($_POST['edit']) && is_numeric($_POST['item-id'])) {
-    $nonce = $_REQUEST['_wpnonce'];
-    if (!wp_verify_nonce($nonce, 'iheueditdata')) {
-        die('You do not have sufficient permissions to access this page.');
-    } else {
-        $item_id = (int) $_POST['item-id'];
-        $data = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_list WHERE id = %d ", $item_id), ARRAY_A);
-        $icon1 = $data['data1'];
-        $link1 = $data['data1link'];
-        $icon2 = $data['data2'];
-        $link2 = $data['data2link'];
-        $image = $data['image'];
-        $hoverimage = $data['hoverimage'];
-        $itemid = $data['id'];
-        echo '<script type="text/javascript"> jQuery(document).ready(function () {setTimeout(function() { jQuery("#iheb-add-new-item-data").modal("show")  }, 500); });</script>';
-    }
-}
-if (!empty($_POST['delete']) && is_numeric($_POST['item-id'])) {
-    $nonce = $_REQUEST['_wpnonce'];
-    if (!wp_verify_nonce($nonce, 'iheudeletedata')) {
-        die('You do not have sufficient permissions to access this page.');
-    } else {
-        $item_id = (int) $_POST['item-id'];
-        $wpdb->query($wpdb->prepare("DELETE FROM {$table_list} WHERE id = %d ", $item_id));
-    }
-}
 if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
     $nonce = $_REQUEST['_wpnonce'];
     if (!wp_verify_nonce($nonce, 'iheueffectsstyle')) {
@@ -122,6 +76,52 @@ if (!empty($_POST['data-submit']) && $_POST['data-submit'] == 'Save') {
 
         $data = sanitize_text_field($data);
         $wpdb->query($wpdb->prepare("UPDATE $table_name SET css = %s WHERE id = %d", $data, $styleid));
+    }
+}
+if (!empty($_POST['submit']) && $_POST['submit'] == 'submit') {
+    $nonce = $_REQUEST['_wpnonce'];
+    if (!wp_verify_nonce($nonce, 'iheuitemdata')) {
+        die('You do not have sufficient permissions to access this page.');
+    } else {
+        $ihicon1 = sanitize_text_field($_POST['iheu-icon-1']);
+        $ihicon1link = sanitize_text_field($_POST['iheu-icon-1-link']);
+        $ihicon2 = sanitize_text_field($_POST['iheu-icon-2']);
+        $ihicon2link = sanitize_text_field($_POST['iheu-icon-2-link']);
+        $ihimage = sanitize_text_field($_POST['iheu-image-upload-url']);
+        $ihhoverimage = sanitize_text_field($_POST['iheu-hover-image-upload-url']);
+        if ($_POST['item-id'] == '') {
+            $wpdb->query($wpdb->prepare("INSERT INTO {$table_list} (data1, data1link, data2, data2link, image, hoverimage, styleid) VALUES ( %s, %s, %s, %s, %s, %s, %d)", array($ihicon1, $ihicon1link, $ihicon2, $ihicon2link, $ihimage, $ihhoverimage, $styleid)));
+        }
+        if ($_POST['item-id'] != '' && is_numeric($_POST['item-id'])) {
+            $item_id = (int) $_POST['item-id'];
+            $wpdb->update("$table_list", array("data1" => $ihicon1, "data1link" => $ihicon1link, "data2" => $ihicon2, "data2link" => $ihicon2link, "image" => $ihimage, "hoverimage" => $ihhoverimage), array('id' => $item_id), array('%s', '%s', '%s', '%s', '%s', '%s'), array('%d'));
+        }
+    }
+}
+if (!empty($_POST['edit']) && is_numeric($_POST['item-id'])) {
+    $nonce = $_REQUEST['_wpnonce'];
+    if (!wp_verify_nonce($nonce, 'iheueditdata')) {
+        die('You do not have sufficient permissions to access this page.');
+    } else {
+        $item_id = (int) $_POST['item-id'];
+        $data = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_list WHERE id = %d ", $item_id), ARRAY_A);
+        $icon1 = $data['data1'];
+        $link1 = $data['data1link'];
+        $icon2 = $data['data2'];
+        $link2 = $data['data2link'];
+        $image = $data['image'];
+        $hoverimage = $data['hoverimage'];
+        $itemid = $data['id'];
+        echo '<script type="text/javascript"> jQuery(document).ready(function () {setTimeout(function() { jQuery("#iheb-add-new-item-data").modal("show")  }, 500); });</script>';
+    }
+}
+if (!empty($_POST['delete']) && is_numeric($_POST['item-id'])) {
+    $nonce = $_REQUEST['_wpnonce'];
+    if (!wp_verify_nonce($nonce, 'iheudeletedata')) {
+        die('You do not have sufficient permissions to access this page.');
+    } else {
+        $item_id = (int) $_POST['item-id'];
+        $wpdb->query($wpdb->prepare("DELETE FROM {$table_list} WHERE id = %d ", $item_id));
     }
 }
 $listdata = $wpdb->get_results($wpdb->prepare("SELECT * FROM $table_list WHERE styleid = %d ORDER by id ASC ", $styleid), ARRAY_A);
