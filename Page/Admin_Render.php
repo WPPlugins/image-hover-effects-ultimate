@@ -50,6 +50,13 @@ abstract class Admin_Render {
     public $CSSDATA = [];
 
     /**
+     * Current Elements Global CSS Data
+     *
+     * @since 9.3.0
+     */
+    public $StyleChanger = [];
+
+    /**
      * Current Elements Global DATA WRAPPER
      *
      * @since 9.3.0
@@ -212,6 +219,20 @@ abstract class Admin_Render {
             'type' => Controls::SHORTCODEINFO,
             'title' => __('Shortcode', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'showing' => TRUE,
+        ]);
+    }
+
+    /**
+     * Template Information
+     * Parent Sector where users will get Information
+     *
+     * @since 9.3.0
+     */
+    public function shortcode_style_changer() {
+        $this->add_substitute_control($this->oxiid, $this->dbdata, [
+            'type' => Controls::SHORTCODESTYLE,
+            'title' => __('Template Changer', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'showing' => false,
         ]);
     }
 
@@ -384,9 +405,12 @@ abstract class Admin_Render {
 
                                             <?php
                                             if (array_key_exists('css', $this->dbdata)):
-                                                ?>
-                                                <button type="button" class="btn btn-secondary"  data-value="<?php echo $this->dbdata['id']; ?>" id="oxi-addons-setting-rebuild">Rebuild</button>
-                                                <?php
+                                                if ($this->dbdata['css'] != ''):
+                                                    ?>
+                                                    <button type="button" class="btn btn-secondary"  data-value="<?php echo $this->dbdata['id']; ?>" id="oxi-addons-setting-rebuild">Rebuild</button>
+                                                    <?php
+                                                endif;
+
                                             endif;
                                             ?>
                                             <button type="button" class="btn btn-danger" id="oxi-addons-setting-reload">Reload</button>
@@ -403,10 +427,12 @@ abstract class Admin_Render {
                                 if ($this->form == 'single'):
                                     $this->shortcode_name();
                                     $this->shortcode_info();
+                                    $this->shortcode_style_changer();
                                 else:
                                     $this->modal_opener();
                                     $this->shortcode_name();
                                     $this->shortcode_info();
+                                    $this->shortcode_style_changer();
                                     $this->shortcode_rearrange();
                                 endif;
                                 $this->modal_form();

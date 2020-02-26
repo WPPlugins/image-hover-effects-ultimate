@@ -12,6 +12,30 @@ use OXI_IMAGE_HOVER_PLUGINS\Classes\Controls as Controls;
 
 class Modules extends Admin_Render {
 
+    public $StyleChanger = [
+        'Square-1',
+        'Square-2',
+        'Square-3',
+        'Square-4',
+        'Square-5',
+        'Square-6',
+        'Square-7',
+        'Square-8',
+        'Square-9',
+        'Square-10',
+        'Square-11',
+        'Square-12',
+        'Square-13',
+        'Square-14',
+        'Square-15',
+        'Square-16',
+        'Square-17',
+        'Square-18',
+        'Square-19',
+        'Square-20',
+        'Square-21',
+    ];
+
     public function register_effects() {
         return '';
     }
@@ -1180,7 +1204,7 @@ class Modules extends Admin_Render {
                 'image_hover_heading', $this->style, [
             'label' => __('Title', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::TEXT,
-            'default' => 'Heading',
+            'default' => '',
             'placeholder' => 'Heading',
             'description' => 'Add Your Image Hover Title.'
                 ]
@@ -1189,7 +1213,7 @@ class Modules extends Admin_Render {
                 'image_hover_description', $this->style, [
             'label' => __('Short Description', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::TEXTAREA,
-            'default' => 'General Effects Of Image Hover Ultimate.',
+            'default' => '',
             'description' => 'Add Your Description Unless make it blank.'
                 ]
         );
