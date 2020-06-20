@@ -2242,7 +2242,7 @@ span.multiselect-native-select{position:relative}span.multiselect-native-select 
     position: absolute;
     top: 0;
     left: 0;
-   background-color: #db9e36;
+    background-color: #db9e36;
     z-index: 1000;
 }
 .oxi-addons-oxi-docs-paren-loader{
@@ -2756,6 +2756,14 @@ span.multiselect-native-select{position:relative}span.multiselect-native-select 
 .shortcode-control-type-number .shortcode-form-control-input-wrapper {
     max-width:25%;
 }
+.shortcode-control-type-number .shortcode-form-control-input-wrapper.shortcode-form-control-input-double {
+    max-width:55%;
+    display: flex;
+}
+.shortcode-control-type-number .shortcode-form-control-input-wrapper.shortcode-form-control-input-double input:first-child{
+    margin-right: 10px;
+}
+
 .shortcode-control-type-textarea .shortcode-form-control-input-wrapper,
 .shortcode-control-type-wysiwyg .shortcode-form-control-input-wrapper,
 .shortcode-control-type-dimensions .shortcode-form-control-input-wrapper{
@@ -3889,4 +3897,8 @@ span.sa-spinner-open-left{
 .oxi-docs-admin-block-content .oxi-docs-button:focus{
     background: rgb(42, 169, 162);
     color: #fff;
+}
+#oxi-addons-modal-rearrange .list-group-item:hover{
+    cursor: move;
+    background: rgba(240, 248, 255, 1)
 }

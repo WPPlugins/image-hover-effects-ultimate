@@ -48,7 +48,7 @@ class Modules extends Admin_Render {
             'label' => __('', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::TEXTAREA,
             'default' => '',
-            'description' => 'Add Your Description Unless make it blank.'
+            'description' => 'Custom CSS Section. You can add custom css into textarea.'
                 ]
         );
         $this->end_controls_section();
@@ -96,6 +96,7 @@ class Modules extends Admin_Render {
                     'type' => Controls::SELECT,
                     'default' => 'post',
                     'options' => $this->post_type(),
+                    'description' => 'Select Post Type for Query.'
                 ]
         );
         $this->add_control(
@@ -107,6 +108,7 @@ class Modules extends Admin_Render {
                     'type' => Controls::SELECT,
                     'multiple' => true,
                     'options' => $this->post_author(),
+                    'description' => 'Confirm Author list if you wanna those author post only.'
                 ]
         );
         foreach ($this->post_type() as $key => $value) {
@@ -122,7 +124,8 @@ class Modules extends Admin_Render {
                             'options' => $this->post_category($key),
                             'condition' => [
                                 'display_post_post_type' => $key
-                            ]
+                            ],
+                            'description' => 'Confirm Category list if you wanna those Category post only.',
                         ]
                 );
                 $this->add_control(
@@ -136,7 +139,8 @@ class Modules extends Admin_Render {
                             'options' => $this->post_tags($key),
                             'condition' => [
                                 'display_post_post_type' => $key
-                            ]
+                            ],
+                            'description' => 'Confirm Post Tags if you wanna show those tags post only.',
                         ]
                 );
             endif;
@@ -152,7 +156,8 @@ class Modules extends Admin_Render {
                         'options' => $this->post_include($key),
                         'condition' => [
                             'display_post_post_type' => $key
-                        ]
+                        ],
+                        'description' => 'Only those post will viewing in Post list.',
                     ]
             );
             $this->add_control(
@@ -166,7 +171,8 @@ class Modules extends Admin_Render {
                         'options' => $this->post_exclude($key),
                         'condition' => [
                             'display_post_post_type' => $key
-                        ]
+                        ],
+                        'description' => 'Those Post can\'t viewing.',
                     ]
             );
         }
@@ -205,6 +211,7 @@ class Modules extends Admin_Render {
                     'type' => Controls::NUMBER,
                     'loader' => TRUE,
                     'min' => 1,
+                    'description' => 'How many Post You want to Viewing into page.',
                 ]
         );
         $this->add_control(
@@ -215,6 +222,7 @@ class Modules extends Admin_Render {
                     'type' => Controls::NUMBER,
                     'loader' => TRUE,
                     'min' => 1,
+                    'description' => 'Confirm Excerpt Word Limit.',
                 ]
         );
         $this->add_control(
@@ -224,6 +232,7 @@ class Modules extends Admin_Render {
                     'label' => __('Offset', OXI_IMAGE_HOVER_TEXTDOMAIN),
                     'type' => Controls::NUMBER,
                     'loader' => TRUE,
+                    'description' => 'Confirm Excerpt Word Limit.',
                 ]
         );
         $this->add_control(
@@ -245,6 +254,7 @@ class Modules extends Admin_Render {
                         'comment_count' => 'Comment Count',
                         'menu_order' => 'Menu Order',
                     ],
+                    'description' => 'Set Post Query Order by Condition.',
                 ]
         );
 
@@ -259,6 +269,7 @@ class Modules extends Admin_Render {
                         'asc' => 'Ascending',
                         'desc' => 'Descending',
                     ],
+                    'description' => 'Set Post Query Order by Condition.',
                 ]
         );
         $this->add_control(
@@ -269,6 +280,7 @@ class Modules extends Admin_Render {
                     'type' => Controls::SELECT,
                     'loader' => TRUE,
                     'options' => $this->thumbnail_sizes(),
+                    'description' => 'Set Image Thumbnail Size.',
                 ]
         );
         $this->add_control(
@@ -280,6 +292,7 @@ class Modules extends Admin_Render {
                     'yes' => __('Yes', OXI_IMAGE_HOVER_TEXTDOMAIN),
                     'no' => __('No', OXI_IMAGE_HOVER_TEXTDOMAIN),
                     'return_value' => 'yes',
+                    'description' => 'Wanna load More Options?.',
                 ]
         );
         $this->add_control(
@@ -300,7 +313,8 @@ class Modules extends Admin_Render {
                     ],
                     'condition' => [
                         'display_post_load_more' => 'yes'
-                    ]
+                    ],
+                    'description' => 'Select Load More Type, As we offer Infinite loop or Button.',
                 ]
         );
         $this->end_controls_section();
@@ -315,7 +329,7 @@ class Modules extends Admin_Render {
                     'condition' => [
                         'display_post_load_more' => 'yes',
                         'display_post_load_more_type' => 'button'
-                    ]
+                    ],
                 ]
         );
 
@@ -327,7 +341,8 @@ class Modules extends Admin_Render {
             'placeholder' => 'Load More Button',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button span' => '',
-            ]
+            ],
+            'description' => 'Add Button text as Unicode also supported.',
                 ]
         );
 
@@ -355,7 +370,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap' => 'text-align:{{VALUE}};',
-                    ]
+                    ],
+                    'description' => 'Add Button text as Unicode also supported.',
                 ]
         );
 
@@ -391,7 +407,8 @@ class Modules extends Admin_Render {
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => 'color: {{VALUE}};',
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover .oxi-image-hover-loader button__loader' => 'color: {{VALUE}};',
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover span' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Customize your button color.',
                 ]
         );
         $this->add_control(
@@ -402,7 +419,8 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button' => 'background: {{VALUE}};',
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => 'background: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Customize your button Background Color.',
                 ]
         );
         $this->add_group_control(
@@ -413,6 +431,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button' => ''
                     ],
+                    'description' => 'Customize your button border color.',
                 ]
         );
         $this->add_group_control(
@@ -420,7 +439,8 @@ class Modules extends Admin_Render {
             'type' => Controls::TEXTSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button span' => '',
-            ]
+            ],
+            'description' => 'Customize your button Shadow.',
                 ]
         );
 
@@ -453,6 +473,7 @@ class Modules extends Admin_Render {
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
+            'description' => 'Allows you to add rounded corners to Button with options.',
                 ]
         );
         $this->add_group_control(
@@ -461,7 +482,8 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button' => '',
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => '',
-            ]
+            ],
+            'description' => 'Allows you to attaches one or more shadows into Button.',
                 ]
         );
         $this->end_controls_tab();
@@ -475,7 +497,7 @@ class Modules extends Admin_Render {
                 '{{WRAPPER}} .oxi-addons-row .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => 'color: {{VALUE}};',
                 '{{WRAPPER}} .oxi-addons-row .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover .oxi-image-hover-loader button__loader' => 'color: {{VALUE}};',
                 '{{WRAPPER}} .oxi-addons-row .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover span' => 'color: {{VALUE}};',
-            ]
+            ], 'description' => 'Color property is used to set the Hover color of the Button.',
                 ]
         );
         $this->add_control(
@@ -485,7 +507,8 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-addons-row .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => 'background: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Background property is used to set the Hover Background of the Button.',
                 ]
         );
         $this->add_group_control(
@@ -496,6 +519,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .oxi-addons-row .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => ''
                     ],
+                    'description' => 'Border property is used to set the Hover Border of the Button.',
                 ]
         );
         $this->add_group_control(
@@ -503,7 +527,8 @@ class Modules extends Admin_Render {
             'type' => Controls::TEXTSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-addons-row .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover span' => '',
-            ]
+            ],
+            'description' => 'Text Shadow property adds shadow to Hover Button.',
                 ]
         );
 
@@ -535,6 +560,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-addons-row .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
+            'description' => 'Allows you to add rounded corners at hover to Button with options.',
                 ]
         );
         $this->add_group_control(
@@ -542,7 +568,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BOXSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-addons-row .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button:hover' => '',
-            ]
+            ],
+            'description' => 'Allows you at hover to attaches one or more shadows into Button.',
                 ]
         );
 
@@ -577,7 +604,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap .oxi-image-load-more-button' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Generate space around a Button, inside of any defined borders or Background.',
                 ]
         );
         $this->add_responsive_control(
@@ -607,7 +635,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-load-more-button-wrap' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Generate space around a Button, Outside of Content.',
                 ]
         );
         $this->end_controls_section();

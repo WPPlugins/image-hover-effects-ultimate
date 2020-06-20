@@ -10,6 +10,8 @@ if (!defined('ABSPATH'))
  *
  * @author $biplob018
  */
+use OXI_IMAGE_HOVER_PLUGINS\Classes\ImageApi as IMAGEAPI;
+
 class Bootstrap {
 
     use \OXI_IMAGE_HOVER_PLUGINS\Helper\Public_Helper;
@@ -67,11 +69,26 @@ class Bootstrap {
         add_action('init', array($this, 'i18n'));
         $this->Shortcode_loader();
         $this->Public_loader();
+        new IMAGEAPI();
         if (is_admin()) {
             $this->Admin_Filters();
             $this->User_Admin();
             $this->User_Reviews();
         }
+        add_action('init', [$this, 'register_image_hover_ultimate_update']);
+    }
+
+    public function register_image_hover_ultimate_update() {
+        $check = get_option('image_hover_ultimate_update_complete');
+        if ($check != 'done'):
+            add_action('image_hover_ultimate_update', [$this, 'plugin_update']);
+            wp_schedule_single_event(time() + 10, 'image_hover_ultimate_update');
+        endif;
+    }
+
+    public function plugin_update() {
+        $upgrade = new \OXI_IMAGE_HOVER_PLUGINS\Classes\ImageApi();
+        $upgrade->update_image_hover_plugin();
     }
 
     /**
@@ -130,8 +147,6 @@ class Bootstrap {
         $this->Admin_Settings();
         add_action('admin_menu', [$this, 'Admin_Menu']);
         add_action('admin_head', [$this, 'Admin_Icon']);
-        add_action('wp_ajax_oxi_image_hover_data', array($this, 'data_process'));
-        add_action('wp_ajax_nopriv_oxi_image_hover_data', array($this, 'data_process'));
         add_action('admin_init', array($this, 'redirect_on_activation'));
     }
 
@@ -145,10 +160,11 @@ class Bootstrap {
     public function image_hover_settings() {
         //register our settings
         register_setting('oxi-image-hover-settings-group', 'oxi_addons_user_permission');
-        register_setting('oxi-image-hover-settings-group', 'oxi_addons_font_awesome');
         register_setting('oxi-image-hover-settings-group', 'image_hover_ultimate_mobile_device_key');
+        register_setting('oxi-image-hover-settings-group', 'oxi_addons_font_awesome');
         register_setting('oxi-image-hover-settings-group', 'oxi_addons_way_points');
-        register_setting('oxi-image-hover-settings-group', 'oxi_addons_background_type');
+        register_setting('oxi-image-hover-settings-group', 'oxi_addons_google_font');
+        register_setting('oxi-image-hover-settings-group', 'oxi_addons_custom_parent_class');
     }
 
     public function register_license() {

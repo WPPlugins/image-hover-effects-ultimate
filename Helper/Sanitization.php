@@ -160,7 +160,6 @@ trait Sanitization {
         $defualt = ['showing' => FALSE];
         $arg = array_merge($defualt, $arg);
         $condition = $this->forms_condition($arg);
-
         echo '<div class="oxi-addons-content-div ' . (($arg['showing']) ? '' : 'oxi-admin-head-d-none') . '" ' . $condition . '>
                     <div class="oxi-head">
                     ' . $arg['label'] . '
@@ -312,7 +311,7 @@ trait Sanitization {
             'placeholder' => __('', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'selector-data' => TRUE,
             'render' => TRUE,
-            'responsive' => 'laptop'
+            'responsive' => 'laptop',
         ];
 
         /*
@@ -340,7 +339,7 @@ trait Sanitization {
                 'jello' => __('Jello', OXI_IMAGE_HOVER_TEXTDOMAIN),
             ];
         endif;
-        $fun = $arg['type'] . '_admin_control';
+
         $condition = $this->forms_condition($arg);
         $toggle = (array_key_exists('toggle', $arg) ? 'shortcode-addons-form-toggle' : '');
         $separator = (array_key_exists('separator', $arg) ? ($arg['separator'] === TRUE ? 'shortcode-form-control-separator-before' : '') : '');
@@ -348,13 +347,16 @@ trait Sanitization {
         $loader = (array_key_exists('loader', $arg) ? $arg['loader'] == TRUE ? ' shortcode-addons-control-loader ' : '' : '');
         echo '<div class="shortcode-form-control shortcode-control-type-' . $arg['type'] . ' ' . $separator . ' ' . $toggle . ' ' . $responsiveclass . ' ' . $loader . '" ' . $condition . '>
                 <div class="shortcode-form-control-content">
-                    <div class="shortcode-form-control-field">
-                    <label for="" class="shortcode-form-control-title">' . $arg['label'] . '</label>';
+                    <div class="shortcode-form-control-field">';
+        echo '<label for="" class="shortcode-form-control-title">' . $arg['label'] . '</label>';
         echo $responsive;
+
+        $fun = $arg['type'] . '_admin_control';
         echo $this->$fun($id, $data, $arg);
-        echo '      </div>
-                ' . (array_key_exists('description', $arg) ? '<div class="shortcode-form-control-description">' . $arg['description'] . '</div>' : '') . '
-                </div>
+        echo '      </div>';
+        echo (array_key_exists('description', $arg) ? '<div class="shortcode-form-control-description">' . $arg['description'] . '</div>' : '');
+
+        echo ' </div>
         </div>';
     }
 
@@ -372,7 +374,6 @@ trait Sanitization {
         $laparg = ['responsive' => 'laptop'];
         $tabarg = ['responsive' => 'tab'];
         $mobarg = ['responsive' => 'mobile'];
-
         $this->add_control($lap, $data, array_merge($arg, $laparg));
         $this->add_control($tab, $data, array_merge($arg, $tabarg));
         $this->add_control($mob, $data, array_merge($arg, $mobarg));
@@ -385,7 +386,12 @@ trait Sanitization {
      */
 
     public function add_group_control($id, array $data = [], array $arg = []) {
-        $defualt = ['type' => 'text', 'label' => 'Input Text'];
+        $defualt = [
+            'type' => 'text',
+            'label' => 'Input Text',
+            'description' => '',
+            'simpledescription' => ''
+        ];
         $arg = array_merge($defualt, $arg);
         $fun = $arg['type'] . '_admin_group_control';
         echo $this->$fun($id, $data, $arg);
@@ -682,7 +688,7 @@ trait Sanitization {
             if (array_key_exists('selector', $arg)) :
                 foreach ($arg['selector'] as $key => $val) {
                     $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                    $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                    $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                     $file = str_replace('{{VALUE}}', $value, $val);
                     if (strpos($file, '{{') !== FALSE):
                         $file = $this->multiple_selector_handler($data, $file);
@@ -705,19 +711,19 @@ trait Sanitization {
      * Image Hover Style Admin Panel Slider Input.
      * 
      * @since 9.3.0
+     * Done With Number Information
      */
 
     public function slider_admin_control($id, array $data = [], array $arg = []) {
         $unit = array_key_exists($id . '-choices', $data) ? $data[$id . '-choices'] : $arg['default']['unit'];
         $size = array_key_exists($id . '-size', $data) ? $data[$id . '-size'] : $arg['default']['size'];
         $retunvalue = array_key_exists('selector', $arg) ? htmlspecialchars(json_encode($arg['selector'])) : '';
-
         if (array_key_exists('selector-data', $arg) && $arg['selector-data'] == TRUE && $arg['render'] == TRUE && $this->render_condition_control($id, $data, $arg)) :
             if (array_key_exists('selector', $arg)) :
                 foreach ($arg['selector'] as $key => $val) {
                     if ($size != '' && $val != '') :
                         $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                        $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                        $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                         $file = str_replace('{{SIZE}}', $size, $val);
                         $file = str_replace('{{UNIT}}', $unit, $file);
                         if (strpos($file, '{{') !== FALSE):
@@ -735,7 +741,7 @@ trait Sanitization {
                 echo ' <div class="shortcode-form-units-choices">';
                 foreach ($arg['range'] as $key => $val) {
                     $rand = rand(10000, 233333333);
-                    echo '<input id="' . $id . '-choices-' . $rand . '" type="radio" name="' . $id . '-choices' . '"  value="' . $key . '" ' . ($key == $unit ? 'checked' : '') . '  min="' . $val['min'] . '" max="' . $val['max'] . '" step="' . $val['step'] . '">
+                    echo '<input id="' . $id . '-choices-' . $rand . '" type="radio" name="' . $id . '-choices"  value="' . $key . '" ' . ($key == $unit ? 'checked' : '') . '  min="' . $val['min'] . '" max="' . $val['max'] . '" step="' . $val['step'] . '">
                       <label class="shortcode-form-units-choices-label" for="' . $id . '-choices-' . $rand . '">' . $key . '</label>';
                 }
                 echo '</div>';
@@ -745,7 +751,7 @@ trait Sanitization {
         echo '  <div class="shortcode-form-control-input-wrapper">
                     <div class="shortcode-form-slider" id="' . $id . '-slider' . '"></div>
                     <div class="shortcode-form-slider-input">
-                        <input name="' . $id . '-size' . '" custom="' . (array_key_exists('custom', $arg) ? '' . $arg['custom'] . '' : '') . '" id="' . $id . '-size' . '" type="number" min="' . $arg['range'][$unit]['min'] . '" max="' . $arg['range'][$unit]['max'] . '" step="' . $arg['range'][$unit]['step'] . '" value="' . $size . '" default-value="' . $size . '" ' . $unitvalue . ' responsive="' . $arg['responsive'] . '" retundata=\'' . $retunvalue . '\'>
+                        <input name="' . $id . '-size" custom="' . (array_key_exists('custom', $arg) ? '' . $arg['custom'] . '' : '') . '" id="' . $id . '-size' . '" type="number" min="' . $arg['range'][$unit]['min'] . '" max="' . $arg['range'][$unit]['max'] . '" step="' . $arg['range'][$unit]['step'] . '" value="' . $size . '" default-value="' . $size . '" ' . $unitvalue . ' responsive="' . $arg['responsive'] . '" retundata=\'' . $retunvalue . '\'>
                     </div>
                 </div>';
     }
@@ -767,7 +773,7 @@ trait Sanitization {
                 foreach ($arg['selector'] as $key => $val) {
                     $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
                     if (!empty($value) && !empty($val) && $arg['render'] == TRUE) {
-                        $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                        $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                         $file = str_replace('{{VALUE}}', $value, $val);
                         if (strpos($file, '{{') !== FALSE):
                             $file = $this->multiple_selector_handler($data, $file);
@@ -825,7 +831,7 @@ trait Sanitization {
                 foreach ($arg['selector'] as $key => $val) {
                     $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
                     if (!empty($val)) {
-                        $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                        $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                         $file = str_replace('{{VALUE}}', $value, $val);
                         if (strpos($file, '{{') !== FALSE):
                             $file = $this->multiple_selector_handler($data, $file);
@@ -874,11 +880,19 @@ trait Sanitization {
                     return false;
                 endif;
                 if ($data[$key] != $value):
+                    if (is_array($value)):
+                        $t = false;
+                        foreach ($value as $val) {
+                            if ($data[$key] == $val):
+                                $t = true;
+                            endif;
+                        }
+                        echo $t;
+                    endif;
                     if ($value == 'EMPTY' && $data[$key] != '0'):
                         return true;
                     endif;
                     if (strpos($data[$key], '&') !== FALSE):
-                        echo 'jasdjasdhasdasdhjsa';
                         return true;
                     endif;
                     return false;
@@ -896,7 +910,7 @@ trait Sanitization {
             if (array_key_exists('selector', $arg)) :
                 foreach ($arg['selector'] as $key => $val) {
                     $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                    $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                    $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                     $file = str_replace('{{VALUE}}', $value, $val);
                     if (!empty($value)):
                         $this->CSSDATA[$arg['responsive']][$class][$file] = $file;
@@ -944,7 +958,7 @@ trait Sanitization {
                 foreach ($arg['selector'] as $key => $val) {
                     if ($arg['render'] == TRUE && !empty($val)) :
                         $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                        $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                        $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                         $file = str_replace('{{VALUE}}', str_replace("+", ' ', $value), $val);
                         if (!empty($value)):
                             $this->CSSDATA[$arg['responsive']][$class][$file] = $file;
@@ -995,7 +1009,7 @@ trait Sanitization {
                 foreach ($arg['selector'] as $key => $val) {
                     if ($arg['render'] == TRUE) :
                         $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                        $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                        $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                         $file = str_replace('{{VALUE}}', $value, $val);
                         if (!empty($value)):
                             $this->CSSDATA[$arg['responsive']][$class][$file] = $file;
@@ -1019,18 +1033,19 @@ trait Sanitization {
     public function dimensions_admin_control($id, array $data = [], array $arg = []) {
         $unit = array_key_exists($id . '-choices', $data) ? $data[$id . '-choices'] : $arg['default']['unit'];
         $top = array_key_exists($id . '-top', $data) ? $data[$id . '-top'] : $arg['default']['size'];
-        $bottom = array_key_exists($id . '-bottom', $data) ? $data[$id . '-bottom'] : $arg['default']['size'];
-        $left = array_key_exists($id . '-left', $data) ? $data[$id . '-left'] : $arg['default']['size'];
-        $right = array_key_exists($id . '-right', $data) ? $data[$id . '-right'] : $arg['default']['size'];
+        $bottom = array_key_exists($id . '-bottom', $data) ? $data[$id . '-bottom'] : $top;
+        $left = array_key_exists($id . '-left', $data) ? $data[$id . '-left'] : $top;
+        $right = array_key_exists($id . '-right', $data) ? $data[$id . '-right'] : $top;
+
         $retunvalue = array_key_exists('selector', $arg) ? htmlspecialchars(json_encode($arg['selector'])) : '';
         $ar = [$top, $bottom, $left, $right];
         $unlink = (count(array_unique($ar)) === 1 ? '' : 'link-dimensions-unlink');
         if (array_key_exists('selector-data', $arg) && $arg['selector-data'] == TRUE && $arg['render'] == TRUE) {
             if (array_key_exists('selector', $arg)) :
-                if (!empty($top)) :
+                if (isset($top) && isset($right) && isset($bottom) && isset($left)) :
                     foreach ($arg['selector'] as $key => $val) {
                         $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                        $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                        $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                         $file = str_replace('{{UNIT}}', $unit, $val);
                         $file = str_replace('{{TOP}}', $top, $file);
                         $file = str_replace('{{RIGHT}}', $right, $file);
@@ -1083,6 +1098,7 @@ trait Sanitization {
      * Image Hover Style Admin Panel Typography.
      * 
      * @since 9.3.0
+     * Simple Interface Enable
      */
 
     public function typography_admin_group_control($id, array $data = [], array $arg = []) {
@@ -1091,16 +1107,8 @@ trait Sanitization {
             $cond = 'condition';
             $condition = $arg['condition'];
         endif;
-        $separator = array_key_exists('separator', $arg) ? $arg['separator'] : FALSE;
-        $this->start_popover_control(
-                $id, [
-            'label' => __('Typography', OXI_IMAGE_HOVER_TEXTDOMAIN),
-            $cond => $condition,
-            'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
-            'separator' => $separator,
-                ]
-        );
 
+        $separator = array_key_exists('separator', $arg) ? $arg['separator'] : FALSE;
         $selector_key = $selector = $selectorvalue = $loader = $loadervalue = '';
         if (array_key_exists('selector', $arg)) :
             $selectorvalue = 'selector-value';
@@ -1111,6 +1119,18 @@ trait Sanitization {
             $loader = 'loader';
             $loadervalue = $arg['loader'];
         endif;
+
+        $this->start_popover_control(
+                $id, [
+            'label' => __('Typography', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            $cond => $condition,
+            'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
+            'description' => $arg['description'],
+            'separator' => $separator,
+                ]
+        );
+
+
         $this->add_control(
                 $id . '-font', $data, [
             'label' => __('Font Family', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -1286,7 +1306,6 @@ trait Sanitization {
             endif;
         endif;
 
-
         $this->add_responsive_control(
                 $id . '-l-height', $data, [
             'label' => __('Line Height', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -1344,6 +1363,8 @@ trait Sanitization {
      * Image Hover Style Admin Panel Media Group Control.
      * 
      * @since 9.3.0
+     * 
+     * Works at any version
      */
 
     public function media_admin_group_control($id, array $data = [], array $arg = []) {
@@ -1351,8 +1372,6 @@ trait Sanitization {
         $value = array_key_exists('default', $arg) ? $arg['default']['link'] : '';
         $level = array_key_exists('label', $arg) ? $arg['label'] : 'Photo Source';
         $separator = array_key_exists('separator', $arg) ? $arg['separator'] : FALSE;
-        $description = array_key_exists('description', $arg) ? 'description' : '';
-        $desc = array_key_exists('description', $arg) ? $arg['description'] : '';
         echo '<div class="shortcode-form-control" style="padding: 0;" ' . $this->forms_condition($arg) . '>';
         $this->add_control(
                 $id . '-select', $data, [
@@ -1382,7 +1401,8 @@ trait Sanitization {
             'condition' => [
                 $id . '-select' => 'media-library',
             ],
-            $description => $desc
+            'simpledescription' => $arg['description'],
+            'description' => $arg['description'],
                 ]
         );
         $this->add_control(
@@ -1395,7 +1415,8 @@ trait Sanitization {
             'condition' => [
                 $id . '-select' => 'custom-url',
             ],
-            $description => $desc
+            'simpledescription' => $arg['description'],
+            'description' => $arg['description'],
                 ]
         );
 
@@ -1406,10 +1427,10 @@ trait Sanitization {
      * Image Hover Style Admin Panel Box Shadow Control.
      * 
      * @since 9.3.0
+     * Only Works At Customizable Version
      */
 
     public function boxshadow_admin_group_control($id, array $data = [], array $arg = []) {
-
 
         $cond = $condition = $boxshadow = '';
         $separator = array_key_exists('separator', $arg) ? $arg['separator'] : FALSE;
@@ -1446,7 +1467,7 @@ trait Sanitization {
             $boxshadow = array_key_exists($id . '-shadow', $data) && $data[$id . '-shadow'] == 'yes' ? $boxshadow : '';
             foreach ($arg['selector'] as $key => $val) {
                 $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                 $this->CSSDATA['laptop'][$class][$boxshadow] = $boxshadow;
             }
         endif;
@@ -1455,15 +1476,15 @@ trait Sanitization {
             'label' => __('Box Shadow', OXI_IMAGE_HOVER_TEXTDOMAIN),
             $cond => $condition,
             'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
-            'separator' => $separator
+            'separator' => $separator,
+            'description' => $arg['description'],
                 ]
         );
         $this->add_control(
                 $id . '-shadow', $data, [
             'label' => __('Shadow', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SWITCHER,
-            'loader' => TRUE,
-            'default' => 'yes',
+            'default' => '',
             'label_on' => __('Yes', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'label_off' => __('None', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'return_value' => 'yes',
@@ -1473,7 +1494,6 @@ trait Sanitization {
                 $id . '-type', $data, [
             'label' => __('Type', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::CHOOSE,
-            'loader' => TRUE,
             'default' => '',
             'options' => [
                 '' => [
@@ -1598,6 +1618,7 @@ trait Sanitization {
      * Image Hover Style Admin Panel Text Shadow .
      * 
      * @since 9.3.0
+     * Only Works at Customizable Options
      */
 
     public function textshadow_admin_group_control($id, array $data = [], array $arg = []) {
@@ -1620,7 +1641,7 @@ trait Sanitization {
             $selector = $arg['selector'];
             foreach ($arg['selector'] as $key => $val) {
                 $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
+                $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
                 $this->CSSDATA['laptop'][$class][$textshadow] = $textshadow;
             }
         endif;
@@ -1629,7 +1650,8 @@ trait Sanitization {
             'label' => __('Text Shadow', OXI_IMAGE_HOVER_TEXTDOMAIN),
             $cond => $condition,
             'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
-            'separator' => $separator
+            'separator' => $separator,
+            'description' => $arg['description'],
                 ]
         );
         $this->add_control(
@@ -1716,6 +1738,8 @@ trait Sanitization {
      * Image Hover Style Admin Panel Text Shadow .
      * 
      * @since 9.3.0
+     * 
+     * Simple Interface Enable
      */
 
     public function animation_admin_group_control($id, array $data = [], array $arg = []) {
@@ -1725,12 +1749,16 @@ trait Sanitization {
             $condition = $arg['condition'];
         endif;
         $separator = array_key_exists('separator', $arg) ? $arg['separator'] : FALSE;
+
+
         $this->start_popover_control(
                 $id, [
             'label' => __('Animation', OXI_IMAGE_HOVER_TEXTDOMAIN),
             $cond => $condition,
             'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
-            'separator' => $separator
+            'separator' => $separator,
+            'simpledescription' => 'Customize how long your animation will works',
+            'description' => 'Customize animation with animation type, Animation Duration with Delay and Looping Options',
                 ]
         );
         $this->add_control(
@@ -1880,7 +1908,6 @@ trait Sanitization {
             ],
                 ]
         );
-
         $this->end_popover_control();
     }
 
@@ -1888,26 +1915,16 @@ trait Sanitization {
      * Image Hover Style Admin Panel Border .
      * 
      * @since 9.3.0
+     * Complete Simple Version
      */
 
     public function border_admin_group_control($id, array $data = [], array $arg = []) {
-
         $cond = $condition = '';
         if (array_key_exists('condition', $arg)) :
             $cond = 'condition';
             $condition = $arg['condition'];
         endif;
         $separator = array_key_exists('separator', $arg) ? $arg['separator'] : FALSE;
-        $this->start_popover_control(
-                $id, [
-            'label' => __('Border', OXI_IMAGE_HOVER_TEXTDOMAIN),
-            $cond => $condition,
-            'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
-            'separator' => $separator,
-                ]
-        );
-
-
         $selector_key = $selector = $selectorvalue = $loader = $loadervalue = $render = '';
         if (array_key_exists('selector', $arg)) :
             $selectorvalue = 'selector-value';
@@ -1922,6 +1939,15 @@ trait Sanitization {
             $render = 'render';
         endif;
 
+        $this->start_popover_control(
+                $id, [
+            'label' => __('Border', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            $cond => $condition,
+            'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
+            'separator' => $separator,
+            'description' => $arg['description'],
+                ]
+        );
         $this->add_control(
                 $id . '-type', $data, [
             'label' => __('Type', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -1994,238 +2020,221 @@ trait Sanitization {
      * Image Hover Style Admin Panel Background .
      * 
      * @since 9.3.0
+     * Simple Interface Enable
      */
 
     public function background_admin_group_control($id, array $data = [], array $arg = []) {
-        if ($this->backgroundtype == 'custom'):
 
-            $backround = '';
-            $render = FALSE;
-            if (array_key_exists($id . '-color', $data)) :
-                $color = $data[$id . '-color'];
-                if (array_key_exists($id . '-img', $data) && $data[$id . '-img'] == 'yes') :
-                    if (strpos(strtolower($color), 'gradient') === FALSE) :
-                        $color = 'linear-gradient(0deg, ' . $color . ' 0%, ' . $color . ' 100%)';
-                    endif;
-                    if ($data[$id . '-select'] == 'media-library') :
-                        $backround .= 'background: ' . $color . ', url(\'' . $data[$id . '-image'] . '\') ' . $data[$id . '-repeat'] . ' ' . $data[$id . '-position'] . ';';
-                    else :
-                        $backround .= 'background: ' . $color . ', url(\'' . $data[$id . '-url'] . '\') ' . $data[$id . '-repeat'] . ' ' . $data[$id . '-position'] . ';';
-                    endif;
-                else :
-                    $backround .= 'background: ' . $color . ';';
+        $backround = '';
+        $render = FALSE;
+        if (array_key_exists($id . '-color', $data)) :
+            $color = $data[$id . '-color'];
+            if (array_key_exists($id . '-img', $data) && $data[$id . '-img'] == 'yes') :
+                if (strpos(strtolower($color), 'gradient') === FALSE) :
+                    $color = 'linear-gradient(0deg, ' . $color . ' 0%, ' . $color . ' 100%)';
                 endif;
+                if ($data[$id . '-select'] == 'media-library') :
+                    $backround .= 'background: ' . $color . ', url(\'' . $data[$id . '-image'] . '\') ' . $data[$id . '-repeat'] . ' ' . $data[$id . '-position'] . ';';
+                else :
+                    $backround .= 'background: ' . $color . ', url(\'' . $data[$id . '-url'] . '\') ' . $data[$id . '-repeat'] . ' ' . $data[$id . '-position'] . ';';
+                endif;
+            else :
+                $backround .= 'background: ' . $color . ';';
             endif;
-            if (array_key_exists('selector', $arg)) :
-                foreach ($arg['selector'] as $key => $val) {
-                    $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
-                    $class = str_replace('{{WRAPPER}}', $this->WRAPPER, $key);
-                    $this->CSSDATA['laptop'][$class][$backround] = $backround;
-                    $render = TRUE;
-                }
-            endif;
-
-            $selector_key = $selector = $selectorvalue = $loader = $loadervalue = '';
-            if (array_key_exists('selector', $arg)) :
-                $selectorvalue = 'selector-value';
-                $selector_key = 'selector';
-                $selector = $arg['selector'];
-            endif;
-            if (array_key_exists('loader', $arg)) :
-                $loader = 'loader';
-                $loadervalue = $arg['loader'];
-            endif;
-            $separator = array_key_exists('separator', $arg) ? $arg['separator'] : FALSE;
-            $this->start_popover_control(
-                    $id, [
-                'label' => __('Background', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'condition' => array_key_exists('condition', $arg) ? $arg['condition'] : '',
-                'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
-                'separator' => $separator,
-                    ]
-            );
-            $this->add_control(
-                    $id . '-color', $data, [
-                'label' => __('Color', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::GRADIENT,
-                'gradient' => $id,
-                'oparetor' => 'RGB',
-                'render' => FALSE,
-                $selectorvalue => '',
-                $selector_key => $selector,
-                    ]
-            );
-
-            $this->add_control(
-                    $id . '-img', $data, [
-                'label' => __('Image', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::SWITCHER,
-                'loader' => TRUE,
-                'label_on' => __('Yes', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'label_off' => __('No', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'return_value' => 'yes',
-                    ]
-            );
-            $this->add_control(
-                    $id . '-select', $data, [
-                'label' => __('Photo Source', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'separator' => TRUE,
-                'loader' => TRUE,
-                'type' => Controls::CHOOSE,
-                'default' => 'media-library',
-                'options' => [
-                    'media-library' => [
-                        'title' => __('Media Library', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                        'icon' => 'fa fa-align-left',
-                    ],
-                    'custom-url' => [
-                        'title' => __('Custom URL', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                        'icon' => 'fa fa-align-center',
-                    ]
-                ],
-                'condition' => [
-                    $id . '-img' => 'yes',
-                ],
-                    ]
-            );
-            $this->add_control(
-                    $id . '-image', $data, [
-                'label' => __('Image', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::IMAGE,
-                'default' => '',
-                'loader' => TRUE,
-                'condition' => [
-                    $id . '-select' => 'media-library',
-                    $id . '-img' => 'yes',
-                ],
-                    ]
-            );
-            $this->add_control(
-                    $id . '-url', $data, [
-                'label' => __('Image URL', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::TEXT,
-                'default' => '',
-                'loader' => TRUE,
-                'placeholder' => 'www.example.com/image.jpg',
-                'condition' => [
-                    $id . '-select' => 'custom-url',
-                    $id . '-img' => 'yes',
-                ],
-                    ]
-            );
-            $this->add_control(
-                    $id . '-position', $data, [
-                'label' => __('Position', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::SELECT,
-                'default' => 'center center',
-                'render' => $render,
-                'options' => [
-                    '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'top left' => __('Top Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'top center' => __('Top Center', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'top right' => __('Top Right', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'center left' => __('Center Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'center center' => __('Center Center', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'center right' => __('Center Right', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'bottom left' => __('Bottom Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'bottom center' => __('Bottom Center', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'bottom right' => __('Bottom Right', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                ],
-                'loader' => TRUE,
-                'condition' => [
-                    $id . '-img' => 'yes',
-                    '((' . $id . '-select === \'media-library\' && ' . $id . '-image !== \'\') || (' . $id . '-select === \'custom-url\' && ' . $id . '-url !== \'\'))' => 'COMPILED',
-                ],
-                    ]
-            );
-            $this->add_control(
-                    $id . '-attachment', $data, [
-                'label' => __('Attachment', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::SELECT,
-                'default' => '',
-                'render' => $render,
-                'options' => [
-                    '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'scroll' => __('Scroll', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'fixed' => __('Fixed', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                ],
-                $loader => $loadervalue,
-                $selectorvalue => 'background-attachment: {{VALUE}};',
-                $selector_key => $selector,
-                'condition' => [
-                    $id . '-img' => 'yes',
-                    '((' . $id . '-select === \'media-library\' && ' . $id . '-image !== \'\') || (' . $id . '-select === \'custom-url\' && ' . $id . '-url !== \'\'))' => 'COMPILED',
-                ],
-                    ]
-            );
-            $this->add_control(
-                    $id . '-repeat', $data, [
-                'label' => __('Repeat', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::SELECT,
-                'default' => 'no-repeat',
-                'render' => $render,
-                'options' => [
-                    '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'no-repeat' => __('No-Repeat', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'repeat' => __('Repeat', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'repeat-x' => __('Repeat-x', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'repeat-y' => __('Repeat-y', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                ],
-                'loader' => TRUE,
-                'condition' => [
-                    $id . '-img' => 'yes',
-                    '((' . $id . '-select === \'media-library\' && ' . $id . '-image !== \'\') || (' . $id . '-select === \'custom-url\' && ' . $id . '-url !== \'\'))' => 'COMPILED',
-                ],
-                    ]
-            );
-            $this->add_responsive_control(
-                    $id . '-size', $data, [
-                'label' => __('Size', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::SELECT,
-                'default' => 'cover',
-                'render' => $render,
-                'options' => [
-                    '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'auto' => __('Auto', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'cover' => __('Cover', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'contain' => __('Contain', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                ],
-                $loader => $loadervalue,
-                $selectorvalue => 'background-size: {{VALUE}};',
-                $selector_key => $selector,
-                'condition' => [
-                    $id . '-img' => 'yes',
-                    '((' . $id . '-select === \'media-library\' && ' . $id . '-image !== \'\') || (' . $id . '-select === \'custom-url\' && ' . $id . '-url !== \'\'))' => 'COMPILED',
-                ],
-                    ]
-            );
-            $this->end_popover_control();
-
-        else:
-            $selector = '';
-            $selectorarray = [];
-            if (array_key_exists('selector', $arg)) :
-                $selectorvalue = 'selector-value';
-                $selector = 'selector';
-                foreach ($arg['selector'] as $k => $value) {
-                    $selectorarray[$k] = 'background: {{VALUE}};';
-                }
-            endif;
-            $this->add_control(
-                    $id . '-color', $this->style, [
-                'label' => __('Background', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'type' => Controls::GRADIENT,
-                'default' => 'rgba(171, 0, 201, 1)',
-                $selector => $selectorarray,
-                    ]
-            );
         endif;
+        if (array_key_exists('selector', $arg)) :
+            foreach ($arg['selector'] as $key => $val) {
+                $key = (strpos($key, '{{KEY}}') ? str_replace('{{KEY}}', explode('saarsa', $id)[1], $key) : $key);
+                $class = str_replace('{{WRAPPER}}', $this->CSSWRAPPER, $key);
+                $this->CSSDATA['laptop'][$class][$backround] = $backround;
+                $render = TRUE;
+            }
+        endif;
+
+        $selector_key = $selector = $selectorvalue = $loader = $loadervalue = '';
+        if (array_key_exists('selector', $arg)) :
+            $selectorvalue = 'selector-value';
+            $selector_key = 'selector';
+            $selector = $arg['selector'];
+        endif;
+        if (array_key_exists('loader', $arg)) :
+            $loader = 'loader';
+            $loadervalue = $arg['loader'];
+        endif;
+        $separator = array_key_exists('separator', $arg) ? $arg['separator'] : FALSE;
+        $this->start_popover_control(
+                $id, [
+            'label' => __('Background', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'condition' => array_key_exists('condition', $arg) ? $arg['condition'] : '',
+            'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
+            'separator' => $separator,
+            'simpledescription' => $arg['simpledescription'],
+            'description' => $arg['description'],
+                ]
+        );
+        $this->add_control(
+                $id . '-color', $data, [
+            'label' => __('Color', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'type' => Controls::GRADIENT,
+            'gradient' => $id,
+            'oparetor' => 'RGB',
+            'render' => FALSE,
+            $selectorvalue => '',
+            $selector_key => $selector,
+                ]
+        );
+
+        $this->add_control(
+                $id . '-img', $data, [
+            'label' => __('Image', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'type' => Controls::SWITCHER,
+            'loader' => TRUE,
+            'label_on' => __('Yes', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'label_off' => __('No', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'return_value' => 'yes',
+                ]
+        );
+        $this->add_control(
+                $id . '-select', $data, [
+            'label' => __('Photo Source', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'separator' => TRUE,
+            'loader' => TRUE,
+            'type' => Controls::CHOOSE,
+            'default' => 'media-library',
+            'options' => [
+                'media-library' => [
+                    'title' => __('Media Library', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                    'icon' => 'fa fa-align-left',
+                ],
+                'custom-url' => [
+                    'title' => __('Custom URL', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                    'icon' => 'fa fa-align-center',
+                ]
+            ],
+            'condition' => [
+                $id . '-img' => 'yes',
+            ],
+                ]
+        );
+        $this->add_control(
+                $id . '-image', $data, [
+            'label' => __('Image', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'type' => Controls::IMAGE,
+            'default' => '',
+            'loader' => TRUE,
+            'condition' => [
+                $id . '-select' => 'media-library',
+                $id . '-img' => 'yes',
+            ],
+                ]
+        );
+        $this->add_control(
+                $id . '-url', $data, [
+            'label' => __('Image URL', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'type' => Controls::TEXT,
+            'default' => '',
+            'loader' => TRUE,
+            'placeholder' => 'www.example.com/image.jpg',
+            'condition' => [
+                $id . '-select' => 'custom-url',
+                $id . '-img' => 'yes',
+            ],
+                ]
+        );
+        $this->add_control(
+                $id . '-position', $data, [
+            'label' => __('Position', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'type' => Controls::SELECT,
+            'default' => 'center center',
+            'render' => $render,
+            'options' => [
+                '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'top left' => __('Top Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'top center' => __('Top Center', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'top right' => __('Top Right', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'center left' => __('Center Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'center center' => __('Center Center', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'center right' => __('Center Right', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'bottom left' => __('Bottom Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'bottom center' => __('Bottom Center', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'bottom right' => __('Bottom Right', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            ],
+            'loader' => TRUE,
+            'condition' => [
+                $id . '-img' => 'yes',
+                '((' . $id . '-select === \'media-library\' && ' . $id . '-image !== \'\') || (' . $id . '-select === \'custom-url\' && ' . $id . '-url !== \'\'))' => 'COMPILED',
+            ],
+                ]
+        );
+        $this->add_control(
+                $id . '-attachment', $data, [
+            'label' => __('Attachment', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'type' => Controls::SELECT,
+            'default' => '',
+            'render' => $render,
+            'options' => [
+                '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'scroll' => __('Scroll', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'fixed' => __('Fixed', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            ],
+            $loader => $loadervalue,
+            $selectorvalue => 'background-attachment: {{VALUE}};',
+            $selector_key => $selector,
+            'condition' => [
+                $id . '-img' => 'yes',
+                '((' . $id . '-select === \'media-library\' && ' . $id . '-image !== \'\') || (' . $id . '-select === \'custom-url\' && ' . $id . '-url !== \'\'))' => 'COMPILED',
+            ],
+                ]
+        );
+        $this->add_control(
+                $id . '-repeat', $data, [
+            'label' => __('Repeat', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'type' => Controls::SELECT,
+            'default' => 'no-repeat',
+            'render' => $render,
+            'options' => [
+                '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'no-repeat' => __('No-Repeat', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'repeat' => __('Repeat', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'repeat-x' => __('Repeat-x', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'repeat-y' => __('Repeat-y', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            ],
+            'loader' => TRUE,
+            'condition' => [
+                $id . '-img' => 'yes',
+                '((' . $id . '-select === \'media-library\' && ' . $id . '-image !== \'\') || (' . $id . '-select === \'custom-url\' && ' . $id . '-url !== \'\'))' => 'COMPILED',
+            ],
+                ]
+        );
+        $this->add_responsive_control(
+                $id . '-size', $data, [
+            'label' => __('Size', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'type' => Controls::SELECT,
+            'default' => 'cover',
+            'render' => $render,
+            'options' => [
+                '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'auto' => __('Auto', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'cover' => __('Cover', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'contain' => __('Contain', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            ],
+            $loader => $loadervalue,
+            $selectorvalue => 'background-size: {{VALUE}};',
+            $selector_key => $selector,
+            'condition' => [
+                $id . '-img' => 'yes',
+                '((' . $id . '-select === \'media-library\' && ' . $id . '-image !== \'\') || (' . $id . '-select === \'custom-url\' && ' . $id . '-url !== \'\'))' => 'COMPILED',
+            ],
+                ]
+        );
+        $this->end_popover_control();
     }
 
     /*
      * Image Hover Style Admin Panel Background .
      * 
      * @since 9.3.0
+     * Simple Interfaece Enable
      */
 
     public function url_admin_group_control($id, array $data = [], array $arg = []) {
@@ -2241,10 +2250,9 @@ trait Sanitization {
                 $id . '-url', $data, [
             'label' => __('Link', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::TEXT,
-            'default' => '',
             'link' => TRUE,
             'separator' => $separator,
-            'placeholder' => 'www.example.com/',
+            'placeholder' => 'http://www.example.com/',
             'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
             $cond => $condition
                 ]
@@ -2256,7 +2264,6 @@ trait Sanitization {
             'label' => __('New Window?', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SWITCHER,
             'default' => '',
-            'loader' => TRUE,
             'label_on' => __('Yes', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'label_off' => __('No', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'return_value' => 'yes',
@@ -2266,8 +2273,7 @@ trait Sanitization {
                 $id . '-follow', $data, [
             'label' => __('No Follow', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SWITCHER,
-            'default' => 'yes',
-            'loader' => TRUE,
+            'default' => '',
             'label_on' => __('Yes', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'label_off' => __('No', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'return_value' => 'yes',
@@ -2278,7 +2284,7 @@ trait Sanitization {
             'label' => __('CSS ID', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::TEXT,
             'default' => '',
-            'placeholder' => 'abcd-css-id',
+            'placeholder' => 'Your Custom ID for this link',
                 ]
         );
         echo '</div>' . (array_key_exists('description', $arg) ? '<div class="shortcode-form-control-description">' . $arg['description'] . '</div>' : '') . '</div>';
@@ -2288,9 +2294,11 @@ trait Sanitization {
      * Image Hover Style Admin Panel Column Size.
      * 
      * @since 9.3.0
+     * Complete Simple Interface
      */
 
     public function column_admin_group_control($id, array $data = [], array $arg = []) {
+
         $selector = array_key_exists('selector', $arg) ? $arg['selector'] : '';
         $select = array_key_exists('selector', $arg) ? 'selector' : '';
         $cond = $condition = '';
@@ -2298,12 +2306,12 @@ trait Sanitization {
             $cond = 'condition';
             $condition = $arg['condition'];
         endif;
-
         $this->add_control(
                 $lap = $id . '-lap', $data, [
             'label' => __('Column Size', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SELECT,
             'responsive' => 'laptop',
+            'description' => $arg['description'],
             'default' => 'oxi-bt-col-lg-12',
             'options' => [
                 'oxi-bt-col-lg-12' => __('Col 1', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -2312,8 +2320,10 @@ trait Sanitization {
                 'oxi-bt-col-lg-3' => __('Col 4', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-lg-5' => __('Col 5', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-lg-2' => __('Col 6', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                'oxi-bt-col-lg-8' => __('Col 8', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-lg-1' => __('Col 12', OXI_IMAGE_HOVER_TEXTDOMAIN),
             ],
+            'description' => 'Define how much column you want to show into single rows. Customize possible with desktop or tab or mobile Settings.',
             $select => $selector,
             'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
             $cond => $condition
@@ -2325,16 +2335,17 @@ trait Sanitization {
             'type' => Controls::SELECT,
             'responsive' => 'tab',
             'default' => 'oxi-bt-col-md-12',
+            'description' => $arg['description'],
             'options' => [
                 '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-md-12' => __('Col 1', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-md-6' => __('Col 2', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-md-4' => __('Col 3', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-md-3' => __('Col 4', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                'oxi-bt-col-md-5' => __('Col 5', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-md-2' => __('Col 6', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-md-1' => __('Col 12', OXI_IMAGE_HOVER_TEXTDOMAIN),
             ],
+            'description' => 'Define how much column you want to show into single rows. Customize possible with desktop or tab or mobile Settings.',
             $select => $selector,
             'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
             $cond => $condition
@@ -2346,6 +2357,7 @@ trait Sanitization {
             'type' => Controls::SELECT,
             'default' => 'oxi-bt-col-lg-12',
             'responsive' => 'mobile',
+            'description' => $arg['description'],
             'options' => [
                 '' => __('Default', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-sm-12' => __('Col 1', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -2356,6 +2368,7 @@ trait Sanitization {
                 'oxi-bt-col-sm-2' => __('Col 6', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 'oxi-bt-col-sm-1' => __('Col 12', OXI_IMAGE_HOVER_TEXTDOMAIN),
             ],
+            'description' => 'Define how much column you want to show into single rows. Customize possible with desktop or tab or mobile Settings.',
             $select => $selector,
             'form_condition' => (array_key_exists('form_condition', $arg) ? $arg['form_condition'] : ''),
             $cond => $condition
@@ -2439,7 +2452,7 @@ trait Sanitization {
                                         <label for="exampleFormControlSelect1">Current Template</label>
                                         <select class="form-control" name="shortcode-current-style-name" id="shortcode-current-style-name">';
             foreach ($this->StyleChanger as $val) {
-                echo '                      <option value="' . $val . '" ' . (ucfirst($this->dbdata['style_name']) == $val ? 'selected' : '') . '>' . $val . '</option>';
+                echo '                      <option value="' . strtolower($val) . '" ' . (ucfirst($this->dbdata['style_name']) == $val ? 'selected' : '') . '>' . ucfirst($val) . '</option>';
             }
             echo '                      </select>
                                     </div>
@@ -2481,7 +2494,7 @@ trait Sanitization {
                 <div class="oxi-addons-shortcode-body  shortcode-addons-templates-right-panel-body">
                     <form method="post" id="shortcode-addons-name-change-submit">
                         <div class="input-group my-2">
-                            <input type="hidden" class="form-control" name="addonsstylenameid" value="' . $data['id'] . '  ">
+                            <input type="hidden" class="form-control" name="addonsstylenameid" value="' . $data['id'] . '">
                             <input type="text" class="form-control" name="addonsstylename" placeholder=" ' . $arg['placeholder'] . '" value="' . $data['name'] . '">
                             <div class="input-group-append">
                                 <button type="button" class="btn btn-success" id="addonsstylenamechange">Save</button>

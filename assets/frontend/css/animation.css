@@ -3216,13 +3216,7 @@
     -webkit-animation-name: slideOutUp;
     animation-name: slideOutUp
 }
-.sa-data-animation{
-  opacity: 0;
-}
- 
-.sa-data-animation.animated{
-    opacity: 1;
-}
+
 
 .animated {
     -webkit-animation-duration: 1s;

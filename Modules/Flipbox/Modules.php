@@ -114,7 +114,7 @@ class Modules extends Admin_Render {
             'label' => __('', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::TEXTAREA,
             'default' => '',
-            'description' => 'Add Your Description Unless make it blank.'
+            'description' => 'Custom CSS Section. You can add custom css into textarea.'
                 ]
         );
         $this->end_controls_section();
@@ -133,7 +133,7 @@ class Modules extends Admin_Render {
             'type' => Controls::COLUMN,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-style' => '',
-            ]
+            ],
                 ]
         );
         $this->add_control(
@@ -149,7 +149,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure' => '',
-            ]
+            ],
+            'description' => 'Set Effects Direction as How you want to run Effects.',
                 ]
         );
         $this->add_control(
@@ -165,13 +166,15 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure' => '',
-            ]
+            ],
+            'description' => 'Set effects type as how your effects animated.',
                 ]
         );
         $this->add_control(
                 'oxi-image-hover-effects-time', $this->style, [
             'label' => __('Effects Duration (S)', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SLIDER,
+            'simpleenable' => false,
             'default' => [
                 'unit' => 'ms',
                 'size' => '',
@@ -191,6 +194,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-style *,{{WRAPPER}} .oxi-image-hover-style *:before,{{WRAPPER}} .oxi-image-hover-style *:after' => '-webkit-transition: all {{SIZE}}{{UNIT}}; -moz-transition: all {{SIZE}}{{UNIT}}; transition: all {{SIZE}}{{UNIT}};',
             ],
+            'description' => 'Set Effects Durations as How long you want to run Effects. Options available with Second or Milisecond.',
                 ]
         );
         $this->add_group_control(
@@ -241,6 +245,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-style-flipbox' => 'max-width:{{SIZE}}{{UNIT}};',
             ],
+            'description' => 'Customize Flipbox Width with several options as Pixel, Percent or EM.',
                 ]
         );
         $this->add_responsive_control(
@@ -248,7 +253,7 @@ class Modules extends Admin_Render {
             'label' => __('Height', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SLIDER,
             'default' => [
-                'unit' => 'px',
+                'unit' => '%',
                 'size' => '',
             ],
             'range' => [
@@ -266,6 +271,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-style-flipbox:after ' => 'padding-bottom:{{SIZE}}{{UNIT}};',
             ],
+            'description' => 'Customize FLipbox Height with several options as Pixel, Percent or EM.',
                 ]
         );
         $this->add_responsive_control(
@@ -296,6 +302,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-style' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
+            'description' => 'Margin properties are used to create space around Flipbox with several options as Pixel, or Percent or EM.',
                 ]
         );
         $this->end_controls_section();
@@ -326,7 +333,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section' => '',
-            ]
+            ],
+            'description' => 'Customize Content Aginment as Top, Bottom, Left or Center.',
                 ]
         );
         $this->add_group_control(
@@ -334,7 +342,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BACKGROUND,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section' => '',
-            ]
+            ],
+            'description' => 'Customize Hover Background with Color or Gradient or Image properties.',
                 ]
         );
 
@@ -343,7 +352,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BORDER,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section' => '',
-            ]
+            ],
+            'description' => 'Border property is used to set the Hover Border of the Flipbox.',
                 ]
         );
 
@@ -382,6 +392,7 @@ class Modules extends Admin_Render {
                 . '{{WRAPPER}} .oxi-image-hover-figure-backend:after, '
                 . '{{WRAPPER}} .oxi-image-hover-figure-back-section ' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
+            'description' => 'Allows you to add rounded corners to Flipbox with options.',
                 ]
         );
         $this->add_group_control(
@@ -391,6 +402,7 @@ class Modules extends Admin_Render {
                 '{{WRAPPER}} .oxi-image-hover-figure-frontend:before' => '',
                 '{{WRAPPER}} .oxi-image-hover-figure-backend:before' => '',
             ],
+            'description' => 'Allows you at hover to attaches one or more shadows into Button.',
                 ]
         );
         $this->add_responsive_control(
@@ -421,7 +433,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Generate space around a Flipbox, inside of any defined borders or Background.',
                 ]
         );
         $this->end_controls_section();
@@ -451,7 +464,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading' => '',
-                    ]
+                    ],
+                    'description' => 'Wanna set Heading Underline? Customization Panel will viewing while values "Show".',
                 ]
         );
 
@@ -471,7 +485,8 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Color property is used to set the color of the Heading.',
                 ]
         );
         $this->add_group_control(
@@ -479,7 +494,8 @@ class Modules extends Admin_Render {
             'type' => Controls::TEXTSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading' => '',
-            ]
+            ],
+            'description' => 'Text Shadow property adds shadow to Heading.',
                 ]
         );
 
@@ -510,7 +526,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Margin properties are used to create space around Heading.',
                 ]
         );
         $this->end_controls_section();
@@ -529,6 +546,7 @@ class Modules extends Admin_Render {
                 [
                     'label' => __('Position', OXI_IMAGE_HOVER_TEXTDOMAIN),
                     'type' => Controls::CHOOSE,
+                    'toggle' => true,
                     'operator' => Controls::OPERATOR_ICON,
                     'default' => 'left: 50%; transform: translateX(-50%);',
                     'options' => [
@@ -547,7 +565,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => '{{VALUE}}',
-                    ]
+                    ],
+                    'description' => 'Allows you to set Heading Underline Position.',
                 ]
         );
 
@@ -558,13 +577,15 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => 'border-bottom-color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Allows you to set Heading Underline Color.',
                 ]
         );
         $this->add_control(
                 'oxi-image-flip-front-underline-type', $this->style, [
             'label' => __('Underline Type', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SELECT,
+            'simpleenable' => false,
             'default' => 'solid',
             'options' => [
                 '' => __('None', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -580,13 +601,15 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => 'border-bottom-style: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Allows you to set Heading Underline Type.',
                 ]
         );
         $this->add_responsive_control(
                 'oxi-image-flip-front-underline-width', $this->style, [
             'label' => __('Width', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SLIDER,
+            'simpleenable' => false,
             'default' => [
                 'unit' => 'px',
                 'size' => 100,
@@ -610,13 +633,15 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => 'width:{{SIZE}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Allows you to set Heading Underline Width.',
                 ]
         );
         $this->add_responsive_control(
                 'oxi-image-flip-front-underline-height', $this->style, [
             'label' => __('Size', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SLIDER,
+            'simpleenable' => false,
             'default' => [
                 'unit' => 'px',
                 'size' => 1,
@@ -635,7 +660,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => 'border-bottom-width: {{SIZE}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Allows you to set Heading Underline Height.',
                 ]
         );
 
@@ -662,6 +688,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-heading.oxi-image-hover-heading-underline' => 'margin-bottom:{{SIZE}}{{UNIT}};',
             ],
+            'description' => 'Allows you to set Heading Underline Distance.',
                 ]
         );
         $this->end_controls_section();
@@ -690,7 +717,8 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-content' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Color property is used to set the color of the Description.',
                 ]
         );
         $this->add_group_control(
@@ -698,7 +726,8 @@ class Modules extends Admin_Render {
             'type' => Controls::TEXTSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-content' => '',
-            ]
+            ],
+            'description' => 'Text Shadow property adds shadow to Description.',
                 ]
         );
 
@@ -729,7 +758,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-content' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Margin properties are used to create space around Description.',
                 ]
         );
         $this->end_controls_section();
@@ -749,6 +779,7 @@ class Modules extends Admin_Render {
                     'label' => __('Position', OXI_IMAGE_HOVER_TEXTDOMAIN),
                     'type' => Controls::CHOOSE,
                     'operator' => Controls::OPERATOR_ICON,
+                    'toggle' => true,
                     'default' => 'center',
                     'options' => [
                         'left' => [
@@ -766,12 +797,13 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-icon' => 'text-align:{{VALUE}};',
-                    ]
+                    ],
+                    'description' => 'Allows you to set Icon Position.',
                 ]
         );
         $this->add_responsive_control(
                 'oxi-image-flip-front-icon-width', $this->style, [
-            'label' => __('Width', OXI_IMAGE_HOVER_TEXTDOMAIN),
+            'label' => __('Width Height', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SLIDER,
             'default' => [
                 'unit' => 'px',
@@ -797,6 +829,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-icon .oxi-icons' => 'width:{{SIZE}}{{UNIT}}; height:{{SIZE}}{{UNIT}};',
             ],
+            'description' => 'Allows you to Set Icon Width Height.',
                 ]
         );
         $this->add_responsive_control(
@@ -827,6 +860,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-icon .oxi-icons' => 'font-size:{{SIZE}}{{UNIT}};',
             ],
+            'description' => 'Allows you to Set Icon Size.',
                 ]
         );
         $this->add_control(
@@ -836,7 +870,8 @@ class Modules extends Admin_Render {
             'default' => '#b414c9',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-icon .oxi-icons' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Color property is used to set the color of the Icon.',
                 ]
         );
         $this->add_group_control(
@@ -844,7 +879,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BACKGROUND,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-icon .oxi-icons' => '',
-            ]
+            ],
+            'description' => 'Customize Icon Background with Color or Gradient or Image properties.',
                 ]
         );
 
@@ -853,7 +889,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BORDER,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-icon .oxi-icons' => '',
-            ]
+            ],
+            'description' => 'Border property is used to set the Border of the Icon.',
                 ]
         );
 
@@ -884,7 +921,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-icon .oxi-icons' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Allows you to add rounded corners to Icon with 4 values.',
                 ]
         );
         $this->add_responsive_control(
@@ -914,7 +952,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-front-section .oxi-image-hover-icon ' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Margin properties are used to create space around Icon.',
                 ]
         );
         $this->end_controls_section();
@@ -945,7 +984,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-back-section' => '',
-            ]
+            ],
+            'description' => 'Customize Content Aginment as Top, Bottom, Left or Center.',
                 ]
         );
         $this->add_group_control(
@@ -953,7 +993,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BACKGROUND,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-back-section' => '',
-            ]
+            ],
+            'description' => 'Customize Hover Background with Color or Gradient or Image properties.',
                 ]
         );
 
@@ -962,7 +1003,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BORDER,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-back-section' => '',
-            ]
+            ],
+            'description' => 'Border property is used to set the Hover Border of the Flipbox.',
                 ]
         );
 
@@ -993,7 +1035,7 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover:hover .oxi-image-hover-figure .oxi-image-hover-figure-frontend, '
-                .'{{WRAPPER}} .oxi-image-hover.oxi-touch .oxi-image-hover-figure .oxi-image-hover-figure-frontend, '
+                . '{{WRAPPER}} .oxi-image-hover.oxi-touch .oxi-image-hover-figure .oxi-image-hover-figure-frontend, '
                 . '{{WRAPPER}} .oxi-image-hover:hover .oxi-image-hover-figure .oxi-image-hover-figure-frontend:before, '
                 . '{{WRAPPER}} .oxi-image-hover.oxi-touch .oxi-image-hover-figure .oxi-image-hover-figure-frontend:before, '
                 . '{{WRAPPER}} .oxi-image-hover:hover .oxi-image-hover-figure .oxi-image-hover-figure-frontend:after, '
@@ -1013,6 +1055,7 @@ class Modules extends Admin_Render {
                 . '{{WRAPPER}} .oxi-image-hover:hover .oxi-image-hover-figure .oxi-image-hover-figure-back-section, '
                 . '{{WRAPPER}} .oxi-image-hover.oxi-touch .oxi-image-hover-figure .oxi-image-hover-figure-back-section ' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
+            'description' => 'Allows you to add rounded corners to Flipbox with options.',
                 ]
         );
         $this->add_group_control(
@@ -1021,6 +1064,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend:before' => '',
             ],
+            'description' => 'Allows you at hover to attaches one or more shadows into Button.',
                 ]
         );
         $this->add_responsive_control(
@@ -1051,7 +1095,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-back-section' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Generate space around a Flipbox, inside of any defined borders or Background.',
                 ]
         );
         $this->end_controls_section();
@@ -1081,7 +1126,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading' => '',
-                    ]
+                    ],
+                    'description' => 'Wanna set Heading Underline? Customization Panel will viewing while values "Show".',
                 ]
         );
 
@@ -1101,7 +1147,8 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Color property is used to set the color of the Heading.',
                 ]
         );
         $this->add_group_control(
@@ -1109,7 +1156,8 @@ class Modules extends Admin_Render {
             'type' => Controls::TEXTSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading' => '',
-            ]
+            ],
+            'description' => 'Text Shadow property adds shadow to Heading.',
                 ]
         );
 
@@ -1140,7 +1188,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Margin properties are used to create space around Heading.',
                 ]
         );
         $this->add_control(
@@ -1165,7 +1214,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading' => '',
-            ]
+            ],
+            'description' => 'Allows you to animated Heading while viewing.',
                 ]
         );
         $this->add_control(
@@ -1184,7 +1234,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading' => '',
-            ]
+            ],
+            'description' => 'Allows you to animation delay at Heading while viewing.',
                 ]
         );
 
@@ -1224,7 +1275,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => '{{VALUE}}',
-                    ]
+                    ],
+                    'description' => 'Allows you to set Heading Underline Position.',
                 ]
         );
 
@@ -1235,13 +1287,15 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => 'border-bottom-color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Allows you to set Heading Underline Color.',
                 ]
         );
         $this->add_control(
                 'oxi-image-flip-back-underline-type', $this->style, [
             'label' => __('Underline Type', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SELECT,
+            'simpleenable' => false,
             'default' => 'solid',
             'options' => [
                 '' => __('None', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -1257,13 +1311,15 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => 'border-bottom-style: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Allows you to set Heading Underline Type.',
                 ]
         );
         $this->add_responsive_control(
                 'oxi-image-flip-back-underline-width', $this->style, [
             'label' => __('Width', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::SLIDER,
+            'simpleenable' => false,
             'default' => [
                 'unit' => 'px',
                 'size' => 100,
@@ -1287,7 +1343,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => 'width:{{SIZE}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Allows you to set Heading Underline Width.',
                 ]
         );
         $this->add_responsive_control(
@@ -1312,7 +1369,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading.oxi-image-hover-heading-underline:before' => 'border-bottom-width: {{SIZE}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Allows you to set Icon Underline Height.',
                 ]
         );
 
@@ -1339,6 +1397,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-heading.oxi-image-hover-heading-underline' => 'margin-bottom:{{SIZE}}{{UNIT}};',
             ],
+            'description' => 'Allows you to set Heading Underline Distance.',
                 ]
         );
         $this->end_controls_section();
@@ -1367,7 +1426,8 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-content' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Color property is used to set the color of the Description.',
                 ]
         );
         $this->add_group_control(
@@ -1375,7 +1435,8 @@ class Modules extends Admin_Render {
             'type' => Controls::TEXTSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-content' => '',
-            ]
+            ],
+            'description' => 'Text Shadow property adds shadow to Description.',
                 ]
         );
 
@@ -1406,7 +1467,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-content' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Margin properties are used to create space around Description.',
                 ]
         );
         $this->add_control(
@@ -1431,7 +1493,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-content' => '',
-            ]
+            ],
+            'description' => 'Allows you to animated Description while viewing.',
                 ]
         );
         $this->add_control(
@@ -1450,7 +1513,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-content' => '',
-            ]
+            ],
+            'description' => 'Allows you to animation delay at Description while viewing.',
                 ]
         );
 
@@ -1472,6 +1536,7 @@ class Modules extends Admin_Render {
                     'type' => Controls::CHOOSE,
                     'operator' => Controls::OPERATOR_ICON,
                     'default' => 'center',
+                    'toggle' => true,
                     'options' => [
                         'left' => [
                             'title' => __('Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -1488,7 +1553,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .oxi-image-hover-figure-back-section .oxi-image-hover-icon' => 'text-align:{{VALUE}}',
-                    ]
+                    ],
+                    'description' => 'Allows you to set Icon Position.',
                 ]
         );
         $this->add_responsive_control(
@@ -1519,6 +1585,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon .oxi-icons' => 'width:{{SIZE}}{{UNIT}}; height:{{SIZE}}{{UNIT}};',
             ],
+            'description' => 'Allows you to Set Icon Width Height.',
                 ]
         );
         $this->add_responsive_control(
@@ -1549,15 +1616,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon .oxi-icons' => 'font-size:{{SIZE}}{{UNIT}};',
             ],
-                ]
-        );
-
-        $this->add_group_control(
-                'oxi-image-flip-back-icon-background', $this->style, [
-            'type' => Controls::BACKGROUND,
-            'selector' => [
-                '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon .oxi-icons' => '',
-            ]
+            'description' => 'Allows you to Set Icon Size.',
                 ]
         );
         $this->add_control(
@@ -1567,15 +1626,27 @@ class Modules extends Admin_Render {
             'default' => '#b414c9',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon .oxi-icons' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Color property is used to set the color of the Icon.',
                 ]
         );
+        $this->add_group_control(
+                'oxi-image-flip-back-icon-background', $this->style, [
+            'type' => Controls::BACKGROUND,
+            'selector' => [
+                '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon .oxi-icons' => '',
+            ],
+            'description' => 'Customize Icon Background with Color or Gradient or Image properties.',
+                ]
+        );
+
         $this->add_group_control(
                 'oxi-image-flip-back-icon-border', $this->style, [
             'type' => Controls::BORDER,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon .oxi-icons' => '',
-            ]
+            ],
+            'description' => 'Border property is used to set the Border of the Icon.',
                 ]
         );
 
@@ -1606,7 +1677,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon .oxi-icons' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Allows you to add rounded corners to Icon with 4 values.',
                 ]
         );
         $this->add_responsive_control(
@@ -1636,7 +1708,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Margin properties are used to create space around Icon.',
                 ]
         );
         $this->add_control(
@@ -1661,7 +1734,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon' => '',
-            ]
+            ],
+            'description' => 'Allows you to animated Icon while viewing.',
                 ]
         );
         $this->add_control(
@@ -1680,7 +1754,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure-backend .oxi-image-hover-icon' => '',
-            ]
+            ],
+            'description' => 'Allows you to animation delay of Icon while viewing.',
                 ]
         );
 
@@ -1701,7 +1776,8 @@ class Modules extends Admin_Render {
                     'label' => __('Position', OXI_IMAGE_HOVER_TEXTDOMAIN),
                     'type' => Controls::CHOOSE,
                     'operator' => Controls::OPERATOR_ICON,
-                    'default' => 'center',
+                    'default' => '',
+                    'toggle' => true,
                     'options' => [
                         'left' => [
                             'title' => __('Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
@@ -1718,7 +1794,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}}  .oxi-image-hover-button' => 'text-align:{{VALUE}}',
-                    ]
+                    ],
+                    'description' => 'Allows you set Button Align as Left, Center or Right.',
                 ]
         );
 
@@ -1748,7 +1825,8 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}}  .oxi-image-hover-button a.oxi-image-btn' => 'color: {{VALUE}};',
                 '{{WRAPPER}}  .oxi-image-hover-button a.oxi-image-btn:hover' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Color property is used to set the color of the Button.',
                 ]
         );
         $this->add_control(
@@ -1759,7 +1837,8 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-button a.oxi-image-btn' => 'background: {{VALUE}};',
                 '{{WRAPPER}} .oxi-image-hover-button a.oxi-image-btn:hover' => 'background: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Background property is used to set the Background of the Button.',
                 ]
         );
         $this->add_group_control(
@@ -1767,7 +1846,9 @@ class Modules extends Admin_Render {
             'type' => Controls::BORDER,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-button  a.oxi-image-btn' => '',
-            ]
+            ],
+            'simpledescription' => 'Button',
+            'description' => 'Border property is used to set the Border of the Button.',
                 ]
         );
         $this->add_group_control(
@@ -1776,7 +1857,8 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-button  a.oxi-image-btn' => '',
                 '{{WRAPPER}} .oxi-image-hover-button  a.oxi-image-btn:hover' => '',
-            ]
+            ],
+            'description' => 'Text Shadow property adds shadow to Button.',
                 ]
         );
 
@@ -1809,6 +1891,7 @@ class Modules extends Admin_Render {
                 '{{WRAPPER}} .oxi-image-hover-button a.oxi-image-btn' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 '{{WRAPPER}} .oxi-image-hover-button a.oxi-image-btn:hover' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
+            'description' => 'Allows you to add rounded corners to Button with options.',
                 ]
         );
         $this->add_group_control(
@@ -1817,7 +1900,8 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-button a.oxi-image-btn' => '',
                 '{{WRAPPER}} .oxi-image-hover-button a.oxi-image-btn:hover' => '',
-            ]
+            ],
+            'description' => 'Allows you to attaches one or more shadows into Button.',
                 ]
         );
         $this->end_controls_tab();
@@ -1829,7 +1913,8 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure .oxi-image-hover-button a.oxi-image-btn:hover' => 'color: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Color property is used to set the Hover color of the Button.',
                 ]
         );
         $this->add_control(
@@ -1839,7 +1924,8 @@ class Modules extends Admin_Render {
             'default' => '#ffffff',
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure .oxi-image-hover-button a.oxi-image-btn:hover' => 'background: {{VALUE}};',
-            ]
+            ],
+            'description' => 'Background property is used to set the Hover Background of the Button.',
                 ]
         );
         $this->add_group_control(
@@ -1847,7 +1933,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BORDER,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure .oxi-image-hover-button a.oxi-image-btn:hover' => '',
-            ]
+            ],
+            'description' => 'Border property is used to set the Hover Border of the Button.',
                 ]
         );
         $this->add_group_control(
@@ -1855,7 +1942,8 @@ class Modules extends Admin_Render {
             'type' => Controls::TEXTSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure .oxi-image-hover-button a.oxi-image-btn:hover' => '',
-            ]
+            ],
+            'description' => 'Text Shadow property adds shadow to Hover Button.',
                 ]
         );
 
@@ -1887,6 +1975,7 @@ class Modules extends Admin_Render {
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure .oxi-image-hover-button a.oxi-image-btn:hover' => 'border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
+            'description' => 'Allows you to add rounded corners at hover to Button with options.',
                 ]
         );
         $this->add_group_control(
@@ -1894,7 +1983,8 @@ class Modules extends Admin_Render {
             'type' => Controls::BOXSHADOW,
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-figure .oxi-image-hover-button a.oxi-image-btn:hover' => '',
-            ]
+            ],
+            'description' => 'Allows you at hover to attaches one or more shadows into Button.',
                 ]
         );
 
@@ -1929,7 +2019,9 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-button a.oxi-image-btn' => 'padding:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'simpledescription' => 'Generate space around a Button, inside of any defined borders or Background.',
+            'description' => 'Generate space around a Button, inside of any defined borders or Background.',
                 ]
         );
         $this->add_responsive_control(
@@ -1942,7 +2034,7 @@ class Modules extends Admin_Render {
             ],
             'range' => [
                 'px' => [
-                    'min' => 1,
+                    'min' => -100,
                     'max' => 500,
                     'step' => 1,
                 ],
@@ -1959,7 +2051,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-button a.oxi-image-btn' => 'margin:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ]
+            ],
+            'description' => 'Generate space around a Button, Outside of Content.',
                 ]
         );
         $this->add_control(
@@ -1984,7 +2077,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-button' => '',
-            ]
+            ],
+            'description' => 'Allows you to animated Button while viewing.',
                 ]
         );
         $this->add_control(
@@ -2003,7 +2097,8 @@ class Modules extends Admin_Render {
             ],
             'selector' => [
                 '{{WRAPPER}} .oxi-image-hover-button' => '',
-            ]
+            ],
+            'description' => 'Allows you to animation delay at Button while viewing.',
                 ]
         );
 
@@ -2031,7 +2126,7 @@ class Modules extends Admin_Render {
             'type' => Controls::TEXT,
             'default' => '',
             'placeholder' => 'Heading',
-            'description' => 'Add Your Flipbox Backend Title.'
+            'description' => 'Add Your Flipbox Backend Title else make it blank.'
                 ]
         );
         $this->add_control(

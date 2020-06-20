@@ -48,7 +48,7 @@ class Modules extends Admin_Render {
             'label' => __('', OXI_IMAGE_HOVER_TEXTDOMAIN),
             'type' => Controls::TEXTAREA,
             'default' => '',
-            'description' => 'Add Your Description Unless make it blank.'
+            'description' => 'Custom CSS Section. You can add custom css into textarea.'
                 ]
         );
         $this->end_controls_section();
@@ -95,7 +95,7 @@ class Modules extends Admin_Render {
                 [
                     'label' => __('Parent Category', OXI_IMAGE_HOVER_TEXTDOMAIN),
                     'type' => Controls::SELECT,
-                    'description' => __('New Category show after save and reload', OXI_IMAGE_HOVER_TEXTDOMAIN),
+                    'description' => __('Select Parent Category show after Save and Reload', OXI_IMAGE_HOVER_TEXTDOMAIN),
                     'loader' => TRUE,
                     'options' => $this->allcategory,
                 ]
@@ -155,6 +155,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu' => 'justify-content: {{VALUE}};',
                     ],
+                     'description' => __('Set menu align as left, right or center ', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 ]
         );
         $this->add_group_control(
@@ -188,6 +189,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item' => '',
                     ],
+                    'description' => __('menu width condition as Static or Dynamic', OXI_IMAGE_HOVER_TEXTDOMAIN),
                 ]
         );
         $this->add_responsive_control(
@@ -222,7 +224,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item.category_fix_width' => 'width: {{SIZE}}{{UNIT}};',
-                    ]
+                    ],
+                      'description' => 'Adjust Filter Menu Width with multiple Options',
                 ]
         );
 
@@ -248,6 +251,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item' => 'color: {{VALUE}};',
                     ],
+                    'description' => 'Adjust Filter Menu Color',
                 ]
         );
         $this->add_control(
@@ -261,6 +265,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item' => 'background: {{VALUE}};',
                     ],
+                     'description' => 'Adjust Filter Menu Background with Multiple Options',
                 ]
         );
         $this->add_group_control(
@@ -271,6 +276,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item' => '',
                     ],
+                     'description' => 'Adjust Filter Menu Border with Multiple Options',
                 ]
         );
         $this->add_group_control(
@@ -281,6 +287,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item' => '',
                     ],
+                     'description' => 'Adjust Filter Menu Boxshadow with Multiple Options',
                 ]
         );
         $this->add_responsive_control(
@@ -313,6 +320,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
+                     'description' => 'Adjust Filter Menu Border Radius with Multiple Options',
                 ]
         );
         $this->end_controls_tab();
@@ -328,6 +336,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item:hover' => 'color: {{VALUE}};',
                     ],
+                     'description' => 'Adjust Filter Menu Color',
                 ]
         );
         $this->add_control(
@@ -341,6 +350,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item:hover' => 'background: {{VALUE}};',
                     ],
+                     'description' => 'Adjust Filter Menu Background with Multiple Options',
                 ]
         );
         $this->add_group_control(
@@ -351,6 +361,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item:hover' => '',
                     ],
+                     'description' => 'Adjust Filter Menu Border with Multiple Options',
                 ]
         );
         $this->add_group_control(
@@ -361,6 +372,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item:hover' => '',
                     ],
+                     'description' => 'Adjust Filter Menu Boxshadow with Multiple Options',
                 ]
         );
         $this->add_responsive_control(
@@ -393,6 +405,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
+                     'description' => 'Adjust Filter Menu Border Radius with Multiple Options',
                 ]
         );
         $this->end_controls_tab();
@@ -408,6 +421,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item.oxi_active' => 'color: {{VALUE}};',
                     ],
+                     'description' => 'Adjust Filter Menu Color',
                 ]
         );
         $this->add_control(
@@ -421,6 +435,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item.oxi_active' => 'background: {{VALUE}};',
                     ],
+                     'description' => 'Adjust Filter Menu Background with Multiple Options',
                 ]
         );
         $this->add_group_control(
@@ -431,6 +446,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item.oxi_active' => '',
                     ],
+                     'description' => 'Adjust Filter Menu Border with Multiple Options',
                 ]
         );
         $this->add_group_control(
@@ -441,6 +457,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item.oxi_active' => '',
                     ],
+                     'description' => 'Adjust Filter Menu Boxshadow with Multiple Options',
                 ]
         );
         $this->add_responsive_control(
@@ -473,6 +490,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item.oxi_active' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
+                     'description' => 'Adjust Filter Menu Border Radius with Multiple Options',
                 ]
         );
         $this->end_controls_tab();
@@ -508,7 +526,8 @@ class Modules extends Admin_Render {
                     ],
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    ]
+                    ],
+                     'description' => 'Adjust Filter Menu Padding with Multiple Options',
                 ]
         );
         $this->add_responsive_control(
@@ -541,6 +560,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-menu-item' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
+                     'description' => 'Adjust Filter Menu Margin with Multiple Options',
                 ]
         );
         $this->end_controls_section();
@@ -596,6 +616,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category-item-show' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
+                     'description' => 'Adjust Filter Item Padding with Multiple Options',
                 ]
         );
         $this->add_responsive_control(
@@ -628,6 +649,7 @@ class Modules extends Admin_Render {
                     'selector' => [
                         '{{WRAPPER}} .image-hover-filter-style .image-hover-category' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
+                     'description' => 'Adjust Filter Item Margin with Multiple Options',
                 ]
         );
         $this->end_controls_section();
