@@ -1,544 +1,396 @@
-=== Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier) ===
-Contributors: biplob018
-Donate link: https://www.oxilab.org
-Tags: responsive image effects, awesome css3 effects, awesome image effects,  css3 effects, effects, top image effects for wordpress,  hover effect. 
-Requires at least: 3.0.1
-Stable tag: 9.4.0
-Tested up to: 5.4.2
-Requires PHP: 5.4
+=== Image Hover Effects Ultimate ( Image Gallery, Effects, Lightbox, Comparison & Magnifier ) ===
+Contributors: oxilab, richardmallick
+Tags: image hover effects, css3 effects, image hover animation, image gallery, photo gallery
+Requires at least: 6.2
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 9.12.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-
-Create Awesome Image Hover Effects as Image Gallery, Lightbox, Comparison or Magnifier with Impressive, Lightweight, Responsive Image Hover Effects Ultimate. Use 500+ modern and elegant CSS hover effects and animations.
+Add stunning image hover effects to WordPress. 500+ CSS3 animations, 10 effect modules. Native Elementor widget, Gutenberg block & WPBakery widget.
 
 == Description ==
 
-> **Best Image Hover Effects, Captions Hover or Image Gallery Plugin for WordPress**
-   
-**Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)** is an impressive, lightweight, responsive Image hover effects gallery. Use modern and elegant CSS hover effects and animations. Best Used for portfolio/ gallery/image showcase items in WordPress site using shortcodes and custom post. Consider the comfort of developers, we lunch an advanced pure CSS3 based hover effect plugin named Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier). It is fully responsive. Bring your images to live with some beautiful animation and transition with this awesome plugin.
+**Image Hover Effects Ultimate** is the most powerful image hover effects plugin for WordPress. Whether you want a clean caption reveal, a dramatic flip card, a side-by-side image comparison, or a magnifier zoom, you'll find exactly what you need from 500+ CSS3 animations and 1500+ ready-to-use layouts.
 
->  Your suggestions will make this plugin even better, so  [let us know ](https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post "let us know") if you need any assistance or help.
-  
-Hover effect on the image is an important part of creating an attractive and professional looking webpage. With Image Hover Effects or Image Gallery, you can reach your website an apex level of beautifulness. In the past, we had to rely on Javascript for getting those special images hover effect on our webpage. And that was complicated enough as firstly we had to been through complex Javascript coding which could be the scariest thing for some people. And secondly we had to hire an expensive developer for accomplishing this task. It was the biggest problem for non-programming person who wanted to develop their own site for the amateur usage or something like that, such as a personal blog or something that is not much professional, but essential. In those days they had to learn coding even though they didn’t want to, or they had to solve the coding stuff by hiring a programmer. For those reasons they had to face much complexities if they want to add a special hover effect, photo gallery or add caption hover to their webpages. But now-a-days plugin like Image Hover Effect brings us the special convenience to add captions hover/image showcase items/image hover in WordPress site using shortcodes and custom post. 
+✨ No coding. No jQuery. Just beautiful hover effects that work everywhere.
 
+The plugin is lightweight, fully responsive, and compatible with Elementor, Gutenberg, WPBakery, Divi, Beaver Builder, and SiteOrigin.
 
-=Quick Links=
+🎬 **[Live Demos](https://demos.oxilab.dev/imagehover/demos/)** | ⭐ **[Upgrade to Pro](https://oxilab.dev/image-hover-effects/pricing/)** | 📖 **[Documentation](https://oxilab.dev/docs/image-hover-effects/)** | 🆘 **[Support](https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post)**
 
-+ [Image Hover Features ](https://www.image-hover.oxilab.org/ "Image Hover Features")
-+ [Demo Effects ](https://www.image-hover.oxilab.org/elements-extension/ "Demo Effects")
-+ [How to Use (Video) ](https://www.youtube.com/watch?v=SGHeoNPogbE "How to Use (Video)")
-+ [How to Use (Documentation) ](https://www.image-hover.oxilab.org/docs/ "How to Use (Documentation)")
-+ [Help and Support ](https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post "Help and Support")
+[youtube https://www.youtube.com/watch?v=9nqUpIjAFdA]
 
+---
 
-Consider the comfort of developers we’ve lunched an advanced pure CSS3 based Image hover effect plugin named Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier). A non-coding person can easily develop his/her own site by using our plugin. We designer our image hover or photo gallery plugin very handy for all users. Everybody can add a beautiful image with amazing hover style to their web page by using our plugin. Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier) Wordpress plugin is fully responsive hover effect plugin with Visual Composer built into it. With this plugin a developer can easily add 500+ amazing image hover effects/caption hover (with pro version) without any scripting at all. Bring your images to live with some beautiful animation and transition hover effects with this awesome plugin. Image hover effect on your website it’s really attractive and very important part of your page. If you are looking for fast, easy caption hovers effect with simple and very beautiful, highly customizable design here is it. Caption hover or image gallery where even newbie in WordPress will be able to create your first image effect with slide show and a carousel in a few minutes. And at the same time WordPress professional developers can get advanced tools and freedom of creativity. Just download this Image Hover Effect Ultimate plugin and you’ll not look for any other Hover Effect anymore!
+Hover effects are one of the easiest ways to make your WordPress site feel polished and professional. With Image Hover Effects Ultimate, you choose a style from the template library, upload your images, paste a shortcode, and you're done.
 
+Every image hover animation is built in pure CSS3, so effects are silky smooth without adding any JavaScript weight to your pages.
 
-=Advantages of the Plugin=
+---
 
-Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier) is an impressive, lightweight, responsive hover effects plugin. We used modern and elegant CSS3 style to design the hover effects style and animations. Best use of this plugin is for image hover/caption hover/portfolio/gallery/image showcase items. In WordPress site using Shortcode and custom post make this image hover plugin more user-friendly and touch enable the feature. Image Hover Effects Ultimate a standard and intuitive WordPress Hover Effect plugin to create image effects, add carousel and a slider which have never been possible before with any free image hover plugins.
+== 🚀 Key Features ==
 
-**Built in Visual Composer Extention**
+* 🎨 **500+ CSS3 hover animations**: fades, slides, flips, zooms, overlays, caption reveals, and more
+* 🖼️ **1500+ pre-designed layouts**: professionally crafted templates ready to customize
+* 📦 **10 powerful effect modules**: General, Caption, Flipbox, Button, Square, Lightbox, Comparison, Magnifier, Carousel, and Filter
+* 👁️ **Live preview**: see every change in real time without leaving the editor
+* 📱 **Fully responsive**: independent layout controls for desktop, tablet, and mobile
+* 👆 **Touch-friendly**: smooth interactions on iOS and Android devices
+* 🔤 **650+ Google Fonts**: full typography control for headings, descriptions, and buttons
+* ⚡ **Pure CSS3, no jQuery**: fast-loading animations that don't slow your site down
+* 🔁 **Clone any style**: duplicate an effect and customize it without starting from scratch
+* 🛠️ **Custom CSS editor**: add your own CSS for total creative control
+* ♻️ **Built-in cache system**: optimized loading even on pages with many images
+* 🔌 **Native Elementor widget**: select and embed effects directly from the Elementor editor panel, no shortcode needed
+* 🟦 **Native Gutenberg block**: insert and live-preview effects directly from the WordPress block editor, no shortcode needed
+* 🧩 **Works with every major page builder**: WPBakery, Divi, Beaver Builder, and SiteOrigin support via shortcode
 
-Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier) has every feature what you can expect from a free hover and slider plugin. It has a complete, easy-to-use hover effects editor with different layers with **Visual Composer** built in. Oxilab Developers make this plugin easier to **Visual Composer** Users by adding an awesome panel for **Visual Composer**. Just add Your Element in Visual Composer from **Image Hover Ultimate** Content bar menu. Besides Visual Composer, others page builder is also working With Short Codes.
+---
 
-**Works with Elementor Page Bilder**
+== ✨ Free Version Features ==
 
-Elementor Page builder is an lightwight and user friendly and most faster popular page buider while a big amount of wordpress users using **Elementor** as there first choice. As our shortcode based and well decorated Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier) are fully compatibility with **Elementor Page Builder**. Perhups if you get any kind of error we provide well documentation and user support. We also Support via video tutorial to users as they can solved or use as without any hagitate. 
+The free version is genuinely capable. Here is everything included at no cost:
 
-=Touch Enable Feature=
+* ✅ All 10 effect modules available
+* ✅ 500+ CSS3 image hover animations
+* ✅ 1500+ pre-designed layout templates
+* ✅ Live preview admin panel
+* ✅ Fully responsive with per-device controls (🖥️ Desktop, 📱 Tablet, 📲 Mobile)
+* ✅ Touch and mobile device support
+* ✅ One-click style cloning
+* ✅ Image alignment, padding, and margin controls
+* ✅ Per-item links with optional new-tab support
+* ✅ Built-in cache system
+* ✅ Custom CSS editor
+* ✅ Shortcode-based, works in any post, page, or widget
+* ✅ Native Gutenberg block: insert and preview effects directly from the block editor, no shortcode needed
+* ✅ Native Elementor widget: select and embed effects directly from the Elementor editor panel, no shortcode needed
+* ✅ WPBakery, Divi, Beaver Builder, and SiteOrigin support via shortcode
+* ✅ SEO-friendly HTML output with proper alt tag support
 
-Image Hover Effect Ultimate can be enjoyed in any environment. Be it on a mobile, tablet or desktop no matter which device or screen size it is, our plugin will be responsive to that. We support Touch navigation on mobile browsers. Each design of Image Hover Effects Ultimate works on any Touch Screen device very smoothly. You will find your image hover effects be very responsive on iPhone, Tabs, Android or and Smart Phone. So don’t be hesitated to publish your Hover Effects on each device you want.
+---
 
-=SEO-friendly and best eCommerce solution=
+== 🔥 Pro Version Features ==
 
-Using Image Hover Effect Ultimate WordPress Plugin a WordPress developer can easily create SEO-friendly image hover effect to individual image so that their customers simply reach to exactly the right product/item details right away. You can easily add links to your image hover to popular social media, such as Facebook, Twitter, Tumblr, Instagram, VK, Google Plus, the interest so on, so that your customers can help you to spread the word about your product! It is pretty cool, isn’t it? 
+Pro unlocks the full creative toolkit and priority support:
 
-We designed Image Hover Effect Ultimate plugin, including some exceptional features. Our plugin is much more effective when you use this for any eCommerce website. With Image Hover Effect Wordpress plugin, you can easily add an image hover item to each product page, so that your customers can see the full description about the products they’re browsing just by hovering over the image. It’s the most comprehensive solution for every eCommerce site!
+* 🔓 **Full customization of all 500+ hover effects**: control colors, overlays, borders, shadows, and timing on every style
+* 🎨 **Advanced color pickers**: unlimited color control for text, backgrounds, overlays, borders, buttons, and hover states
+* 🔤 **650+ Google Fonts**: independent font selection for headings, descriptions, and button text
+* ✏️ **Custom font sizes**: separate size controls for every text element
+* 🖼️ **Border and shadow settings**: fine-tune border width, radius, and box shadows per element
+* ♾️ **Unlimited hover items** per shortcode
+* 🔗 **Advanced link options**: open links in a new tab on a per-item basis
+* 💻 **Custom CSS generation**: override styles at the individual effect level
+* 📹 **Video tutorials** for every feature
+* 🎧 **24/7 priority support** with responses within 12 hours
 
-=Clone Image Settings=
+👉 **[See All Free vs Pro Features](https://oxilab.dev/image-hover-effects/pricing/)**
 
-If you have multiple of images on the website this feature is really useful for you! Clone settings of one specific image effect to apply it to another image. So you can copy the styles of the source image to as many images as you need just by one click. It is a great convenience for them who need to add more images at once. They will no longer need to customize the image one by one. It is very time consuming and boring also. This clone image option you will find on the image hover list. We will discuss it in details later on.
+---
 
-=Live Preview=
+== 🎯 Perfect For ==
 
-With our plugin we always develop Live Preview interface, so that users will find more comfortable and interest editing with our plugin. Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  also designed with a live preview interface. You can see your customization at the live page you editing the image. It will bring a great advantage for the editors.
+* 🎨 **Portfolios and agencies**, showcase work with stylish image reveals and hover captions
+* 🛍️ **eCommerce and WooCommerce**, highlight product details, overlays, and buy buttons on hover
+* 📸 **Photographers**, display galleries with elegant hover overlays and lightbox popups
+* 👥 **Team pages**, show staff names, roles, and social links with caption hover effects
+* 📰 **Blogs and magazines**, make featured images more engaging with CSS hover animations
+* 🏠 **Landing pages**, draw attention to key visuals and CTAs with smooth motion
+* 🔬 **Product detail pages**, use the magnifier module to zoom into product images on hover
 
-=Built for Developers=
+---
 
-Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  was designed to be the most developer-friendly image hover plugin available for WordPress. It was also built on top of a solid extension framework, which means different functionality is separated out into different areas in the codebase. It also means the core plugin is lightweight, but still allowing for the most flexibility. This plugin is built in visual composer. With the visual composer page builder on it developers can find the easy way to work with the popular builder they used to. Visual composer is one of the popular and effective page builder within others. So visual composer's facility will bring our plugin more user-friendly and convenient to the developers.
+== 📈 Why Use This Plugin ==
 
-=Custom CSS=
+There are a few image hover plugins out there, but Image Hover Effects Ultimate is the one that covers every use case in one place.
 
-WordPress professional developers can get advanced tools and freedom of creativity with our plugin. They can use their custom styling within Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  WordPress plugin. Advanced developers can add their custom CSS in the plugin very easily. There’s a section we’ve left for this task.
+Why you choose it:
 
+* 📦 **All modules in one plugin**: General Effects, Caption Effects, Flipbox, Lightbox, Comparison, Magnifier, Carousel, and Filter are all built in. No separate add-ons needed.
+* 🖱️ **No coding required**: everything is configured through the visual admin panel with live preview
+* ⚡ **Lightweight**: pure CSS3 output with zero jQuery dependency keeps your pages fast
+* 🧩 **Builder ready**: native Elementor widget and Gutenberg block included; shortcodes also work in Divi, WPBakery, Beaver Builder, and any other builder
+* 🔒 **Actively maintained**: regular updates, PHP 8.4 compatibility, and security hardening with every release
+* 👨‍💻 **Developer-friendly**: custom CSS support, PSR-4 namespacing, and a clean codebase make it easy to extend
 
-=Image Hover Key Features=
-
-=Basic Features=
-> + **Clone Hover Effects** With this plugin you can use the Clone option to copy the styles of the source image to as many images as you need just by one click.
-> + **Auto-resizing for thumbnails and images** Image Hover media manager allows you to make additional customization of the images, like: rotation, flip, crop, manual resize.
-> + **Implemented to avoid AJAX libs conflicts** All images hover effects’ code implemented in native WordPress style as result, our image hover effects don’t have any conflicts and work really stable.
-> + **Font settings** Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  have built in advanced text style editor options. With this convenient you have full control to customize title, caption, and description of every image.
-> + **Implemented in native WordPress style using native classes** Image Hover Effects Ultimate fully a secure plugin. It is fully native for WordPress implemented without any hacks and tricks.
-> + **Classic hover layout** layout of the image hover could have classic style or grid layout, every hover effect on the page could have own styles and settings. You have full control to customize them on your own.
-> + **Works perfectly in IE, Firefox, Safari, Opera, Chrome** Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  works properly with all latest versions of the popular browsers.
-> + **Overlay effects** all hover effects of the Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  thumbnails are highly customizable and have a full set of options.
-> + **Backend text settings, preview** All hover effects images, titles, captions, descriptions are highly customizable and also, we have a live preview of the changes in image hover backend.
-> + **Optional mobile tech support** Our plugin support mobile devices and you can customize responsive gallery layout settings for different screen sizes.
-> + **Ability to insert images into the WordPress post, page, widget** Every image hovers the item could be inserted in to post, page or widget with built in short code tag or using the wizard button – short code generator in post or page editor
-> + **Image Alignment** Alignment of the image in post or page depend on your needs. You don’t need to use HTML tags or some CSS tricks to accomplish this task. This function in the plugin going to help you to align your images hovers the way you need. Possible to select one from implementing alignment modes: left, right, center of images hovers item alignment inside a post or page content.
-> + **Image Padding** New padding options. Define custom values in pixels for padding image block in a post or page content.  It is possible to define padding from left, right, top and bottom side individually.
-> + **Plugin Compatibility Settings** In Image hover effect ultimate settings you can customize the general image hover plugin settings to avoid conflicts with other plugins or WordPress theme.
-> + **Image Hover Cache** Incredible new super cache option makes your page with image hover effect load ten times faster than ever. This function use absolutely new model of the images load. When you enable caching for the more image item, it’s going to be much faster and effective to use our plugin. Your visitors will be really surprised by the speed of the page load.
-
-=Pro Only Features=
-> + Customizable 500+ hover effects – Image hover effects Ultimate is working in cooperation with hover effect interface configuration options. You can easily change styles and colors of the hover animation elements. With those default styles you’ll find multiple effects on each.
-> + Fully responsive and Mobile enables – Image hover effects ultimate is very much responsive. This plugin implemented with advanced settings for different device's screen size.
-> + Build in color selector – With this plugin you can easily customize the color of any image, text, background image, or effect style.
-> + Build in borders and shadow settings – Image hover borders and shadows have advanced options for configuration design and style of this image hover effect interface elements.
-> + Image Hover background color – In image hover settings you can change color of the background with comfortable color picker.
-> + Image Hover background transparency – In image hover settings you can change the transparency of the background with comfortable color picker. Or you can set the decimal value on your own. 
-> + Customizable hover icons – all icons of the gallery buttons fully customizable and every icon could be easily changed with build in icons wizard
-> + Image Hover font color – In image hover settings you can change color of the font with comfortable color picker.
-> + Amazing responsive style effects
-> + Unlimited hover items
-> + Custom font size both heading & descriptions. 
-> + 650+ Google fonts. 
-> + Show / Hide text underline
-> + Unlimited heading font color
-> + Unlimited description font color
-> + Texts adjustments. 
-> + External link for each hover item.
-> + Show/Hide border. 
-> + Open link in new tab. 
-> + Custom css generating. 
-> + Very easy video tutorial. 
-> + 24/7 Customer Support. 
-> + Support within 12 hours. 
-
-=Responsive & Beautiful=
-
-**Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier) ** is a very responsive image hover plugin what is really important for the website page rank, especially for the e-commerce. Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  work on mobile devices as stable part of your website interface. This plugin’s also fully responsive and mobile devices friendly. Image Hover Effects Ultimatemakes displaying your image hover a beautiful experience, by using amazing style effects and animation ranging from slicing and sliding to fading and folding. There simply is no better way to showcase your amazing work than to make the presentation of it looks just as beautiful as it were never before! With our plugin you can use Google fonts, change the size of the font, color, opacity, background, aligning and much more. Creating all this you will have the original Image Hover with pretty content on it.
-
->  Your suggestions will make this plugin even better, so  [let us know ](https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post "let us know") if you need any assistance or help.
-
-This Image Hover Effect plugin comes with a few demo effects on its demo page, which are representing the main types of hover effect style supported by the plugin, whereas you can always enhance the plugin functionality combining hover effect types. There you’ll find 500+ different effects with minimum 4 style layouts containing each. This imposing WordPress Plugin is powered by genuine CSS3. It is very user-friendly and very attractive plugin for any WordPress website. We used short codes and custom post on Image hover effect ultimate so that a developer can set the image title very fashionable and attractive. This plugin will help you to make your website more furnished and standard looking. Image Hover Effects Ultimateincluded with Image Zoom, Image Flips, Border Hover, Fading and Sliding Effects, Content Overlays and much more. You can create some simple, yet stylish hover effects for image captions. The idea of this hover effect plugin is to have a grid of figures and apply a hover effect to the items which will reveal a caption with the title, author and a link button. As we left a lot of options and created many features on Image hover effect ultimate plugin, users can easily manipulate the hover style as they need to.
-
-**Awesome Hover Effects**
-
-Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  comes with 3 different effect style sections. You can insert your image on your website at very simple and flexible way by using our interactive and modern image hover effects ultimate plugins. It’s Fast to Configure and easy to use and has a bunch of setting and options to setup as per as you need. On our plugin main interface, it’s representing the three types of Effects supported by the plugin, where you can always extend the plugin functionality combining Effect type. The mentioned three types are General Effects, Square Effects and Button Effects. Let’s discuss each of these Image Effects types separately.
-
-**General Effects** Here with this effects type, you can add 29 different effects. Those are awesome hover effect with having a lot of customization options. With each effect, it’s containing up to 4 style layouts. You can customize them later, after adding image for getting the effects. Firstly, you can add title, description, icon, button, image animation, content animation with the effects on this “General Effects” type. Secondly, you can customize the type of image showing whether it’ll appear as Square or Circle as with these effects type we left the customization option with a bunch of modifying options. By using radius, you can control the image type and size. With the custom border radius elements, Pro version’s users of Image hover effect ultimate can create circular shapes and it’ll appear more often as design elements in their websites. Overall, you’ll have the full control of your image hover item when using the awesome Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  plugin.
-
-**Square Effects** Square Effects of image hover was designed for getting the square effects very easily. We let there a bunch of choice for your selection convenience. You can choose your preferred square effect from 21 different square effect types here. Each effect contains different layout that will add more diversity to your image/caption hover item. You can set the effect direction as you want with this effect. Moreover, you can customize the basic same tools that you’ve been probably used on another effect type at once. This is a great convenience as a developer who basically likes variations.
-
-**Button Effects** This is the last effect type and also a unique separate effect in image hover plugins at WordPress. You probably want some icon to show on your image to add the social sharing button. Here with these effects types you can add social icon button to making the link to your image. For the link and zoom image buttons integrated advanced icon selector with a library of the hundred icons in this Button Effects. Every image button has fully customizable color settings for borders, hover, backgrounds, and icon colors of the image hover effect. Different for static and hovered gallery buttons. You can add a maximum of 2 icons on each image.
-
-**Hover Background Image** This is a special option we’ve developed at our newer version of Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  plugin. You can customize the background image for the image hover. It can be a different image or color preset. All you want to do with your image hover background here we left every control to you.
-
-
-=Most Powerful Features=
-
-Image Hover Effects Ultimate very professional image hover plugin. It has an amazing transition effects, sequence of the other images: Fade, Cross Fade, Slide, Slideshow, Slice, Blinds, 3D, 3D Horizontal, Horizontal, Vertical, Blocks and Shuffle. Over time, we will add new effects on our plugin by the update to update. Image Hover Effects Ultimategives to image unique look and beautiful design. Animation options allow adding different transition effects for the responsive image hover. Image Hover Effect will give a unique look to your photos, with its descriptions and titles which also has their own animation effects. Image Hover Effects Ultimate (Image Gallery, Effects, Lightbox, Comparison or Magnifier)  is very Powerful and Simple Image Hover Effect Creation WordPress Plugin. You can add hover effect to multiple images with unique customization in each, also you can insert some caption hover in your WordPress page. By using WordPress backend, you can create as much as you want and by using a short code, insert it into your posts and pages.
-
-+ **Multiple Image Hover Effects or Caption Hover** Create Multiple Image Hover Effects or Captions with these awesome plugins where you can add Second Image on Hover. Also change the Background Opacity to make more affordable to your Users. It is a developer based plugin so users are allowed to add some customize option where they like to add more option on image hover if they like to add. Kindly inform us if you like to add anything.  Insert Your Image on Your Website with simple and flexible way by using our interactive and modern image hover effects ultimate plugins. It’s Fast to Configure and easy to use and has a bunch of setting and options to setup as per as you need.
-
-+ **Portfolio photo Gallery** Images gallery, it’s a better form to represent your portfolio on your website. With Image Hover Effects Ultimate, you can easily build your portfolio with image galleries by adding multiple image hover on every row of the page. You can get a gallery look with our plugin. Every image could have different settings. You can create absolutely different image hover on your page which fit to your needs and design the best way.
-
-+ **Beautiful Hover Effects** Image Hover makes displaying your image a beautiful experience, by using amazing hover effects ranging from slicing and sliding to fading and fading. There simply is no better way to showcase your amazing work than to make the presentation of it looks just as beautiful.
-
-+ **Image Borders and Shadows** All borders and shadows of the image hover have multiplied configuration options. You can fully customize size, color, transparency of the image hover interface. Shadow also has additional blur option for image hover shadow. All options could be configured with an image hover control or defined values manually in edit fields of the image hover effect options.
-
-+ **Styling Text of the Image Content** All text on the Image Hover could be styled in the backend. For title and description of the images we have advanced settings for customization of the font. We’ve designed separate section for customizing the typography stuffs. You can select font style, size and colors for the static and hovered text of the image hover elements.
-
-+ **Icons Library** For link and zoom the button on Image Hover integrated advanced icon selector with a library of the hundred icons. We have a special effect section for the button effects. Every button has fully customizable color settings for borders, backgrounds, icon.
-
-+ **Color Pickers** For all images hover elements implemented very comfortable color picker. With color picker option, you can define color multiply ways. For every image you can select transparency for the color. Colors could be defined in HEX or RGB style.
-
-+ **Advanced Media Manager** Upload of the images into the page implemented with advanced drag and drop media manager. The image Hover media manager has a wide set of the options for sorting images, crop, rotate, flip, scale of the original gallery image.
-
-
-**Image Hover Live Demo**
-
-**Image Hover Effects Ultimate** an exceptional plugin with a bunch of tools and options which are very easy to add a hover effect to a web page. Within a few minutes one developer can add multiple image hover effect on their site. It is very easy to set up and very simple to add unlimited categories and Shortcode during create hover effect. Users will find unlimited color option and each Circle Effects with 4 Animation in free version. With this vantage users can make a hover item slide out, change and animate the background color of the item and then get slide the elements back in with a different color. 
-
-The number of the **image hover effects** for each image is not limited. Various layers can be applied to each individual responsive item. There are three basic types of layers designed for the image hover. Those are for sharing textual content, images and sharing buttons (Google+, Tumblr, Twitter, Pinterest and Facebook.) The Image hover can be used for redirection to another location. Similar feature is also available with the text and image layers of WordPress hover effect plugin.
-
->  Your suggestions will make this plugin even better, so  [let us know ](https://wordpress.org/support/plugin/image-hover-effects-ultimate#new-post "let us know") if you need any assistance or help.
-
-Image Hover Effects Ultimate contains 500+ hover effect styles. You can find more variations in the effects. If you aren’t sure which one is perfect for you using then you can take a look at our live demo section. Here you can see all Effects style live demo. You can find that demo at our official website or at the live plugin interface. You also can pick directly from those effects. We’ve designed our plugin very user-friendly and handy to use this kind of features.
-
+---
 
 == Installation ==
 
-We’ve made it very simple and very easy to use. The installation process of this plugin is very easy. Those who are not even a regular user or even haven’t any prior experience can easily install our product on their WP dashboard. Nevertheless, for your convenience, we left an installation instruction over here: 
+**⬇️ Option 1: Install from WordPress.org (Recommended)**
 
-> =Option 1=
-> + Download the plugin image-hover-effects-ultimate.zip from WordPress Plugin Directory.
-> + Unzip the zip file and extract the plugin folder named <strong>image-hover-effects-ultimate.zip
-> + Left that plugin folder into your wp-content/plugins folder.
-> + Go and refresh your Wordpress administration panels and from the menu bar click on Plugins.
-> + Now you may see your plug-in listed under inactive plug-in tab.
-> + Click active to turn your wordpress plugin on.
+1. 🔑 Log into your WordPress admin panel
+2. 🔍 Go to **Plugins > Add New** and search for **Image Hover Effects Ultimate**
+3. 🖱️ Click **Install Now**, then **Activate**
 
-> =Option 2=
-> + Like the first option you have to download the zip file from download location.
-> + Unzip the zip file and extract the Image Hover Effects Ultimate plugin folder.
-> + Double click on the installable folder in order to get image-hover-effects-ultimate.zip.
-> + Go to wordpress admin panel and press Add New from the Menu bar under plugins tab.
-> + Select upload link and drug the available image Hover Effects Plugin file and click install now.
-> + After successfully installed finally click on ‘activate’ to turn on.
+**📦 Option 2: Manual Upload**
 
-Let us know if you need any help, just open a thread into Support Forum. Don’t be hesitated to inform us about any Bugs or Conflict. 
+1. ⬇️ Download the plugin zip from WordPress.org
+2. 📂 Go to **Plugins > Add New > Upload Plugin**
+3. 📤 Upload the zip file and click **Install Now**
+4. ✅ Click **Activate Plugin**
 
-=Product Activation License=
+**🚀 Getting Started**
 
-On the Image Hover Effects Ultimate submenu, you’ll find a new option entitled “Product License”. Here you can Upgrade your free version plugin to Pro version. By submitting and activating the license key you’ll able to upgrade your plugin very easily from this option. Let’s see how to upgrade the plugin from Product License submenu.
+1. 🗂️ Go to **Image Hover** in your admin sidebar
+2. 🎛️ Choose an effect module (for example, **Caption Effects**)
+3. 🖼️ Pick a layout from the template library
+4. ✏️ Give it a name and click **Save**
+5. ➕ Click **Add New Item**, upload an image, add your title and description
+6. 📋 Copy the shortcode, for example `[iheu_ultimate_oxi id="1"]`
+7. 📄 Paste it into any post, page, or widget
 
-Go to Product License submenu>> Enter the Product Key>> Click Save Changes button>> Now click on Activate license. That’s all! Now within few minutes you will get update notification to update your plugins. After Update you are able to access Pro features.
-
-**How to Start with Image Hover Effect Ultimate**
-
-We make Image Hover Effect Ultimate WordPress plugin very user friendly so that users can use it without having any trouble, rather they will find interest in it. Creating hovers item on an image is very simple and intuitive here with Image Hover Effect Ultimate. Also, the admin area of Image hovers effect ultimate contains inline information that describes you the settings and possibilities that the Image hover effect ultimate plugin offers. In this part we’re going to give you some instruction on how to start adding hover item to Image hover effect. So, let’s start:
-
-> + Click the Image Hover Effects Ultimate submenu entry entitled “General Effects”. This will take you to the image hover effect creation and editing page.
-> + Now select a Style from our template list. 
-> + After selecting a style you’ll need to create a name of your selected style. Now click the Save button.
-> + Now click on Add New Items and upload a valid image. 
-
-At this point you will see the Hover Modification Form with 6 Field
-
-> + First field: "Your Title" You can enter any title, the important thing to remember is that the item width and height are limited so please enter a short title. This is important to maintain the layout of the image wrapper.
-> + Second field: "Your Description" You can quickly insert the description in the description text area. It is important to enter a short description to maintain the layout of the image wrapper.
-> + Third field: "Enter URL" Chose a button URL in this field. EX: https://www.oxilab.org
-> + Forth Field: “Bottom Text” adds bottom text here.
-> + Fifth Field: "Upload Image" to choose an image, the image can come from any source and be any size, you can also use images uploaded right from the post media Uploader. Just copy the URL of the image after you upload it.
-> + Sixth Field: “Hover Background Image” Here you can add an image for the hover background of the image.
-
-**Note** Remember that you have to add a valid button URL (EX: http://google.com).
-
-After adding a style and upload an image for making hovered item you can generate the shortcodes to your site post or page. Follow these instructions below:
-
-> + Go to Dashboard.
-> + Click Add New Post or page. 
-> + In your Post/Page Editor you will see a Black down arrow box within your editor.
-> + Put Any Title On Title field.
-> + Copy & Paste the Shortcode from the plugin.
-> + Click Publish.
-
-=Customizable=
-
-Your WordPress website represents you, your brand or your company. Image Hover Effects Ultimate allows you to create your plugin, exactly as you would like. You can customize the selection and settings of color, background, borders and edges, and more. The editing interface of General Effects contains four different customizing sections. There are general, heading, description and button text modification section. Let’s discuss more about the settings of those sections…
-
-
-=General Settings=
-> + **Image per Row** Here you can select the image number you want to show in a single row of the page. You can add highest 6 items per row. This will give you the extra convenience to work with multiple images on one page.
-> + **Image Radius** Image Radius allows you to customize the image type. You can get a rounded shape image by increasing the value. With 50% radius value you can get a circle image. And if you need a full square image customize that here.
-> + **Image Width & Height** You can customize the image width and height here.
-> + **Image Margin** Image Margin is designed for making the distance between image to image. The proper setting of this option your image hover gallery will have more attractive and neat look.
-> + **Content Padding** This padding option is for generating the space around the image content.
-> + **Background** This option is for those who don’t want to upload any image to set as hover background. They can pick a color for their image hover background in this option. 
-> + **Content Alignment** You can customize the aligning option of the image content here.
-> + **Open in New Tab** Here you can set the direction of your image link opening. Whether you can set the link to open in a new tab or the existing tab. 
-> + **Image Animation** You can select the animation style of your image hover. Here we left the bounce, fade in, flippers, light speed, rotation entrance, sliding entrance, zoom entrance and some special style effect. 
-> + **Animation Duration** Here you can set the timing of the animation. You can choose the animation duration here with this option.  
-> + **Content Animation** Like image animation you are able to add and customize the animation for the content. This option will allow you to choose the animation style for image hover content.
-> + **Inner Shadow** Add some shadow to the image inner portion with this option. This feature will help you to make your image more attractive and colorful. 
-> + **Inner Shadow Color** Give some color to your image inner shadow to make the shadow visible to the viewers.
-
-
-=Heading Setting=
-
-> + **Font Size** This option will help you to customize the font size of the content heading. You can customize the heading font size of the image hover with this option.
-> + **Font Color** You can choose a color for the font from the color picker in this option. 
-> + **Font Family** You can use Google font-family to add your preferred font for the heading. Creating all this you will have the original Image Hover with pretty content. 
-> + **Font Weight** Font weight is for customizing the weight style of the heading font. This is a free feature for decoration the image hover content heading.
-> + **Heading Underline** By customizing the font style you can make your image content look more attractive. Heading Underline will add the heading an extra new look and also give the text some focus. 
-> + **Padding Bottom** By generating the space between the heading content and underline you can decorate the heading much prettier.
-> + **Margin Bottom** This option is for creating the margin to having some space between heading text and description text. Like padding bottom this option is also a free option.
-
-=Description Settings=
-
-> + **Font Size** This option will help you to customize the font size of the content description. You can customize the description font size of the image hover with this option. 
-> + **Font Color** You can choose a color for the description text from the color picker in this option. 
-> + **Font Family** You can use Google font-family to add your preferred font for the description text. Creating all this you will have the original Image Hover with pretty content. 
-> + **Font Weight** Font weight is for customizing the weight style of the description text. This is a free feature for decoration the image hover content description.
-> + **Padding Bottom** By generating the space between the description content and bottom text you can decorate the image hover content section much prettier.
-
-
-=Button Text Settings=
-
-> + **Font Size** This option will help you to customize the font size of the content button text. You can customize the button text font size of the image hover with this option. 
-> + **Font Color** You can choose a color for the button text from the color picker in this option. 
-> + **Font Family** You can use Google font-family to add your preferred font for the button text. Creating all this you will have the original Image Hover with pretty content. 
-> + **Background Color** This option is for customizing the background color of the button text. You can select a color balancing out the hover background color, opacity and the opacity of the button text. 
-> + **Font Weight** Font weight is for customizing the weight style of the button text. This is a free feature for decoration the image hover content button.
-> + **Hover Color** When you hover over the button the color you select from this option will be appeared on the image. This option is for customizing the hover color of the button text. 
-> + **Hover Background** You can customize the hover background color of the button text here. 
-> + **Button Radius** If you want to give a rounded shape to your image button then increase the value here. This is a free version feature.
-> + **Padding Top Bottom** To make a bigger or smaller button, customers the Padding top bottom option. This will increase the space at the top, bottom side of the button.
-> + **Padding Left, Right** To make a bigger or smaller button, customize the Padding left right option. This will increase the space at the left and right side of the button.
-> + **Button Align** Customize the button alignment to accurate the button text position in your image. Set the relevant position in the image.
-
+---
 
 == Frequently Asked Questions ==
 
-WordPress image hover effects Ultimate - Caption Hover with Visual Composer Plugin
+= 🔌 Does this plugin work with Elementor? =
 
-= Whether, is the Image hover Effects support basic HTML Elements? =
+Yes. The plugin includes a native Elementor widget. Search for "Image Hover" in the Elementor editor panel, drag it onto your page, and select your effect directly from the widget's Inspector Controls, no shortcode needed. You can also use the shortcode approach if you prefer.
 
-Yes. Basic Html has a support possibility.Such as you can add </br>,  <strong> .
+= 🟦 Does it work with the Gutenberg block editor? =
 
-= Is the Image Hover Effects Ultimate - Captions Hover with Visual Composer Responsive? =
+Yes. The plugin includes a native Gutenberg block. Search for "Image Hover" in the block inserter, add the block, and select your effect from the Inspector Controls sidebar. A live preview renders directly in the editor, no shortcode needed.
 
-Yes, reacts and displays resizing images, videos, titles and descriptions for mobile devices and tablets.
+= 🧱 Does it work with the WPBakery Page Builder? =
 
-= How to enable the Image hover effects ultimate to in a post or page? =
+Yes. The plugin includes a native WPBakery element. Click Add Element, search for "Image Hover", add the **Image Hover Ultimate** element (in the Content tab), and choose your effect in **Select Image Hover Style**. It works in both the backend and the frontend editor, and the frontend editor shows your gallery live. You can also paste the shortcode into a Text Block if you prefer.
 
-[iheu_ultimate_oxi id="1"] as demo for post. You can also add into page as shortcode for page.
+= 💻 Do I need to write any code? =
 
-=Is Image Hover Effects Support Page Builder
+No. All effects are created through the visual admin panel. Developers who want more control can also add custom CSS, but it is completely optional.
 
-Yes, On Page Builder you Use shortcode for page builder. We also add extension for Visual Composer and SiteOrgin.
+= 📱 Are the effects mobile-friendly? =
 
-= Do i Make Clone of any Style
+Yes. Every layout is fully responsive with separate controls for desktop, tablet, and mobile. Touch interactions also work smoothly on iOS and Android.
 
-Its too easy Chose your style from Effects List and click at Clone.
+= 🆓 What is the difference between free and Pro? =
 
+The free version gives you access to all 10 modules and hundreds of layouts. Pro unlocks full customization of every effect: advanced color controls, 650+ Google Fonts, border and shadow settings, unlimited items, and priority support. See the 🔥 Pro section above for the full list.
+
+---
 
 == Screenshots ==
 
-1. Image hover Elements with Extensions
-2. Selecting layouts from Template Library.
-3. Set Image hover Shortcode Name.
-4. Fullly Customizable Admin panel.
-5. Popup Data Input form.
-6. Background Settings with Gradient and Image.
-7. Typography settings with Heading or Descriptions.
-8. WP Post Extension with Image Hover.
-9. Carousel or Slider Extension with Image Hover.
-1. Filter or Sorting or Slider Extension with Image Hover.
+1. 🗂️ The Image Hover page: every effect type as a card, with its number of ready made layouts, how many styles you saved, and quick links to its templates, docs and demo.
+2. 🖼️ The template library: preview every ready made design and start from the one you like.
+3. ✏️ Name your new style in a clean dialog, then go straight to the editor.
+4. 🎛️ The style editor: settings on the left, a live preview of your hover effect on the right.
+5. ➕ The image form: add the image, title, description, link and button text for each item.
+6. 🎨 Style settings with the hover effect showing live in the preview, plus Edit, Clone and Delete on every item.
+7. 🔤 Typography controls with Google Fonts, size, weight, line height and letter spacing.
+8. 📱 Preview your design on desktop, tablet and mobile, each with its own column settings.
+9. 📘 The "How to use?" menu: step by step guides for your first hover effect, the Gutenberg block, Elementor, WPBakery and widgets.
+10. 🔽 The shortcode list: copy a shortcode or its PHP code, or edit, clone, export and delete a style.
+11. 🚀 The Getting Started page: a video tutorial, three simple steps and how to use it with your page builder.
+12. 🧩 Works with Elementor: search "Image Hover" in the widget panel and drop the Image Hover widget on your page.
+13. 🟦 Works with the block editor: add the Image Hover Effects block and pick a style, with a live preview.
+14. 🧱 Works with WPBakery: find the Image Hover Ultimate element in Add Element and choose your style.
+15. 🔗 Use the shortcode anywhere: paste it into a Shortcode block, a widget or any builder that runs shortcodes.
 
+---
 
 == Changelog ==
-= 9.4.0 = 
-*Upgrade Docs Issue
-*Carousel Bugs
 
-= 9.3.4 = 
-*Upgrade Nested CSS Issue
-*Fixed Extension Bugs
+= 9.12.3 =
+* 🔒 Security: Fixed a stored XSS in Comparison, Lightbox, Magnifier and Carousel settings (CVE-2026-118056).
+* 🔒 Security: "Who can edit" now allows only Editors and Administrators, and only an administrator can change it.
+* 🔒 Security: The editor preview now checks the user's permission.
+* ✨ Improvement: Image Hover pages now show only Image Hover notices, not notices from other plugins.
+* ✨ Improvement: A cleaner license dialog, and the license key field is no longer cut off.
 
-= 9.3.3 = 
-*Upgrade Visual Composer Issues 
-*Fixed Bugs
+= 9.12.2 =
+* 🐛 Fix: On PHP 8, an empty or text value in a number setting no longer stops the page right after the gallery (Lightbox 2 Z-index, Comparison 4 strips, Filter 2 columns, and styles saved before version 9.3)
+* 🐛 Fix: The Image Hover Effects Ultimate widget is back on the Widgets screen and the Image Hover Ultimate element is back in WPBakery Page Builder, both had stopped loading since 9.10.5
+* ✨ Improvement: The plugin's own colored icon now shows for the Image Hover Ultimate element in WPBakery (it was a blank placeholder) and for the Image Hover widget in Elementor (it was grey)
+* ✨ Improvement: Elementor lists the plugin once, as the Image Hover widget: the classic Image Hover Effects Ultimate widget no longer shows in the Elementor panel, and pages that already use it keep working
+* 🐛 Fix: Entrance animations with Looping turned on play and repeat again, before they did not play at all
+* 🐛 Fix: Custom CSS with everyday words such as font-style saves again, only HTML tags are refused, and a message now tells you why instead of the Save button spinning
+* 🐛 Fix: A shortcode whose style was deleted now shows visitors nothing, as the Delete dialog says, while administrators still see a note with the missing style ID
+* 🐛 Fix: Load More works again for your visitors in Display Post and in styles with dynamic loading, with the button and with infinite scroll, and it now keeps to the posts, categories and tags you chose
+* 🔒 Security: Load More now sends only the style and the page number, and the posts are chosen on the server from the style's saved settings, so the query can't be changed from the browser
+* 🐛 Fix: The On Touch Play? setting of Carousel 2 (Flipster) now works; carousels saved with No no longer move with a swipe
+* 🐛 Fix: Filter & Sorting no longer leaves items blank when their hover style has an entrance animation, every item now shows, also after picking a filter
+* 🐛 Fix: The Filter 1 design now starts with the category "All Members" instead of "All Menbers"
+* 🐛 Fix: In the style editor, the preview of Carousel 1 no longer stretches very tall with the arrows and dots far below the slides
+* 🐛 Fix: Corrected the "Comparison Offset" label in the Comparison effect settings, and the Spacing field of the Carousel 2 (Flipster) settings, which was labeled Autoplay Speed
 
-= 9.3.2 = 
-*Upgrade Modules
+= 9.12.1 =
+* ✨ Improvement: Redesigned the Image Hover page, every effect type now has a card showing its number of ready made layouts and how many styles you saved, with quick links to its templates, docs and demo
+* ✨ Improvement: Redesigned the Create New page, every design now has its own preview card and "Use this design" button, and naming the new style happens in a clean dialog
+* ✨ Improvement: Refreshed the style editor look, cleaner header, tabs, setting cards, fields, preview bar and item form, all your saved styles and settings stay exactly the same
+* ✨ Improvement: Redesigned the "How to use?" menu, every guide now has an icon and a short line on what it covers, with a link to browse all documentation
+* ✨ Improvement: New getting started video on the Getting Started page and the plugin page
 
-= 9.3.1 = 
-*Upgrade Database Issue
+= 9.12.0 =
+* 🆕 New: Danger zone on the Settings page, delete all shortcodes, image items and settings at once after typing DELETE to confirm, or choose to remove all plugin data when the plugin is deleted (deactivating never removes data)
+* 🆕 New: License card on the Settings page, activate or change your Pro license key and see its plan, expiry date and status without going to the Plugins screen
+* ✨ Improvement: Redesigned Settings page with grouped cards, on/off switches, a live save status for every option and quick links to docs and support
+* ✨ Improvement: Redesigned Shortcode page with one click copy for the shortcode and PHP code, newest shortcodes first, quick search, item counts, and clear dialogs for import, clone and delete
+* ✨ Improvement: Redesigned Getting Started page with the plugin header menu, a welcome video, a three step quick start, page builder guides, help resources and your license status
+* ✨ Improvement: Redesigned Account page with the plugin header menu, a clear license overview, a plan badge, tidy billing details and an easy to read payments list
+* ✨ Improvement: Data cleanup is safe for sites that also run Flipbox, the shared import table and shared settings are never removed, only Image Hover's own entries
+* 🐛 Fix: Adding HTML with attributes (for example a link) to an image item description caused a critical error in the preview and on the page, item data is now sanitized value by value so it stays valid, and items already saved with this problem are recovered automatically
+* 🐛 Fix: Font Awesome setting showed neither Yes or No on new installs, it now shows as on, which matches how it already worked
+* 🐛 Fix: Admin notices from other plugins no longer appear in the middle of the Settings form
 
-= 9.3 = 
-*New Amdin panel
-*8 type of Effects 
+= 9.11.8 =
+* ✨ Improvement: The review notice and the upgrade notice never appear at the same time, so the screen is not stacked with plugin notices
+* 🐛 Fix: Save button in the editor sidebar could be pushed below the visible screen area, forcing users to zoom the browser out to reach it, the settings panel now scrolls correctly and the Save bar stays pinned to the bottom of the sidebar on any screen height
 
-= 9.2 = 
-*Fixed Bugs 
+= 9.11.7 =
+* 🐛 Fix: Edit and rearrange modals now populate correctly for image items saved on older versions, legacy rawdata stored with extra backslash escaping is decoded with a stripslashes fallback that matches the render paths
+* 🐛 Fix: Removed Undefined array key PHP warnings on the frontend when rendering General effects created on older versions where heading, description or button fields were not stored, missing item fields are now checked safely
 
-= 9.1 = 
-*Fixed Bugs with page builders
+= 9.11.6 =
+* 🆕 New: Added native Gutenberg block, insert and preview Image Hover Effect styles directly from the WordPress block editor without writing shortcodes
+* 🆕 New: Style selector and Edit Style button placed in the block's Inspector Controls sidebar, keeping the editor canvas clean with only the live preview
+* 🆕 New: Plugin's branded SVG icon displayed in the Gutenberg block inserter
+* ✨ Improvement: All CSS (base styles, module-specific styles, and per-shortcode stylesheet) is fully inlined during block editor REST rendering so the hover effect preview displays correctly without relying on wp_footer
 
-= 9.0 = 
-*Fixed Bugs with Update Admin
+= 9.11.5 =
+* 🔒 Security: Fixed path traversal vulnerability in template import, file reads are now restricted within the plugin directory using realpath() validation
+* 🔒 Security: Fixed missing authorization check in AJAX action handler, requests now require proper user permissions
+* 🔒 Security: Sanitized CSS output in frontend style block to prevent potential `</style>` injection
+* 🔒 Security: Strip `</style>` tags from custom CSS before storing to database
+* 🐛 Fix: Renamed "Save" button to "Rename" in the editor header to avoid confusion with the main Save button
+* ✨ Improvement: Added "How to use?" documentation link in the editor header for quick access to getting started guide
 
-= 8.9 = 
-*Fixed with Gutenberg
+= 9.11.4 =
+* 🐛 Fix: Fixed Flipbox back side image not displaying across all styles, corrected invalid CSS syntax where `!important` was placed inside `url()` (Style 1) and replaced `background` shorthand with `background-image` to prevent unintended property resets
+* 🐛 Fix: Fixed Flipbox back side overlay color not working, background image is now applied to the correct layer (`backend:after`) so the admin-configured background color properly acts as a semi-transparent overlay on top of the image
+* ✨ Improvement: Replaced `background-size: 100% 100%` with `background-size: cover` and added `background-position: center center` and `background-repeat: no-repeat` for better image rendering across all Flipbox styles
 
-= 8.8 = 
-*Fixed Bugs
-*Added Font Awesome upto 7.1
+= 9.11.3 =
+* ✨ Improvement: Added dynamic "Edit Shortcode" button to Elementor Widget for quick access to the styling dashboard
+* 🐛 Fix: Resolved issue where the shortcode edit button URL wouldn't update on dropdown change
+* 🐛 Fix: Fixed CSS and JS failing to load on the plugin's internal backend template listing and editor pages
+* 🐛 Fix: Corrected asset isolation logic in the iframe preview which accidentally blocked some internal scripts
+* 🐛 Fix: Whitelisted missing external dependencies (e.g., image zoom, isotope) in the iframe preview to prevent layout breaks
+* 🐛 Fix: Resolved CSS handle collisions between the Lightbox and Magnifier modules which caused Lightbox styles to fail loading
+* 🐛 Fix: Fixed raw CSS text leaking onto the screen in nested modules (e.g., Filter) by properly sanitizing content before shortcode evaluation
 
-= 8.7 = 
-*Fixed Bugs
+= 9.11.2 =
+* 🆕 New: Added Elementor Widget for Image Hover Effects, select and embed shortcodes directly from the Elementor editor
+* 🐛 Fix: Resolved CSS and JS not loading in the Elementor editor for module-specific styles (Flipbox, General, Carousel, etc.)
+* 🐛 Fix: Fixed inline CSS and JS not rendering during Elementor AJAX widget re-renders
+* 🐛 Fix: Fixed styles missing after saving and reloading the Elementor editor
+* ✨ Improvement: Registered base CSS/JS assets for proper Elementor dependency resolution
 
-= 8.6 = 
-*Fixed Bugs
-*Added Font Awesome 5.5
+= 9.11.1 =
+* 🐛 Fix: Resolved PHP 8.4 compatibility issue with mb_ereg_replace function
+* ✨ Improvement: Replaced dashicon with a custom SVG icon in the admin sidebar for a cleaner branded appearance
+* ✨ Improvement: Updated admin panel logo from PNG to SVG format in the header and Getting Started page
+* ✨ Improvement: Hardcoded total template count to 150+ in the dashboard for accurate display
+* 🔄 Update: Replaced all demo image URLs with new CDN format using WebP for faster loading
 
-= 8.5 = 
-*Fixed Bugs
+= 9.11.0 =
+* 🆕 New: Added item count display for each module in the Image Hover dashboard
+* 🆕 New: Added Create New and Import buttons to the Shortcode page header
+* 🆕 New: Implemented iframe-based preview for strict style isolation and better performance
+* 🆕 New: Added responsive device controls (Desktop, Tablet, Mobile) with live preview scaling
+* ✨ Improvement: Moved inline CSS to external admin stylesheet for better maintainability
+* ✨ Improvement: Simplified template selection, all templates now visible directly on the effect page
+* 🐛 Fix: Fixed CSS specificity issues where saved styles could override live preview changes
+* 🐛 Fix: Resolved backward compatibility issues with legacy shortcode data
+* 🐛 Fix: Resolved Pro feature access issues with legacy license status
 
-= 8.4 = 
-*Fixed Bugs
+= 9.10.6 =
+* 🆕 New: Conditional asset loading, Waypoints and Touch scripts only load when enabled in settings
+* 🆕 New: Added cache-busting for admin assets via file modification time
+* ✨ Improvement: Hardened AJAX and REST flows with stricter nonce verification
+* 🐛 Fix: Minor stability fixes across shortcode rendering and widget output escaping
+* 🔒 Fix: Fixed security issue in the Lightbox module
 
-= 8.3 = 
-*Update font Awesome
-*Add image Rearrange Options
+= 9.10.5 =
+* 🐛 Fix: Resolved WordPress 6.7 "_load_textdomain_just_in_time" notice
+* 🐛 Fix: Allowed safe HTML in Short Description fields using wp_kses_post
+* ✨ Improvement: Deferred heavy operations to later hooks for better performance
 
-= 8.2 = 
-*Solved Some Responsive Data.
-*Add Mobile or Touch Device Behavior  
+= 9.10.4 =
+* 🆕 New: Added Getting Started page for new users
+* 🎨 Update: Refreshed UI and UX across the admin panel
+* 🐛 Fix: Fixed HTML tags not rendering in Lightbox title and description fields
+* 🐛 Fix: Fixed HTML tags not rendering in button text across all modules
+* 🐛 Fix: Fixed Visual Composer integration, dropdown now correctly passes Style ID
+* 🐛 Fix: Fixed PHP 8.2 deprecation warning for dynamic properties
+* ✨ Improvement: Enhanced error handling and input validation throughout the shortcode system
 
-= 8.1 = 
-*Add License Option.
-*User Capabilities 
+= 9.10.3 =
+* 🔒 Fix: Resolved all reported security vulnerabilities
+* ✨ Improvement: Improved input sanitization and output escaping throughout the plugin
+* ✨ Improvement: Updated all database queries to use $wpdb->prepare()
 
-= 8.0 = 
-*Customize Responsive Data.
+= 9.10.0 =
+* 🆕 New: Integrated Freemius SDK for license management and Pro upgrades
+* 🆕 New: Added PSR-4 namespacing and Composer autoloading
+* 🐛 Fix: Resolved responsive layout issues across multiple modules
 
-= 7.5 = 
-*Resolved Bugs.
+= 9.9.7 =
+* ✅ Compatible with WordPress 6.8
+* 🐛 Fix: Resolved shortcode listing display issue
+* 🐛 Fix: Fixed icon display issue in admin panel
 
-= 7.5 = 
-*Solved Bugs.
+= 9.9.6 =
+* ✅ Compatible with WordPress 6.7.2
+* 🐛 Fix: Fixed color changes not saving correctly in some configurations
 
-= 7.4 = 
-*Solved Bugs.
+= 9.9.5 =
+* ✅ Compatible with WordPress 6.7
+* 🐛 Fix: Fixed data table search functionality
 
-= 7.3 = 
-*Solved Bugs.
-*Work with Touch Screen Device
-*Documentation publish
+= 9.9.4 =
+* ✅ Compatible with WordPress 6.6.2
+* 🐛 Fix: Resolved AJAX-related bugs
 
-= 7.2 = 
-*Add hover Second Image
+= 9.9.3 =
+* ✅ Compatible with WordPress 6.4.3
+* ✨ Updated Admin AJAX handling
 
-= 6.9.1 = 
-*Solved image Problem
+= 9.9.0 =
+* ✅ Compatible with WordPress 6.2.2
+* 🐛 Fix: Resolved custom CSS issues
 
-= 6.9 = 
-*Added 150+ Image Hover
+= 9.8.5 =
+* ✅ Compatible with WordPress 6.1.1
+* 🔒 Fix: Resolved XSS security issues
 
-= 6.8.2 = 
-*Resolve Bugs
+= 9.8.2 =
+* ✅ Compatible with WordPress 6.0
+* 🆕 New: Added alt tag support for all images
+* 🐛 Fix: Resolved template display issues
 
-= 6.8.1 = 
-* Add more Options
+= 9.3 =
+* 🆕 New: Redesigned admin panel
+* 🆕 New: 8 types of hover effect modules introduced
 
-= 6.7.1 = 
-* Add Visual Composer Options
-
-= 6.7 = 
-* Update Admin Panel
-
-
-= 6.6 = 
-* Fixed some Bugs
-
-
-= 6.5 = 
-* Fixed some Bugs
-
-= 6.4 = 
-* Fixed some Bugs
-* Responsive options
-
-= 6.0 = 
-* Add More Options
-* Complete Responsive options
-
-= 4.0 = 
-* Fixed some Bugs
-
-= 4.0 = 
-* Added Bottom text option
-* Added Without link Image hover
-
-= 3.0 = 
-* Added more Options
-* Fixed some Bugs
-
-= 2.0 = 
-* Update pro version
-* improve admin panel
+= 8.9 =
+* 🐛 Fix: Resolved Gutenberg block editor compatibility issues
 
 = 1.0 =
-* Initial Release
-* responsive layout
+* 🎉 Initial release with responsive layout support
 
+---
 
 == Upgrade Notice ==
-= 9.4.0 = 
-Upgrade Docs Issue
-Carousel Bugs
 
-= 9.3.4 = 
-Upgrade Nested CSS Issue
-Fixed Extension Bugs
+= 9.11.1 =
+✅ Recommended for all users. Fixes a PHP 8.4 compatibility issue and updates demo images to faster WebP CDN format.
 
-= 9.3.3 = 
-Upgrade Visual Composer Issues 
-Fixed Bugs
- 
-= 9.3.2 = 
-Upgrade Modules 
+= 9.11.0 =
+🆕 Major admin panel update. Adds live responsive device preview, iframe-based style isolation, and improved template selection. Upgrade recommended.
 
-= 9.3.1 = 
-Upgrade Database Issue
+= 9.10.6 =
+🔒 Performance and security update. Improves frontend asset loading and hardens AJAX security. Upgrade recommended.
 
-= 9.3 = 
-New Amdin panel
-8 type of Effects 
+= 9.10.4 =
+✨ Adds Getting Started page, refreshed admin UI, and fixes multiple compatibility bugs including PHP 8.2, Visual Composer, and Lightbox. Upgrade recommended.
 
-= 9.2 = 
-New Admin Panel
-8 Type of Elements
+= 9.10.3 =
+🚨 Security release. Resolves all reported security issues. All users should upgrade immediately.
 
-= 9.2 = 
-Fixed bugs
-
-= 9.1 = 
-Fixed bugs with Page builders
-
-= 9.0 = 
-Update Admin
-
-= 8.9 = 
-Fixed with Gutenberg
-
-= 8.8 = 
-Fixed Bugs
-Added Font Awesome upto 7.1
-
-= 8.7 = 
-Fixed Bugs
-
-= 8.6 = 
-Fixed Bugs
-Added Font Awesome 5.5
-
-= 8.5 = 
-Fixed Bugs
-
-= 8.4 = 
-Fixed Bugs
-
-= 8.3 = 
-Update font Awesome
-Add image Rearrange Options
-
-= 8.2 = 
-Solved Some Responsive Data.
-Add Mobile or Touch Device Behavior  
-
-= 8.1 = 
-Add License Option.
-User Capabilities 
-
-= 8.0 =
-Added Responsive Data.
-
-= 7.6 =
-Resolve Bugs.
-
-= 7.5 =
-Upgrade to Resolve Viewport Capable Hover effects.
-
-= 7.4 =
-Upgrade to Resolve Touchscreen Device Capable Hover effects.
-
-= 7.3 =
-Upgrade to Resolve Touchscreen Device Capable Hover effects. Also Solved some responsive bugs. 
+= 9.10.0 =
+🆕 Major update. Introduces Freemius license management and PSR-4 autoloading. Upgrade recommended for all users.

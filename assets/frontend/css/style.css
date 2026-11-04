@@ -14,6 +14,10 @@
 .oxi-addons-container.PositionConflictInitial a {
     position:initial;
 }
+b, strong{
+    font-weight: bold !important;
+}
+
 a.PositionConflictInitial {
     position:initial !important;
 }
@@ -329,6 +333,11 @@ a.PositionConflictUnset {
         flex: 0 0 50%;
         max-width: 50%;
     }
+     .oxi-addons-row .oxi-bt-col-lg-7 {
+        -ms-flex: 0 0 14.28%;
+        flex: 0 0 14.28%;
+        max-width: 14.28%;
+    }
      .oxi-addons-row .oxi-bt-col-lg-8 {
         -ms-flex: 0 0 12.5%;
         flex: 0 0 12.5%;
@@ -542,6 +551,11 @@ a.PositionConflictUnset {
     .oxi-addons-container .oxi-addons-row{
         overflow: hidden;
     }
+    /* Carousel needs overflow:visible so dots positioned outside container remain visible */
+    .oxi-addons-container.oxi-image-hover-wrapper .oxi-addons-row,
+    .slick-slider.oxi-addons-row{
+        overflow: visible;
+    }
 }
 
 .oxi-addons-container  .sa-data-animation{
@@ -554,29 +568,33 @@ a.PositionConflictUnset {
 }
 
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-top-left{
-    justify-content: flex-start;text-align: left;
+    justify-content: flex-start !important;
+    text-align: left;
 }
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-top-center{
-    justify-content: flex-start;text-align: center;
+    justify-content: flex-start !important;text-align: center;
 }
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-top-right{
-    justify-content: flex-start;text-align: right;
+    justify-content: flex-start !important;text-align: right;
 }
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-center-left{
-    justify-content: center;text-align: left;
+    justify-content: center !important;text-align: left;
 }
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-center-center{
-    justify-content: center;text-align: center;
+    justify-content: center !important;text-align: center;
 }
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-center-right{
-    justify-content: center;text-align: right;
+    justify-content: center !important;text-align: right;
 }
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-bottom-left{
-    justify-content: flex-end;text-align: left;
+    justify-content: flex-end !important;text-align: left;
 }
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-bottom-center{
-    justify-content: flex-end;text-align: center;
+    justify-content: flex-end !important;text-align: center;
 }
 .oxi-addons-container  .oxi-image-hover-style .image-hover-align-bottom-right{
-    justify-content: flex-end;text-align: right;
+    justify-content: flex-end !important;text-align: right;
+}
+.oxi-image-hover-dynamic-load-infinite{
+    clear: both;
 }

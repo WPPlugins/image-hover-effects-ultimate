@@ -2,7 +2,7 @@
 
 namespace OXI_IMAGE_HOVER_PLUGINS\Classes;
 
-if (!defined('ABSPATH')) {
+if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
@@ -11,6 +11,7 @@ if (!defined('ABSPATH')) {
  * @author $biplob018
  */
 class Controls {
+
 
     /**
      * Text control.
@@ -27,30 +28,7 @@ class Controls {
      */
     const WYSIWYG = 'wysiwyg';
 
-    /**
-     * Hidden control.
-     */
-    const HIDDEN = 'hidden';
 
-    /**
-     * Number control.
-     */
-    const NUMBER = 'number';
-
-    /**
-     * Slider control.
-     */
-    const SLIDER = 'slider';
-
-    /**
-     * Select control.
-     */
-    const SELECT = 'select';
-
-    /**
-     * Switcher control.
-     */
-    const SWITCHER = 'switcher';
 
     /**
      * Choose control.
@@ -131,12 +109,34 @@ class Controls {
      * Heading Control.
      */
     const HEADING = 'heading';
+    /**
+     * Hidden control.
+     */
+    const HIDDEN = 'hidden';
 
+    /**
+     * Number control.
+     */
+    const NUMBER = 'number';
 
+    /**
+     * Slider control.
+     */
+    const SLIDER = 'slider';
+
+    /**
+     * Select control.
+     */
+    const SELECT = 'select';
+
+    /**
+     * Switcher control.
+     */
+    const SWITCHER = 'switcher';
     /*
-     * 
+     *
      * Group Control
-     * 
+     *
      */
 
     /**
@@ -153,6 +153,11 @@ class Controls {
      * Typography control.
      */
     const TYPOGRAPHY = 'typography';
+
+    /**
+     * Typography Font Size Control.
+     */
+    const TYPOFontSize = 'typofontsize';
 
     /**
      * Border control.
@@ -184,11 +189,10 @@ class Controls {
      */
     const REARRANGE = 'rearrange';
 
-
     /*
-     * 
+     *
      * Typhography Include Turms
-     * 
+     *
      */
 
     /**
@@ -201,12 +205,10 @@ class Controls {
      */
     const ALIGNFLEX = 'align_flex';
 
-
-
     /*
-     * 
-     * Templates Substitute Data 
-     * 
+     *
+     * Templates Substitute Data
+     *
      */
 
     /**
@@ -223,6 +225,7 @@ class Controls {
      * Shortcode Name.
      */
     const SHORTCODEINFO = 'shortcodeinfo';
+
     /**
      * Shortcode Style.
      */
@@ -242,5 +245,4 @@ class Controls {
      *  OUTSIDE Control (Repeater Condition).
      */
     const OUTSIDE = 'outside';
-
 }

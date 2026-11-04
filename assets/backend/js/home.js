@@ -2,30 +2,43 @@ jQuery.noConflict();
 (function ($) {
     var styleid = '';
     var childid = '';
-    function Oxi_Image_Admin_Home(functionname, rawdata, styleid, childid, callback) {
-        if (functionname !== "") {
-           $.ajax({
-                url: ImageHoverUltimate.root + 'ImageHoverUltimate/v1/' + functionname,
+
+    async function Oxi_Image_Admin_Home(functionname, rawdata, styleid, childid, callback) {
+        if (functionname === "") {
+            alert('Confirm Function Name');
+            return false;
+        }
+        let result;
+        try {
+            result = await $.ajax({
+                url: image_hover_settings.ajaxurl,
                 method: 'POST',
-                dataType: "json",
-                beforeSend: function (xhr) {
-                    xhr.setRequestHeader('X-WP-Nonce', ImageHoverUltimate.nonce);
-                },
                 data: {
+                    action: 'image_hover_settings',
+                    _wpnonce: image_hover_settings.nonce,
+                    functionname: functionname,
                     styleid: styleid,
                     childid: childid,
                     rawdata: rawdata
                 }
-            }).done(function (response) {
-                callback(response);
             });
+            try {
+                return callback(JSON.parse(result));
+            } catch (e) {
+                return callback(result)
+            }
+
+        } catch (error) {
+            console.error(error);
         }
     }
+
 
     $(".addons-pre-check").on("click", function (e) {
         var data = $(this).attr('sub-type');
         if (data === 'premium') {
-            alert("Sorry Extension will Works with only Premium Version");
+            e.preventDefault();
+            $('#oxi-premium-modal').modal('show');
             return false;
         } else {
             return true;

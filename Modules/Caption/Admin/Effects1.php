@@ -2,37 +2,40 @@
 
 namespace OXI_IMAGE_HOVER_PLUGINS\Modules\Caption\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 /**
  * Description of Effects1
  *
  * @author biplo
  */
-use OXI_IMAGE_HOVER_PLUGINS\Modules\Caption\Modules as Modules;
-use OXI_IMAGE_HOVER_PLUGINS\Classes\Controls as Controls;
+use OXI_IMAGE_HOVER_PLUGINS\Modules\Caption\Modules;
+use OXI_IMAGE_HOVER_PLUGINS\Classes\Controls;
 
 class Effects1 extends Modules {
 
     public function register_effects() {
         return $this->add_control(
-                        'image_hover_effects', $this->style, [
-                    'label' => __('Effects Direction', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    'type' => Controls::SELECT,
-                    'default' => '',
-                    'options' => [
-                        'oxi-image-blinds-horizontal' => __('Blinds Horizontal', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                        'oxi-image-blinds-vertical' => __('Blinds Vertical', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                        'oxi-image-blinds-up' => __('Blinds Up', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                        'oxi-image-blinds-down' => __('Blinds Down', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                        'oxi-image-blinds-left' => __('Blinds Left', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                        'oxi-image-blinds-right' => __('Blinds Right', OXI_IMAGE_HOVER_TEXTDOMAIN),
-                    ],
-                    'selector' => [
-                        '{{WRAPPER}} .oxi-image-caption-hover' => '',
-                    ],
-                    'simpledescription' => 'Allows you to Set Effects Direction.',
-                    'description' => 'Allows you to Set Effects Direction.',
-                        ]
+            'image_hover_effects', $this->style, [
+				'label' => esc_html__( 'Effects Direction', 'image-hover-effects-ultimate' ),
+				'type' => Controls::SELECT,
+				'default' => '',
+				'options' => [
+					'oxi-image-blinds-horizontal' => esc_html__( 'Blinds Horizontal', 'image-hover-effects-ultimate' ),
+					'oxi-image-blinds-vertical' => esc_html__( 'Blinds Vertical', 'image-hover-effects-ultimate' ),
+					'oxi-image-blinds-up' => esc_html__( 'Blinds Up', 'image-hover-effects-ultimate' ),
+					'oxi-image-blinds-down' => esc_html__( 'Blinds Down', 'image-hover-effects-ultimate' ),
+					'oxi-image-blinds-left' => esc_html__( 'Blinds Left', 'image-hover-effects-ultimate' ),
+					'oxi-image-blinds-right' => esc_html__( 'Blinds Right', 'image-hover-effects-ultimate' ),
+				],
+				'selector' => [
+					'{{WRAPPER}} .oxi-image-caption-hover' => '',
+				],
+				'simpledescription' => 'Allows you to Set Effects Direction.',
+				'description' => 'Allows you to Set Effects Direction.',
+			]
         );
     }
-
 }

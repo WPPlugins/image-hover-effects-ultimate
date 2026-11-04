@@ -2,28 +2,26 @@ jQuery.noConflict();
 (function ($) {
     $(".oxi-image-hover-load-more-infinite").each(function () {
         var $WRAPPER = $(this);
+        var $WRAPPERID = $(this).attr('id');
         $(window).scroll(function () {
-            if ($(window).scrollTop() > ($(document).height() - $(window).height() - 10)) {
+            
+             if ($("#" + $WRAPPERID).length == 0) {
+                return;
+            }
+           
+            if ($(window).scrollTop() >= ($('#' + $WRAPPERID).offset().top - $(window).height() + 100)) {
                 if (!($WRAPPER.hasClass("post-loading"))) {
                     $WRAPPER.addClass("post-loading");
-                    var $CLASS = $WRAPPER.data('class'),
-                            $function = $WRAPPER.data('function'),
-                            $args = $WRAPPER.data('args'),
-                            $settings = $WRAPPER.data('settings'),
-                            $page = parseInt($WRAPPER.data("page")) + 1;
+                    var $styleid = $WRAPPER.data('styleid'),
+                $page = parseInt($WRAPPER.data("page")) + 1;
 
                     $.ajax({
-                        url: ImageHoverUltimate.root + 'ImageHoverUltimate/v1/' + $function,
+                        url: oxi_image_style_1_loader.ajaxurl,
                         method: 'POST',
-                        beforeSend: function (xhr) {
-                            xhr.setRequestHeader('X-WP-Nonce', ImageHoverUltimate.nonce);
-                        },
                         data: {
-                            class: $CLASS,
-                            functionname: $function,
-                            rawdata: $settings,
-                            args: $args,
-                            optional: $page
+                            action: 'oxi_image_hover_load_more',
+                            styleid: $styleid,
+                            page: $page
                         }
                     }).done(function (response) {
                         var word = 'Image Hover Empty Data';
@@ -52,23 +50,15 @@ jQuery.noConflict();
         e.stopImmediatePropagation();
         var $WRAPPER = $(this);
         $WRAPPER.addClass("button--loading");
-        var $CLASS = $WRAPPER.data('class'),
-                $function = $WRAPPER.data('function'),
-                $args = $WRAPPER.data('args'),
-                $settings = $WRAPPER.data('settings'),
+        var $styleid = $WRAPPER.data('styleid'),
                 $page = parseInt($WRAPPER.data("page")) + 1;
         $.ajax({
-            url: ImageHoverUltimate.root + 'ImageHoverUltimate/v1/' + $function,
+            url: oxi_image_style_1_loader.ajaxurl,
             method: 'POST',
-            beforeSend: function (xhr) {
-                xhr.setRequestHeader('X-WP-Nonce', ImageHoverUltimate.nonce);
-            },
             data: {
-                class: $CLASS,
-                functionname: $function,
-                rawdata: $settings,
-                args: $args,
-                optional: $page,
+                action: 'oxi_image_hover_load_more',
+                styleid: $styleid,
+                page: $page
             }
         }).done(function (response) {
             var word = 'Image Hover Empty Data';

@@ -2,6 +2,13 @@
 
 namespace OXI_IMAGE_HOVER_PLUGINS\Page;
 
+use OXI_IMAGE_HOVER_PLUGINS\Helper\CSS_JS_Loader;
+use OXI_IMAGE_HOVER_PLUGINS\Helper\Public_Helper;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 /**
  * Description of Create
  *
@@ -55,36 +62,69 @@ class Create {
     public $pre_clecked = [];
     public $activated_template = [];
 
-    use \OXI_IMAGE_HOVER_PLUGINS\Helper\Public_Helper;
-    use \OXI_IMAGE_HOVER_PLUGINS\Helper\CSS_JS_Loader;
+    use Public_Helper;
+    use CSS_JS_Loader;
 
-    public function __construct() {
-        global $wpdb;
-        $this->wpdb = $wpdb;
-        $this->parent_table = $this->wpdb->prefix . 'image_hover_ultimate_style';
-        $this->child_table = $this->wpdb->prefix . 'image_hover_ultimate_list';
-        $this->import_table = $this->wpdb->prefix . 'oxi_div_import';
-        $this->effects = (!empty($_GET['effects']) ? sanitize_text_field($_GET['effects']) : '');
-        $this->oxitype = $this->effects . '-ultimate';
-        $this->CSSJS_load();
-        $this->Render();
-    }
+	public function __construct() {
+		global $wpdb;
+		$this->wpdb = $wpdb;
+		$this->parent_table = $this->wpdb->prefix . 'image_hover_ultimate_style';
+		$this->child_table = $this->wpdb->prefix . 'image_hover_ultimate_list';
+		$this->import_table = $this->wpdb->prefix . 'oxi_div_import';
 
-    public function CSSJS_load() {
-        $this->JSON_DATA();
-        $this->pre_clecked = array_flip($this->pre_active);
-        $this->admin_css_loader();
-        $this->admin_rest_api();
-        $this->pre_active_check();
-        apply_filters('oxi-image-hover-plugin/admin_menu', TRUE);
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$this->effects = isset( $_GET['effects'] ) ? sanitize_text_field( wp_unslash( $_GET['effects'] ) ) : '';
+
+		$this->oxitype = $this->effects . '-ultimate';
+		$this->CSSJS_load();
+		$this->Render();
+	}
+
+    public function Render() {
+        ?>
+        <hr class="wp-header-end">
+        <div class="oxi-iheu-settings oxi-iheu-create">
+            <?php
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
+            if ( ! ( isset( $_GET['effects'] ) && isset( $_GET['styleid'] ) ) ) {
+                $this->Admin_header();
+            }
+            $this->template();
+            $this->create_new();
+            ?>
+        </div>
+        <?php
     }
 
     /**
-     * Admin Notice JS file loader
-     * @return void
+     * The name dialog behind every "Use this design" button.
+     *
+     * Creating posts the same "create_new" request as before: the new
+     * style's name and the path of the chosen design's layout file.
+     *
+     * @since 9.12.1
      */
-    public function admin_rest_api() {
-        wp_enqueue_script('oxi-image-hover-create', OXI_IMAGE_HOVER_URL . '/assets/backend/js/create.js', false, OXI_IMAGE_HOVER_PLUGIN_VERSION);
+    public function create_new() {
+        ?>
+        <div class="oxi-iheu-set-dialog" id="oxi-iheu-create-dialog" hidden>
+            <div class="oxi-iheu-set-dialog-backdrop" data-oxi-iheu-close></div>
+            <form class="oxi-iheu-set-dialog-box" id="oxi-iheu-create-form" role="dialog" aria-modal="true" aria-labelledby="oxi-iheu-create-title">
+                <span class="oxi-iheu-set-dialog-icon is-brand dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+                <h2 class="oxi-iheu-set-dialog-title" id="oxi-iheu-create-title"><?php esc_html_e( 'Create a new style', 'image-hover-effects-ultimate' ); ?></h2>
+                <p class="oxi-iheu-set-dialog-text oxi-iheu-create-design"></p>
+                <label class="oxi-iheu-set-dialog-label" for="oxi-iheu-create-name"><?php esc_html_e( 'Name', 'image-hover-effects-ultimate' ); ?></label>
+                <input type="text" class="oxi-iheu-set-input" id="oxi-iheu-create-name" required autocomplete="off" maxlength="50" placeholder="<?php esc_attr_e( 'For example: Team gallery', 'image-hover-effects-ultimate' ); ?>">
+                <input type="hidden" id="oxi-iheu-create-source" value="">
+                <p class="oxi-iheu-set-dialog-status" role="status" aria-live="polite"
+                    data-saving="<?php esc_attr_e( 'Creating', 'image-hover-effects-ultimate' ); ?>"
+                    data-error="<?php esc_attr_e( 'Could not create it, try again.', 'image-hover-effects-ultimate' ); ?>"></p>
+                <div class="oxi-iheu-set-dialog-actions">
+                    <button type="button" class="oxi-iheu-set-btn is-secondary" data-oxi-iheu-close><?php esc_html_e( 'Cancel', 'image-hover-effects-ultimate' ); ?></button>
+                    <button type="submit" class="oxi-iheu-set-btn is-primary"><?php esc_html_e( 'Create and edit', 'image-hover-effects-ultimate' ); ?></button>
+                </div>
+            </form>
+        </div>
+        <?php
     }
 
     /**
@@ -93,236 +133,210 @@ class Create {
      * @since 9.3.0
      */
     public function pre_active_check() {
-        $template = $this->wpdb->get_results("SELECT * FROM  $this->import_table WHERE type = '$this->oxitype' ORDER BY id DESC", ARRAY_A);
-        if (count($template) < 1):
-            foreach ($this->pre_active as $value) {
-                $this->wpdb->query($this->wpdb->prepare("INSERT INTO {$this->import_table} (type, name) VALUES (%s, %s)", array($this->oxitype, $value)));
-            }
 
-            $this->activated_template = $this->pre_clecked;
-        else:
-            foreach ($template as $value) {
-                $this->activated_template[$value['name']] = $value['name'];
-            }
-        endif;
-    }
+		global $wpdb;
 
-    public function Render() {
-        $import = (!empty($_GET['import']) ? $_GET['import'] : '');
-        if ($import == 'templates'):
-            ?>
-            <div class="oxi-addons-row">
-                <?php
-                $this->Import_header();
-                $this->import_template();
-                ?>
+		// Fetch existing templates for this oxitype
+		$template = $this->wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT * FROM ' . esc_sql( $this->import_table ) . ' WHERE type = %s ORDER BY id DESC',
+				$this->oxitype
+			),
+			ARRAY_A
+		);
+
+		if ( count( $template ) < 1 ) {
+			// Insert default templates
+			foreach ( $this->pre_active as $value ) {
+				$wpdb->query(
+					$wpdb->prepare(
+						'INSERT INTO ' . esc_sql( $this->import_table ) . ' (type, name) VALUES (%s, %s)',
+						$this->oxitype,
+						$value
+					)
+				);
+			}
+			$this->activated_template = $this->pre_clecked;
+		} else {
+			foreach ( $template as $value ) {
+				$this->activated_template[ $value['name'] ] = $value['name'];
+			}
+		}
+	}
+
+	public function JSON_DATA() {
+
+	}
+
+	/**
+	 * The effect type's name, as on its card on the Image Hover page.
+	 *
+	 * @since 9.12.1
+	 * @return string
+	 */
+	public function effect_title() {
+		$names = [
+			'magnifier'  => __( 'Image Magnifier', 'image-hover-effects-ultimate' ),
+			'comparison' => __( 'Image Comparison', 'image-hover-effects-ultimate' ),
+			'lightbox'   => __( 'Image Lightbox', 'image-hover-effects-ultimate' ),
+			'display'    => __( 'Display Post', 'image-hover-effects-ultimate' ),
+			'carousel'   => __( 'Carousel Slider', 'image-hover-effects-ultimate' ),
+			'filter'     => __( 'Filter & Sorting', 'image-hover-effects-ultimate' ),
+		];
+		if ( isset( $names[ $this->effects ] ) ) {
+			return $names[ $this->effects ];
+		}
+		/* translators: %s: effect type, for example Button or General */
+		return sprintf( __( '%s Effects', 'image-hover-effects-ultimate' ), ucfirst( $this->effects ) );
+	}
+
+	public function Admin_header() {
+		apply_filters( 'oxi-image-hover-support-and-comments', true );
+		?>
+        <header class="oxi-iheu-set-hero">
+            <img class="oxi-iheu-set-hero-logo" src="<?php echo esc_url( OXI_IMAGE_HOVER_URL . 'image/logo.png' ); ?>" alt="" width="52" height="52">
+            <div class="oxi-iheu-set-hero-text">
+                <h1 class="oxi-iheu-set-title"><?php echo esc_html( $this->effect_title() ); ?></h1>
+                <p class="oxi-iheu-set-subtitle"><?php esc_html_e( 'Pick a design you like, give it a name, then customize it in the editor.', 'image-hover-effects-ultimate' ); ?></p>
             </div>
+            <a class="oxi-iheu-set-btn is-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=oxi-image-hover-ultimate' ) ); ?>">
+                <span class="dashicons dashicons-arrow-left-alt" aria-hidden="true"></span><?php esc_html_e( 'All effect types', 'image-hover-effects-ultimate' ); ?>
+            </a>
+        </header>
+		<?php
+	}
+
+	/**
+	 * One card per layout, one "Use this design" per design in it.
+	 *
+	 * Free sites can use the free layouts (pre_active); the others keep their
+	 * Pro button, as before. Each design's hidden input holds the path of its
+	 * layout file, which is what "create_new" receives.
+	 *
+	 * @since 9.3.0
+	 */
+	public function template() {
+		$is_pro = apply_filters( 'oxi-image-hover-plugin-version', false ) == true;
+		?>
+        <div class="oxi-iheu-tpl-list">
             <?php
-        else:
-            ?>
-            <div class="oxi-addons-row">
-                <?php
-                $this->Admin_header();
-                $this->template();
-                $this->create_new();
+            foreach ( $this->TEMPLATE as $key => $value ) {
+                $title = ucfirst( $this->effects ) . ' ' . $key;
+                $free  = $is_pro || array_key_exists( $this->effects . '-' . $key, $this->pre_clecked );
+                $designs = [];
+                $i = 1;
+                foreach ( $value as $filename ) {
+                    $folder = OXI_IMAGE_HOVER_PATH . 'Modules/' . ucfirst( $this->effects ) . '/Layouts/' . $key . '/';
+                    if ( is_file( $folder . $filename ) ) {
+                        $designs[ $i ] = $filename;
+                        ++$i;
+                    }
+                }
+                if ( ! $designs ) {
+                    continue;
+                }
                 ?>
-            </div>
-        <?php
-        endif;
-    }
-
-    public function JSON_DATA() {
-        
-    }
-
-    public function Admin_header() {
-        ?>
-        <div class="oxi-addons-wrapper">
-            <div class="oxi-addons-import-layouts">
-                <h1><?php echo ucfirst($this->effects); ?> Effects › Create New</h1>
-                <p> Select Image Hover layouts, Gives your Image Hover name and create new Image Hover.</p>
-            </div>
-        </div>
-        <?php
-    }
-
-    public function Import_header() {
-        ?>
-        <div class="oxi-addons-wrapper">
-            <div class="oxi-addons-import-layouts">
-                <h1><?php echo ucfirst($this->effects); ?> Effects › Import Templates</h1>
-                <p> Select Image Hover layouts, Import Templates for future Use.</p>
-            </div>
-        </div>
-        <?php
-    }
-
-    public function template() {
-        ?>
-        <div class="oxi-addons-row">
-            <?php
-            $importbutton = false;
-            foreach ($this->TEMPLATE as $key => $value) {
-                $id = explode('-', $key)[1];
-                if (array_key_exists($key, $this->activated_template)):
-                    ?>
-                    <div class="oxi-addons-col-1" id="<?php echo $key; ?>">
-                        <div class="oxi-addons-style-preview">
-                            <div class="oxi-addons-style-preview-top oxi-addons-center">
-                                <?php
-                                $i = 1;
-                                foreach ($value['files'] as $v) {
-                                    $style = json_decode($v, true);
-                                    $s = explode('-', $style['style']['style_name']);
-                                    echo '<div class="oxi-bt-col-lg-4 oxi-bt-col-md-6 oxi-bt-col-sm-12">';
-                                    $CLASS = 'OXI_IMAGE_HOVER_PLUGINS\Modules\\' . ucfirst($s[0]) . '\Render\Effects' . $s[1];
-                                    if (class_exists($CLASS)):
-                                        new $CLASS($style['style'], $style['child']);
-                                    endif;
-                                    echo '<textarea style="display:none" id="oxistyle' . $id . 'data-' . $i . '">' . htmlentities(json_encode($style)) . '</textarea>';
-                                    echo '</div>';
-                                    $i++;
-                                }
-                                ?>
-                            </div>
-                            <div class="oxi-addons-style-preview-bottom">
-                                <div class="oxi-addons-style-preview-bottom-left">
-                                    <?php echo $value['name']; ?>
-                                </div>
-                                <div class="oxi-addons-style-preview-bottom-right">
-                                    <button class="btn btn-warning oxi-addons-addons-style-btn-warning" title="Delete" data-value="<?php echo $id; ?>" data-effects="<?php echo $this->effects; ?>" type="button" value="Deactive" name="styledelete<?php echo $id; ?>">Deactive</button>  
-                                    <button type="button" class="btn btn-success oxi-addons-addons-template-create" effects-data="oxistyle<?php echo $id; ?>data">Create Style</button>
-                                </div>
-                            </div>
+                <section class="oxi-iheu-set-card oxi-iheu-tpl" id="<?php echo esc_attr( $this->effects ) . '-' . esc_attr( $key ); ?>">
+                    <div class="oxi-iheu-tpl-head">
+                        <div class="oxi-iheu-tpl-title">
+                            <h2><?php echo esc_html( $title ); ?></h2>
+                            <span class="oxi-iheu-tpl-count"><?php echo esc_html( sprintf( /* translators: %s: number of designs */ _n( '%s design', '%s designs', count( $designs ), 'image-hover-effects-ultimate' ), number_format_i18n( count( $designs ) ) ) ); ?></span>
                         </div>
+                        <?php if ( ! $free ) : ?>
+                            <span class="oxi-iheu-tpl-pro"><span class="dashicons dashicons-lock" aria-hidden="true"></span><?php esc_html_e( 'Pro layout', 'image-hover-effects-ultimate' ); ?></span>
+                        <?php endif; ?>
                     </div>
-                    <?php
-                else:
-                    $importbutton = true;
-                endif;
-            }
-
-            if ($importbutton):
-                ?>
-                <div class="oxi-addons-col-1 oxi-import">
-                    <div class="oxi-addons-style-preview">
-                        <div class="oxilab-admin-style-preview-top">
-                            <a href="<?php echo admin_url("admin.php?page=oxi-image-hover-ultimate&effects=$this->effects&import=templates"); ?>">
-                                <div class="oxilab-admin-add-new-item">
-                                    <span>
-                                        <i class="fas fa-plus-circle oxi-icons"></i>  
-                                        Add More Templates
-                                    </span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <?php
-            endif;
-            ?>
-
-
-        </div>
-        <?php
-    }
-
-    public function import_template() {
-        ?>
-        <div class="oxi-addons-row">
-            <?php
-            foreach ($this->TEMPLATE as $key => $value) {
-                $id = explode('-', $key)[1];
-                if (!array_key_exists($key, $this->activated_template)):
-                    ?>
-                    <div class="oxi-addons-col-1" id="<?php echo $key; ?>">
-                        <div class="oxi-addons-style-preview">
-                            <div class="oxi-addons-style-preview-top oxi-addons-center">
-                                <?php
-                                $i = 1;
-                                foreach ($value['files'] as $v) {
-                                    $style = json_decode($v, true);
-                                    $s = explode('-', $style['style']['style_name']);
-                                    echo '<div class="oxi-bt-col-lg-4 oxi-bt-col-md-6 oxi-bt-col-sm-12">';
-                                    $CLASS = 'OXI_IMAGE_HOVER_PLUGINS\Modules\\' . ucfirst($s[0]) . '\Render\Effects' . $s[1];
-                                    if (class_exists($CLASS)):
-                                        new $CLASS($style['style'], $style['child']);
-                                    endif;
-                                    echo '</div>';
-                                    $i++;
-                                }
-                                ?>
-                            </div>
-                            <div class="oxi-addons-style-preview-bottom">
-                                <div class="oxi-addons-style-preview-bottom-left">
-                                    <?php echo $value['name']; ?>
-                                </div>
-                                <div class="oxi-addons-style-preview-bottom-right">
-                                    <?php
-                                    if (apply_filters('oxi-image-hover-plugin-version', false) == true || array_key_exists($key, $this->pre_clecked)):
-                                        ?>
-                                        <button class="btn btn-success oxi-addons-addons-style-btn-active" title="Active Templates" data-value="<?php echo $id; ?>" data-effects="<?php echo $this->effects; ?>" type="button" value="Active" name="styleactive<?php echo $id; ?>">Active Templates</button>  
+                    <div class="oxi-iheu-tpl-grid is-<?php echo (int) min( 3, count( $designs ) ); ?>">
+                        <?php
+                        foreach ( $designs as $n => $filename ) {
+                            $folder = OXI_IMAGE_HOVER_PATH . 'Modules/' . ucfirst( $this->effects ) . '/Layouts/' . $key . '/';
+                            $params = json_decode( file_get_contents( $folder . $filename ), true );
+                            $s      = explode( '-', $params['style']['style_name'] );
+                            $source = 'oxi-template-' . $key . '-data-' . $n;
+                            /* translators: 1: layout name, 2: design number */
+                            $label  = sprintf( __( '%1$s, design %2$s', 'image-hover-effects-ultimate' ), $title, $n );
+                            $CLASS  = 'OXI_IMAGE_HOVER_PLUGINS\Modules\\' . ucfirst( $s[0] ) . '\Render\Effects' . $s[1];
+                            ?>
+                            <div class="oxi-iheu-tpl-item">
+                                <div class="oxi-iheu-tpl-preview">
+                                    <div class="oxi-iheu-tpl-render">
                                         <?php
-                                    else:
+                                        if ( class_exists( $CLASS ) ) :
+                                            new $CLASS( $params['style'], $params['child'] );
+                                        endif;
                                         ?>
-                                        <button class="btn btn-danger" title="Premium Templates"  type="button" value="Premium Templates" name="styleactive<?php echo $id; ?>">Premium Templates</button>  
-                                    <?php
-                                    endif;
-                                    ?>
+                                    </div>
+                                    <input type="hidden" id="<?php echo esc_attr( $source ); ?>" value="Modules/<?php echo esc_attr( ucfirst( $this->effects ) ); ?>/Layouts/<?php echo esc_attr( $key ); ?>/<?php echo esc_attr( $filename ); ?>">
+                                </div>
+                                <div class="oxi-iheu-tpl-foot">
+                                    <span class="oxi-iheu-tpl-design"><?php echo esc_html( sprintf( /* translators: %s: design number */ __( 'Design %s', 'image-hover-effects-ultimate' ), $n ) ); ?></span>
+                                    <?php if ( $free ) : ?>
+                                        <button type="button" class="oxi-iheu-set-btn is-primary is-sm oxi-iheu-tpl-use" data-source="<?php echo esc_attr( $source ); ?>" data-label="<?php echo esc_attr( $label ); ?>"><?php esc_html_e( 'Use this design', 'image-hover-effects-ultimate' ); ?></button>
+                                    <?php else : ?>
+                                        <button type="button" class="oxi-iheu-set-btn is-secondary is-sm oxi-premium-modal-trigger" name="styleactive<?php echo esc_attr( $key ); ?>"><span class="dashicons dashicons-lock" aria-hidden="true"></span><?php esc_html_e( 'Unlock', 'image-hover-effects-ultimate' ); ?></button>
+                                    <?php endif; ?>
                                 </div>
                             </div>
-                        </div>
+                            <?php
+                        }
+                        ?>
                     </div>
-                    <?php
-                endif;
+                </section>
+                <?php
             }
             ?>
         </div>
-        <?php
-    }
+		<?php
+	}
 
-    public function create_new() {
-        echo __('<div class="modal fade" id="oxi-addons-style-create-modal" >
-                        <form method="post" id="oxi-addons-style-modal-form">
-                            <div class="modal-dialog modal-sm">
-                                <div class="modal-content">
-                                    <div class="modal-header">                    
-                                        <h4 class="modal-title">New Image Hover</h4>
-                                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <div class=" form-group row">
-                                            <label for="addons-style-name" class="col-sm-6 col-form-label" oxi-addons-tooltip="Give your Shortcode Name Here">Name</label>
-                                            <div class="col-sm-6 addons-dtm-laptop-lock">
-                                                <input class="form-control" type="text" value="" id="style-name"  name="style-name">
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="oxi-tabs-link" class="col-sm-5 col-form-label" title="Select Layouts">Layouts</label>
-                                            <div class="col-sm-7">
-                                                <div class="btn-group" data-toggle="buttons">
-                                                    <label class="btn btn-secondary active">
-                                                        <input type="radio" name="image-hover-box-layouts"value="1"  checked="">1st
-                                                    </label>
-                                                    <label class="btn btn-secondary">
-                                                        <input type="radio" name="image-hover-box-layouts" value="2">2nd
-                                                    </label>
-                                                    <label class="btn btn-secondary">
-                                                        <input type="radio" name="image-hover-box-layouts" value="3">3rd
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <input type="hidden" id="oxistyledata" name="oxistyledata" value="">
-                                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-                                        <input type="submit" class="btn btn-success" name="addonsdatasubmit" id="addonsdatasubmit" value="Save">
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                    </div>');
-    }
 
+
+	public function rec_listFiles( $from = '.' ) {
+		if ( ! is_dir( $from ) ) {
+			return false;
+		}
+
+		$files = [];
+		if ( $dh = opendir( $from ) ) {
+			while ( false !== ( $file = readdir( $dh ) ) ) {
+				// Skip '.' and '..'
+				if ( $file == '.' || $file == '..' ) {
+					continue;
+				}
+				$path = $from . '/' . $file;
+				if ( is_dir( $path ) ) {
+					$files += $this->rec_listFiles( $path );
+				} else {
+					if ( strpos( $path, 'json' ) !== false ) {
+						$folder = explode( '/Layouts/', $path );
+						$folder = explode( '/', $folder[1] );
+					}
+					if ( isset( $folder[1] ) ) {
+						$files[ $folder[0] ][] = $folder[1];
+					}
+				}
+			}
+			closedir( $dh );
+		}
+		ksort( $files );
+		return $files;
+	}
+
+	public function CSSJS_load() {
+
+		$this->JSON_DATA();
+		$this->pre_clecked = array_flip( $this->pre_active );
+		$this->admin_js();
+		$this->admin_rest_api();
+		$this->pre_active_check();
+		apply_filters( 'oxi-image-hover-plugin/admin_menu', true );
+	}
+
+	/**
+	 * Admin Notice JS file loader
+	 * @return void
+	 */
+	public function admin_rest_api() {
+		wp_enqueue_script( 'oxi-image-hover-create', OXI_IMAGE_HOVER_URL . 'assets/backend/js/create.js', [ 'jquery' ], filemtime( OXI_IMAGE_HOVER_PATH . 'assets/backend/js/create.js' ), true );
+	}
 }
